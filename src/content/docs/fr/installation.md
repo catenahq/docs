@@ -135,7 +135,7 @@ Le compte `panel` ne peut rien faire d'autre que rediriger ce port. L'adresse du
 
 Une fois que vous avez appliqué un domaine, le panneau est à `https://dash.yourdomain.com`.
 
-L'étape suivante est la [Vue d'ensemble de la configuration](/fr/configuration/), qui donne l'ordre de réglage du domaine, des sauvegardes, des horaires et du reste dans **Paramètres**.
+L'étape suivante est la [Vue d'ensemble de la configuration](/fr/configuration/), qui donne l'ordre de réglage du domaine, des sauvegardes, des horaires et du reste dans le panneau d'administration.
 
 ## Problèmes courants
 
@@ -183,7 +183,7 @@ uvx catena-installer install --inventory prod
 uvx catena-installer install --inventory prod --release vX.Y.Z
 ```
 
-**Après la fermeture du SSH public.** Une fois que vous avez coché **Fermer le SSH sur le port public 22** dans **Paramètres** > **Tunnel d'accès administrateur**, l'installateur joint le serveur par son adresse du tailnet pour cette exécution :
+**Après la fermeture du SSH public.** Une fois que vous avez coché **Fermer le SSH sur le port public 22** dans **Sécurité** > **Réseau privé et SSH**, l'installateur joint le serveur par son adresse du tailnet pour cette exécution :
 
 ```sh
 uvx catena-installer install --inventory prod --address <ip-du-tailnet>
@@ -199,7 +199,7 @@ uvx catena-installer uninstall --inventory prod
 
 Elle démasque les minuteries de mise à jour de Debian, retire les origines de mises à jour automatiques et la politique de redémarrage ajoutées par Catena, et lève le blocage des paquets du moteur de conteneurs. Elle laisse en place, à vous de les retirer délibérément :
 
-- les applications et leurs données (retirez-les depuis la page **Applications** ou avec Docker);
+- les applications et leurs données (retirez-les depuis **Applications** > **Applications** ou avec Docker);
 - les comptes créés sur le serveur;
 - le tunnel Cloudflare et les enregistrements DNS (supprimez-les dans le tableau de bord Cloudflare);
 - le nœud Tailscale (retirez-le dans la console d'administration de Tailscale);

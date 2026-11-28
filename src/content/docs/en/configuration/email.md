@@ -8,13 +8,13 @@ Everything on the server that sends automated email goes through one outside mai
 ## What uses it
 
 - Password-reset emails and invitations from the sign-in service (Keycloak). See [Sign-in and people](/en/configuration/sign-in-and-people/).
-- The alerts you turn on in **Settings** > **Alerts** (an update available or failed, a vulnerability, a restart needed, a certificate not renewed, the paid features locking), sent to the alert email addresses, or to the admin email when the list is empty. See [Alerts](/en/configuration/alerts/).
+- The alerts you turn on in **Monitoring** > **Alert settings** (an update available or failed, a vulnerability, a restart needed, a certificate not renewed, the paid features locking), sent to the alert email addresses, or to the admin email when the list is empty. See [Alerts](/en/configuration/alerts/).
 - Monitoring alerts to the admin email: a scheduled job such as the backup late or failed, a service that stops answering, the server short of disk, memory or processor. See [Alerts](/en/configuration/alerts/#how-service-and-job-alerts-flow).
 - Alerts from the resource monitor to other addresses added in it.
 - Email from WordPress sites deployed from the catalog, such as contact forms.
 - The email sent to you when your paid subscription locks, which is the **Paid features locked** alert, on until you turn it off. See [Subscription](/en/configuration/subscription/).
 
-A mailbox application deployed on the server (a mail server app) keeps its own separate settings. Its relay password and its Spamhaus key are set in the **Settings** part of the mail server's page under **Apps**; the stored value is never shown again.
+A mailbox application deployed on the server (a mail server app) keeps its own separate settings. Its relay password and its Spamhaus key are set in the **Settings** tab of the mail server's page under **Apps**; the stored value is never shown again.
 
 ## Prerequisites
 
@@ -23,7 +23,7 @@ A mailbox application deployed on the server (a mail server app) keeps its own s
 
 ## Fields
 
-In **Settings** > **Outgoing mail**, **Send mail through** offers:
+In **Server settings** > **Mail**, the **Outgoing mail** section's **Send mail through** offers:
 
 | Option | Meaning |
 |---|---|
@@ -69,9 +69,9 @@ Enter the relay's host and port, its username and password, and a sender address
 
 ## Check that it works
 
-Press **Send a test email** in **Settings** > **Outgoing mail**. If nothing arrives at the admin address, check the spam folder, then the sender domain's verification state at the provider. A refusal by the service is shown beside the button in the service's own words.
+Press **Send a test email** in **Server settings** > **Mail**. If nothing arrives at the admin address, check the spam folder, then the sender domain's verification state at the provider. A refusal by the service is shown beside the button in the service's own words.
 
-To test the sign-in service's own use of the mail service, **Forgot password** on the sign-in page at `auth.yourdomain.com` sends a reset email to an existing account. If nothing arrives, check the spam folder, then the sender domain's verification state at the provider. **Send a test alert** in **Settings** > **Alerts** sends a test alert to your alert addresses (see [Alerts](/en/configuration/alerts/)).
+To test the sign-in service's own use of the mail service, **Forgot password** on the sign-in page at `auth.yourdomain.com` sends a reset email to an existing account. If nothing arrives, check the spam folder, then the sender domain's verification state at the provider. **Send a test alert** in **Monitoring** > **Alert settings** sends a test alert to your alert addresses (see [Alerts](/en/configuration/alerts/)).
 
 ## Troubleshooting
 

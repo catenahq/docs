@@ -9,7 +9,7 @@ Chaque adresse publique du serveur est un nom sous un même domaine, servi par u
 
 - Un compte Cloudflare, avec votre domaine ajouté à Cloudflare et utilisant les serveurs de noms de Cloudflare (l'offre gratuite suffit).
 - Un jeton d'API Cloudflare ayant les permissions ci-dessous.
-- Le panneau ouvert sur **Paramètres** > **Domaine**.
+- Le panneau ouvert sur **Paramètres du serveur** > **Domaine**.
 
 ## Le jeton d'API
 
@@ -26,7 +26,7 @@ Catena Communauté rattache un seul domaine. Un jeton qui atteint plusieurs doma
 
 ## Appliquer un domaine
 
-1. Ouvrez **Paramètres** > **Domaine**.
+1. Ouvrez **Paramètres du serveur** > **Domaine**.
 2. Collez le jeton dans **Jeton d'API Cloudflare**. Dès que vous le saisissez, les domaines qu'il atteint remplissent la liste. D'ici là, la liste indique "Saisissez un jeton d'API Cloudflare pour afficher ses domaines".
 3. Choisissez le domaine dans **Domaine**.
 4. Lisez l'avertissement, puis appuyez sur **Appliquer**.
@@ -61,7 +61,7 @@ Après un changement de domaine, le nom affiché sur la page de connexion à `au
 
 ## Sous-domaines des applications d'infrastructure
 
-**Paramètres** > **Sous-domaines des applications d'infrastructure** fixe le nom sur lequel répond chacun des services propres au serveur, sous le domaine. Chaque champ affiche le nom en usage.
+**Paramètres du serveur** > **Domaine**, dans **Sous-domaines des applications d'infrastructure**, fixe le nom sur lequel répond chacun des services propres au serveur, sous le domaine. Chaque champ affiche le nom en usage.
 
 | Champ | Service | Valeur par défaut | Adresse |
 |---|---|---|---|
@@ -77,18 +77,18 @@ Règles, pour les champs ci-dessus et de même pour le nom d'une application :
 - Un champ vide conserve le nom en usage. Pour revenir à une valeur par défaut, saisissez le nom par défaut.
 - La section se termine par **Enregistrer et appliquer** : les paramètres enregistrés sont appliqués et les services derrière les adresses renommées redémarrent brièvement.
 
-Quand le nom du panneau lui-même change, **Configuration du serveur** affiche d'abord "Ce tableau de bord passe à {address} dès que le serveur sert le nouveau domaine. Le lien qui y mène s'affiche ici dès que c'est le cas.", la nouvelle adresse remplaçant `{address}`. Dès que le serveur sert le nouveau domaine, elle affiche "Ce tableau de bord change d'adresse une fois la configuration appliquée. Il s'ouvrira tout seul à la nouvelle adresse dès qu'elle répondra ; d'ici là, l'adresse est :" suivi d'un lien vers la nouvelle adresse, qui s'ouvre dès qu'elle répond. Vos signets vers l'ancienne adresse cessent de fonctionner.
+Quand le nom du panneau lui-même change, la section **Configuration du serveur** de **Paramètres du serveur** > **Mises à jour et configuration** affiche d'abord "Ce tableau de bord passe à {address} dès que le serveur sert le nouveau domaine. Le lien qui y mène s'affiche ici dès que c'est le cas.", la nouvelle adresse remplaçant `{address}`. Dès que le serveur sert le nouveau domaine, elle affiche "Ce tableau de bord change d'adresse une fois la configuration appliquée. Il s'ouvrira tout seul à la nouvelle adresse dès qu'elle répondra ; d'ici là, l'adresse est :" suivi d'un lien vers la nouvelle adresse, qui s'ouvre dès qu'elle répond. Vos signets vers l'ancienne adresse cessent de fonctionner.
 
 ## Domaines supplémentaires
 
-Catena Pro sert plusieurs domaines depuis un même serveur. **Paramètres** > **Domaine** liste le **Premier domaine**, que vous appliquez comme décrit plus haut, puis les **Autres domaines**. Chaque domaine a sa propre connexion : les personnes d'un domaine ne voient jamais la connexion d'un autre domaine. Les tableaux de bord partagés restent sur le premier domaine. Les éditions sont comparées sur [catena.run](https://catena.run/fr/#pricing).
+Catena Pro sert plusieurs domaines depuis un même serveur. **Paramètres du serveur** > **Domaine** liste le **Premier domaine**, que vous appliquez comme décrit plus haut, puis les **Autres domaines**. Chaque domaine a sa propre connexion : les personnes d'un domaine ne voient jamais la connexion d'un autre domaine. Les tableaux de bord partagés restent sur le premier domaine. Les éditions sont comparées sur [catena.run](https://catena.run/fr/#pricing).
 
 ### Ajouter un domaine
 
 Le domaine doit être dans le même compte Cloudflare que le premier domaine.
 
 1. Dans Cloudflare, créez un jeton avec **Zone:DNS:Edit** sur le domaine à ajouter.
-2. Ouvrez **Paramètres** > **Domaine**.
+2. Ouvrez **Paramètres du serveur** > **Domaine**.
 3. Sous **Autres domaines**, collez le jeton dans **Jeton d'API Cloudflare de ce domaine**. Les domaines qu'il atteint remplissent la liste.
 4. Choisissez le domaine dans **Domaine**, puis appuyez sur **Ajouter le domaine**.
 
@@ -123,4 +123,5 @@ Quand un abonnement prend fin, ou sans abonnement, les domaines supplémentaires
 
 - "Jeton d'API Cloudflare refusé" : confirmez dans Cloudflare que le jeton est actif et qu'il a été créé avec les permissions ci-dessus, sur le bon compte.
 - Le domaine manque dans la liste : le jeton ne l'atteint pas. Créez le jeton sur la zone, ou ajoutez la zone au jeton.
-- Les adresses publiques restent injoignables bien au-delà de quelques minutes : ouvrez **Configuration du serveur** dans **Paramètres** et lisez le journal de la dernière tentative. Relancer **Appliquer** est sans danger.
+- Les adresses publiques restent injoignables bien au-delà de quelques minutes : ouvrez **Paramètres du serveur** > **Mises à jour et configuration** et lisez le journal de la dernière tentative dans **Configuration du serveur**. Relancer **Appliquer** est sans danger.
+- Le domaine ne répond rien après un changement : appuyez sur **Redémarrer le tunnel**, qui redémarre le tunnel portant les domaines du serveur, dans **Paramètres du serveur** > **Domaine**.

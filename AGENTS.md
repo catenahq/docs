@@ -36,7 +36,7 @@ token.
 - Standing rule: Catena is fully self-hosted. The
   READER is the admin who owns and runs the VPS. Address the reader
   ("you", "your"; "vous", "votre" in French) and give steps in the
-  imperative ("Open **System**", "Ouvrez **Système**"). What the system
+  imperative ("Open **Overview**", "Ouvrez **Vue d'ensemble**"). What the system
   does stays in the third person. Point at the
   concrete tool or another doc (Tailscale SSH, the recovery keyset +
   self-restore, provider rescue mode, credential regeneration in the

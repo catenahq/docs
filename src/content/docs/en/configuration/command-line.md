@@ -85,7 +85,7 @@ The action runs inside the panel, whether or not anyone watches its output. If y
 
 ## The audit log
 
-An action that changes the server leaves one record in the audit log, like a click in the panel. The record names the action, the person, the address and the exit status, and carries the channel it came through: `cli` for the command line, `panel` for the browser. Read-only actions leave no record. The **Audit log** panel (Catena Business) shows the records; see [People and audit trail](/en/features/single-sign-on/#people-and-audit-trail).
+An action that changes the server leaves one record in the audit log, like a click in the panel. The record names the action, the person, the address and the exit status, and carries the channel it came through: `cli` for the command line, `panel` for the browser. Read-only actions leave no record. **Reports and logs** > **Audit log** (Catena Business) shows the records; see [People and audit trail](/en/features/single-sign-on/#people-and-audit-trail).
 
 The record carries your server's admin email. To record another person, add `--as`:
 

@@ -1,6 +1,6 @@
 ---
 title: "Alerts"
-description: "Choosing which alerts the server sends and where they go: email addresses and webhook addresses, the test alert, the Alerts page, the off-site heartbeat address, and how service, resource and job alerts reach you."
+description: "Choosing which alerts the server sends and where they go: email addresses and webhook addresses, the test alert, the Alerts tab, the off-site heartbeat address, and how service, resource and job alerts reach you."
 ---
 
 The server tells you about its own events: an update available or failed, a vulnerability, a restart needed, a certificate not renewed, the paid features locking, and alerts that stop reaching a destination. Every alert is off until you turn it on, except **Paid features locked**. Each alert goes to the email addresses you list and to the webhook addresses you save, on every edition.
@@ -9,14 +9,14 @@ Alerts about services and resources come from two other on-server tools: the ser
 
 ## Fields
 
-**Settings** > **Alerts** holds these fields, then the **Webhook addresses** card below it.
+**Monitoring** > **Alert settings** holds these fields, then the **Webhook addresses** card below it.
 
 | Field | Purpose |
 |---|---|
 | **Alert email addresses** | Up to ten email addresses, each just the address, separated by commas or spaces. Leave it empty to send to the admin email. |
 | One field per alert | **Off** or **On**. See [Alert types](#alert-types). |
 | **Lowest vulnerability level named in alerts** | The threshold of the vulnerability alerts. **Exploited vulnerabilities only** names the ones CISA lists as exploited. **Exploited and critical vulnerabilities** adds the critical ones fixed by an update on offer. **Exploited, critical and high vulnerabilities** adds the high ones fixed by an update on offer. It reads as the first one until you choose another. |
-| **Off-site heartbeat address** | The ping address of a check at an outside monitoring service, such as a free healthchecks.io check. Used by the off-site heartbeat (Catena Pro), which you turn on in [Schedules](/en/configuration/schedules/). See [Off-site heartbeat](#off-site-heartbeat). |
+| **Off-site heartbeat address** | The ping address of a check at an outside monitoring service, such as a free healthchecks.io check. Used by the off-site heartbeat (Catena Pro), which you turn on in the **Off-site heartbeat** section of the same tab (see [Schedules](/en/configuration/schedules/)). See [Off-site heartbeat](#off-site-heartbeat). |
 
 A blank **Alert email addresses** field leaves the list as it is. To empty the list, tick **Send to the admin email only** under the field and save. Nothing is saved while an address is refused: the field shows "Up to ten email addresses, each just the address, separated by commas or spaces."
 
@@ -98,20 +98,20 @@ After saving, press **Send a test alert** to see whether the service takes the m
 - "The test alert reached no destination."
 - "Nothing to send to yet: set up outgoing mail, or add a webhook address."
 
-The result also updates the state of each destination on the Alerts page.
+The result also updates the state of each destination on the **Alerts** tab.
 
 A destination that does not answer is tried again after a longer wait each time, up to one hour, and given up on after 24 hours. The reason is always in words: "the mail relay could not be reached", "no answer came in time", "the secure connection failed", "the mail relay refused it (code `<number>`)", "the service answered with error `<number>`", "the address leads to this server or a private network, where alerts are not sent", or "the sending failed".
 
-## The Alerts page
+## The Alerts tab
 
-**Alerts** in the main menu, for an administrator, shows what the server has raised and where it goes. Its **Alert settings** link opens **Settings** > **Alerts**.
+**Monitoring** > **Alerts**, for an administrator, shows what the server has raised and where it goes. Its **Alert settings** link opens **Monitoring** > **Alert settings**.
 
 - **Sending** gives the time of the last check, says whether the emails go to the admin email or how many addresses the list holds, and warns when outgoing mail is not set up.
 - **Destinations** lists each destination by its kind and position, and a webhook by its host, never by its address, with its state: "Working. Last delivery `<time>`.", "Nothing has been sent to it yet.", "The last attempt failed (`<time>`): `<reason>`." or "Failing since `<time>`: `<reason>`."
 - **Open alerts** lists what is open now, since when, whether it was sent or is waiting to be sent, and when the next reminder is due.
 - **Recent history** lists what happened in the last 30 days: alert raised, condition ended, message sent, ending message sent, reminder sent, sending given up and dropped.
 
-When a destination has failed for a day, a banner on every admin page reads "Alerts are not reaching one of their destinations. The Alerts page shows which." and links to the page. The **Alerts not delivered** alert, when it is on, tells you through the other destinations.
+When a destination has failed for a day, a banner on every admin page reads "Alerts are not reaching one of their destinations. Fix it on the Alert settings tab, under Monitoring: Send a test alert tries each one." The **Alerts** tab shows which destination. The **Alerts not delivered** alert, when it is on, tells you through the other destinations.
 
 ## Uptime check
 
@@ -131,16 +131,16 @@ A monitor on the server cannot report an outage that takes the whole server down
 
 ## How service and job alerts flow
 
-Service, resource and scheduled job alerts are all sent by the control panel, to the email addresses and webhook addresses of **Settings** > **Alerts**, through the service chosen in [Outgoing email](/en/configuration/email/).
+Service, resource and scheduled job alerts are all sent by the control panel, to the email addresses and webhook addresses of **Monitoring** > **Alert settings**, through the service chosen in [Outgoing email](/en/configuration/email/).
 
 1. The uptime check checks Catena's own services (the admin panel, Keycloak, Beszel and, once a domain is set, the Cloudflare tunnel), every address of every application and the addresses you added, every minute. After 3 failed checks in a row it raises an alert, and after 2 good answers it resolves it.
 2. The uptime check posts each alert to the control panel, which sends it as **Service down** when that alert is on.
 3. Beszel watches the server with rules created once and never overwritten: status (agent silent) for 5 minutes, CPU at 90% for 10 minutes, memory at 90% for 10 minutes, disk at 85% for 10 minutes. It posts each alert to the control panel, which sends it as **Resource alert** when that alert is on.
-4. Scheduled jobs (backup, repository check, restore test, offsite copy, maintenance, vulnerability watch, off-site heartbeat, restart probe) report each run to the control panel. A run that failed raises the job's own alert (**Backup failed**, **Restore test failed**, **Offsite copy failed**, **Backup repository check failed**) or, for the others, **Scheduled job late**. The control panel itself notices a job that missed its run, by its schedule plus a margin. The maintenance reports to the backup and offsite copy only while its backup and offsite copy steps are on (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)). The vulnerability watch also raises **Scheduled job late** when it cannot run (see [the second alert on the Vulnerabilities page](/en/configuration/vulnerabilities/#alerts)).
+4. Scheduled jobs (backup, repository check, restore test, offsite copy, maintenance, vulnerability watch, off-site heartbeat, restart probe) report each run to the control panel. A run that failed raises the job's own alert (**Backup failed**, **Restore test failed**, **Offsite copy failed**, **Backup repository check failed**) or, for the others, **Scheduled job late**. The control panel itself notices a job that missed its run, by its schedule plus a margin. The maintenance reports to the backup and offsite copy only while its backup and offsite copy steps are on (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)). The vulnerability watch also raises **Scheduled job late** when it cannot run (see [the second alert on the Vulnerabilities tab](/en/configuration/vulnerabilities/#alerts)).
 
 ## Send error reports to Catena support
 
-**Settings** > **Error reports to Catena support** lets a server tell Catena when one of Catena's own checks fails or recovers. It is on every edition and off until you turn it on. On Catena Pro or Catena Business, support can then help you before a small fault becomes a large one. Without a paid subscription, the reports help Catena find and fix problems in the product: the server signs up with a random install identity it keeps for itself, tied to no licence, and a report opens no support ticket.
+**Server settings** > **Subscription and support**, in **Error reports to Catena support**, lets a server tell Catena when one of Catena's own checks fails or recovers. It is on every edition and off until you turn it on. On Catena Pro or Catena Business, support can then help you before a small fault becomes a large one. Without a paid subscription, the reports help Catena find and fix problems in the product: the server signs up with a random install identity it keeps for itself, tied to no licence, and a report opens no support ticket.
 
 To turn it on:
 
@@ -164,15 +164,15 @@ Support tickets and replies come with Catena Pro and Catena Business, and suppor
 
 - **Monitoring** > **Uptime** in the admin panel: the state of every checked service and address, with its share of the last 24 hours, 7, 30 or 90 days.
 - `https://beszel.yourdomain.com`: Beszel, with the server's resource graphs.
-- The **System** page of the admin panel: the title of **Resources** opens Beszel, the title of **Monitoring** opens the **Uptime** tab, and the title of **Alerts** opens the **Alerts** page. The **Alerts** card lists what needs attention now (each scheduled job that failed or is late, a pending restart, and each resource alert, named by its key), and "No alert" when there is nothing; the services that are down are on the **Monitoring** card; the **Scheduled jobs** card names each job that is turned on, with a grey dot and "not reporting yet" for one that has not reported.
+- The **Overview** of the admin panel: the title of **Resources** opens Beszel, the title of **Monitoring** opens the **Uptime** tab, and the title of **Alerts** opens the **Alerts** tab. The **Alerts** card lists what needs attention now (each scheduled job that failed or is late, a pending restart, and each resource alert, named by its key), and "No alert" when there is nothing; the services that are down are on the **Monitoring** card; the **Scheduled jobs** card names each job that is turned on, with a grey dot and "not reporting yet" for one that has not reported.
 
 You can change the subdomain names in [Domain and Cloudflare](/en/configuration/domain/).
 
 ## Troubleshooting
 
-- An alert you turned on never arrives: check that a destination exists (outgoing mail set, or a webhook address saved), then press **Send a test alert**. The **Alerts** page shows each destination's state and what is waiting to be sent.
+- An alert you turned on never arrives: check that a destination exists (outgoing mail set, or a webhook address saved), then press **Send a test alert**. The **Alerts** tab shows each destination's state and what is waiting to be sent.
 - An alert arrives only once: an alert is sent once while its condition lasts. Turn on its reminder to hear about it again every seven days.
-- Nothing arrives by email, but webhooks work: **Send mail through** is set to **No outgoing mail** in **Settings** > **Outgoing mail**, or the mail went to the spam folder.
+- Nothing arrives by email, but webhooks work: **Send mail through** is set to **No outgoing mail** in **Server settings** > **Mail**, or the mail went to the spam folder.
 - A webhook address is refused: it must be a public https address, and not one that leads to this server or a private network. The card lists each refused address by its position with the reason.
-- A job shows failed or late on the **System** page: the job failed, or did not run at its schedule. Check the **Log** and [Schedules](/en/configuration/schedules/).
-- A failed or late job sent no message: turn on its alert in **Settings** > **Alerts** (**Backup failed**, **Restore test failed**, **Offsite copy failed**, **Backup repository check failed** or **Scheduled job late**). Every one is off until you do.
+- A job shows failed or late on the **Overview**: the job failed, or did not run at its schedule. Check the **Log** and [Schedules](/en/configuration/schedules/).
+- A failed or late job sent no message: turn on its alert in **Monitoring** > **Alert settings** (**Backup failed**, **Restore test failed**, **Offsite copy failed**, **Backup repository check failed** or **Scheduled job late**). Every one is off until you do.

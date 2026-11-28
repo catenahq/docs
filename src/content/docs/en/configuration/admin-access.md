@@ -9,7 +9,7 @@ SSH on the server is always key-only, with no root login and no passwords. Publi
 
 ## Choose a control plane
 
-In **Settings** > **Admin access tunnel**, **Private network control plane** offers:
+In **Security** > **Private network and SSH**, the **Admin access tunnel** section's **Private network control plane** offers:
 
 | Option | Meaning |
 |---|---|

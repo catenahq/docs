@@ -31,7 +31,7 @@ Une fois votre domaine appliqué, chaque service répond sur son propre sous-dom
 | `dash.yourdomain.com` | Le panneau d'administration |
 | `beszel.yourdomain.com` | Graphiques de ressources Beszel |
 
-Vous pouvez changer chaque nom dans **Paramètres** > **Sous-domaines des applications d'infrastructure**. Tant que vous n'avez appliqué aucun domaine, rien n'est publié et vous atteignez le panneau par un transfert de port SSH (voir [Installation](/fr/installation/)).
+Vous pouvez changer chaque nom dans **Paramètres du serveur** > **Domaine**, dans **Sous-domaines des applications d'infrastructure**. Tant que vous n'avez appliqué aucun domaine, rien n'est publié et vous atteignez le panneau par un transfert de port SSH (voir [Installation](/fr/installation/)).
 
 ## Éditions
 
