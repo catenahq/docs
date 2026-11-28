@@ -9,7 +9,7 @@ Le SSH du serveur est toujours par clé seulement, sans connexion root et sans m
 
 ## Choisir un plan de contrôle
 
-Dans **Paramètres** > **Tunnel d'accès administrateur**, **Plan de contrôle du réseau privé** propose :
+Dans **Sécurité** > **Réseau privé et SSH**, le champ **Plan de contrôle du réseau privé** de la section **Tunnel d'accès administrateur** propose :
 
 | Option | Sens |
 |---|---|

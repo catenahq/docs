@@ -32,8 +32,10 @@ npm run check     # astro check + starlight-links-validator
 ## Site layout
 
 The sidebar follows the panel: a home page, one page per capability
-under `features/`, `installation`, one page per panel setting under
-`configuration/`, and `configure-apps` for the labels an app carries.
+under `features/`, `installation`, the pages under `configuration/` in the
+order of the panel menu areas (monitoring, security, backups, restore,
+maintenance, people, server settings), and `configure-apps` for the labels
+an app carries.
 `astro.config.mjs` maps the addresses of removed pages to the page
 that covers their subject, so outside links keep resolving.
 

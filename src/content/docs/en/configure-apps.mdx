@@ -17,28 +17,28 @@ Catena manages an app from labels written in its compose file: it publishes the 
 
 ## Add an app from a repository
 
-Administrators add apps with **Add an application**, above the cards of the **Apps** page, and configure them from each app's page, opened with the gear on its card. Each app lives in its own folder, which is in every backup and runs the app without Catena (see [Restore one app on any machine](/en/features/backup-restore-migrate/#restore-one-app-on-any-machine)).
+Administrators add apps in **Apps** > **Add an application**, and configure them from each app's page, opened with the gear on its card in **Apps** > **Applications**. Each app lives in its own folder, which is in every backup and runs the app without Catena (see [Restore one app on any machine](/en/features/backup-restore-migrate/#restore-one-app-on-any-machine)).
 
 An app comes from a git repository on the server's list; Catena's catalog is on it from the start. To add an app:
 
-1. Open **Apps** and press **Add an application**.
-2. Choose the **Repository**, enter the **Application** name and press **Show versions**. After you publish a new app or version, press **Read again** to read the repository's list at once.
-3. Choose a **Version**: a tag the repository published for the app.
-4. Optionally enter **Name on this server**: lower-case letters, digits and hyphens.
-5. Press **Add**.
+1. Open **Apps** > **Add an application**. Each repository on the list has its own group of cards, one for each of its apps. After you publish a new app or version, press **Read again** in the group to read the repository's list at once.
+2. Find the app's card. **About** on the card shows what the app is. The app is added at the newest version its repository published.
+3. When the name is already used on this server, a **Name on this server** field appears, filled with a free name: keep it or type another one, in lower-case letters, digits and hyphens.
+4. Press **Add**. The button reads **Adding**, then **Added**, beside **Open its settings**.
 
-Catena fetches the app at that version, checks its compose file (see [Check an app with the panel](#check-an-app-with-the-panel)) and leaves the app stopped; a file with an error is refused.
+Catena fetches the app at that version, checks its compose file (see [Check an app with the panel](#check-an-app-with-the-panel)) and leaves the app stopped; a file with an error is refused. To start from another version, choose it on the **Update** tab of the app's page before the first start.
 
-Press the gear on the app's card, enter its settings (see [Settings, deploy, take down and delete](#settings-deploy-take-down-and-delete)), then press **Deploy application** in **Overview**. The app reads **Starting** until it has answered its ready question (see [Declare the backup mode and update steps](#declare-the-backup-mode-and-update-steps-optional)).
+Press **Open its settings**, enter the app's settings (see [Settings, deploy, take down and delete](#settings-deploy-take-down-and-delete)), then press **Deploy application** on the **Overview** tab. The app reads **Starting** until it has answered its ready question (see [Declare the backup mode and update steps](#declare-the-backup-mode-and-update-steps-optional)).
 
 ### Settings, deploy, take down and delete
 
-Each app has a page of its own. The **On this page** card opens one part at a time:
+Each app has a page of its own, opened with the gear on its card in **Apps** > **Applications**, with one tab for each part:
 
-- **Overview.** **Deploy application** (**Redeploy application** while the app runs) deploys the settings file and the compose file as they are. **Take down application** removes the app's services and keeps its data, files and settings. **Delete application and data**, on while the app is down, erases the app and all its data, after the page says the date of the latest backup that holds the app (see [Restore](/en/features/backup-restore-migrate/)); when no backup holds it, the page warns that nothing can bring it back and asks you to type the app's name.
-- **Settings.** **Open the settings** shows the app's settings file, every value as the file holds it. **Save the settings file** deploys nothing: **Redeploy application** applies it to a running app, and an app that is down takes it at its next deploy. After the app's first start, a generated value that the app keeps its own copy of asks for a confirmation tick: change the app's copy first. A value the app takes only before its first start, such as the folder it keeps its files in (see [Keep an application's files on a disk you attach](/en/configuration/backups/#keep-an-applications-files-on-a-disk-you-attach)), is locked once the app has run. A line that Catena writes itself cannot be changed.
+- **Overview.** The **Name** field, then **Deploy application** (**Redeploy application** while the app runs) deploys the settings file and the compose file as they are. **Take down application** removes the app's services and keeps its data, files and settings. **Delete application and data**, on while the app is down, erases the app and all its data, after the page says the date of the latest backup that holds the app (see [Restore](/en/features/backup-restore-migrate/)); when no backup holds it, the page warns that nothing can bring it back and asks you to type the app's name.
+- **Settings.** **Back up now** starts a backup, and the line above it names the latest backup that holds the app. **Open the settings** shows the app's settings file, every value as the file holds it. **Save the settings file** deploys nothing: **Redeploy application** applies it to a running app, and an app that is down takes it at its next deploy. After the app's first start, a generated value that the app keeps its own copy of asks for a confirmation tick: change the app's copy first. A value the app takes only before its first start, such as the folder it keeps its files in (see [Keep an application's files on a disk you attach](/en/configuration/backups/#keep-an-applications-files-on-a-disk-you-attach)), is locked once the app has run. A line that Catena writes itself cannot be changed.
 - **Logs.** The newest lines of each service, in a console (see [Consoles](/en/features/admin-dashboard/#consoles)).
-- **Vulnerabilities.** What the vulnerability watch found (see [Vulnerabilities page](/en/configuration/vulnerabilities/#vulnerabilities-page)).
+- **Uptime.** Each address of the app, its state and its share of each span (see [Monitoring and alerts](/en/features/monitoring-alerts/)).
+- **Vulnerabilities.** What the vulnerability watch found (see [Vulnerabilities tab](/en/configuration/vulnerabilities/#vulnerabilities-tab)).
 - **Update.** **Version** chooses the version before the first start; after it, the update on offer shows here (see [updates](/en/configuration/updates/#apps-added-from-a-repository) and [Apps changed outside Catena](/en/configuration/updates/#apps-changed-outside-catena)).
 
 ### Changes that run together
@@ -47,7 +47,7 @@ Changes to two apps run at the same time. A change waits for another change to t
 
 ### Repositories
 
-**Repositories**, under **Manage applications**, lists the repositories you can add apps from. Enter the **Repository address** (an `https://` address with no password, query or fragment) and, for a private repository, an **Access token**. Tick **Trusted: apply its updates by themselves** only for a repository whose author you trust, then press **Save repository**.
+**Apps** > **Repositories** lists the repositories you can add apps from. Enter the **Repository address** (an `https://` address with no password, query or fragment) and, for a private repository, an **Access token**. Tick **Trusted: apply its updates by themselves** only for a repository whose author you trust, then press **Save repository**.
 
 A repository holds `blueprints/<app>/docker-compose.yml` with the app's other files beside it, at most 500 files and 5 MiB, with no link or submodule. It publishes each version as a tag spelled `<app>/<version>-<revision>`, such as `my-app/1.2.3-1`, where the version and the revision use letters, digits and the characters `.`, `_`, `+` and `-`.
 
@@ -83,8 +83,8 @@ A service that carries `vps.route.host` has a public **address**, and its port, 
 
    <Code code={publishedPort} lang="yaml" />
 
-7. **Plan the data.** Named volumes are in every backup; declare each by name, because a single-app restore cannot reach an anonymous volume. A bind mount outside the apps area makes the backup fail, unless you list the folder under **Settings** > **Backup repository** > **Other folders to back up** (see [Backups and S3 storage](/en/configuration/backups/) and rule [X17](#x17)). Databases are dumped before each backup, chosen by image name: `postgres` (as the user in `POSTGRES_USER`), `mariadb` and `mysql` (which needs `MARIADB_ROOT_PASSWORD` or `MYSQL_ROOT_PASSWORD`). Other engines, such as MongoDB or SQLite, get no dump: use the app's own export. A backup pauses the app only when its file declares a backup mode (see [Declare the backup mode and update steps](#declare-the-backup-mode-and-update-steps-optional)).
-8. **Publish, add and check.** Put the file in a git repository, tag the version, save the repository under **Repositories**, add the app, enter its passwords and keys as settings (they stay out of the file) and press **Deploy application**. Then open the address: its tile is on the **Apps** tab and its status-page card turns green (see [Troubleshooting](#troubleshooting)).
+7. **Plan the data.** Named volumes are in every backup; declare each by name, because a single-app restore cannot reach an anonymous volume. A bind mount outside the apps area makes the backup fail, unless you list the folder under **Backups** > **Destination** > **Other folders to back up** (see [Backups and S3 storage](/en/configuration/backups/) and rule [X17](#x17)). Databases are dumped before each backup, chosen by image name: `postgres` (as the user in `POSTGRES_USER`), `mariadb` and `mysql` (which needs `MARIADB_ROOT_PASSWORD` or `MYSQL_ROOT_PASSWORD`). Other engines, such as MongoDB or SQLite, get no dump: use the app's own export. A backup pauses the app only when its file declares a backup mode (see [Declare the backup mode and update steps](#declare-the-backup-mode-and-update-steps-optional)).
+8. **Publish, add and check.** Put the file in a git repository, tag the version, save the repository in **Apps** > **Repositories**, add the app in **Apps** > **Add an application**, enter its passwords and keys as settings (they stay out of the file) and press **Deploy application**. Then open the address: its tile is on **Apps** > **Applications** and its status-page card turns green (see [Troubleshooting](#troubleshooting)).
 
 ## Sign in with Catena accounts (optional)
 
@@ -206,7 +206,7 @@ The `vps.auth.oidc` labels on `app` have Nextcloud's callback `https://nextcloud
 
 The **Compose checker** reads a compose file the way Docker Swarm and your server will, before you deploy it. Only administrators see it.
 
-1. Open **Apps**, then **Compose checker** in the menu at the right.
+1. Open **Apps** > **Compose checker**.
 2. Enter the **App name**, paste the compose file in **Compose file** and select **Check**.
 3. Read the findings: each carries its level, its rule and what to change. **What this means** opens the rule in the lists below.
 4. When corrections apply, copy the **Corrected file** into the app's file in your repository and publish a new version.

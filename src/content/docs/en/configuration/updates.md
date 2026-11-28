@@ -19,21 +19,21 @@ On Community, the maintenance updates no application; you update an app added fr
 
 Debian's automatic security updates run on every server, in every edition. They cover the security suite, stable updates, point releases and the private-network client's own repository. They never restart the server by themselves.
 
-A restart is needed when an update replaces something that is already running. The server is asked whether one is due when a page loads, and the answer is kept for 30 seconds, so the banner and the card clear soon after a restart. While one is due, every admin page shows "An installed update takes effect only after this server restarts. Restart it from the System page." and the **System** page lists what asked for it and which services still run on replaced libraries. When the server does not answer, the **Restart** card reads "Unknown: this server did not answer the restart check. Reload the page in a minute to ask again."
+A restart is needed when an update replaces something that is already running. The server is asked whether one is due when a page loads, and the answer is kept for 30 seconds, so the banner and the card clear soon after a restart. While one is due, every admin page shows "Server updates need a restart to apply." with **Restart now**, and the **Restart** card of **Maintenance** > **System packages** lists what asked for it and which services still run on replaced libraries. When the server does not answer, that card reads "Unknown: this server did not answer the restart check. Reload the page in a minute to ask again."
 
 To restart:
 
-1. Open **System** > **Restart**.
+1. Open **Maintenance** > **System packages**, to the **Restart** card.
 2. Tick "I understand this stops every application on this server for about a minute."
 3. Press **Restart this server**.
 
-When the maintenance and its **Restart** step are on, its last step restarts the server when one is due and then checks that every service came back. The **System** page reports "Last restart by the maintenance" and its outcome, and the Log records it. Restarting is otherwise left to you because the downtime is a decision.
+When the maintenance and its **Restart** step are on, its last step restarts the server when one is due and then checks that every service came back. The **Restart** card reports "Last restart by the maintenance" and its outcome, and the Log records it. Restarting is otherwise left to you because the downtime is a decision.
 
-Under **Actions** > **Ops**, **Pending apt updates** lists what is waiting and **Recent auto-upgrade log** shows what the automatic updates did.
+On **Maintenance** > **System packages**, **Pending updates** lists what is waiting and **Automatic upgrade log** shows what the automatic updates did.
 
 ## Control panel version
 
-Open **Settings** > **Control panel version**.
+Open **Server settings** > **Updates and configuration**, to the **Control panel version** section.
 
 1. **Running now** shows the version the server runs.
 2. Pick the target under **Version to install**. The list holds the published versions of this same panel. When the list cannot be fetched, the field becomes a text box and you type the version (for example `v1.2.3`); only a version of this same panel is accepted.
@@ -44,7 +44,7 @@ The section follows the update through Downloading, Installing, Restarting, Chec
 
 An update brings the newer versions of Catena's own services that were tested together with it (see [Catena's own services](#catenas-own-services)). It checks the server's health again after applying its configuration, and one that makes the server less healthy than before is put back automatically, along with the data copied for it (see [Rollback and quarantine](#rollback-and-quarantine)). The section then reads "The last attempt did not finish. This server put the previous version back and is running normally on it, one version behind." with the server's log of the attempt folded below.
 
-The button works in every edition. The **Control panel updates** job on the [Schedules](/en/configuration/schedules/) page (Catena Pro or Catena Business) does the same on a schedule, through the same checks.
+The button works in every edition. The **Control panel updates** job, set on the same tab (see [Schedules](/en/configuration/schedules/); Catena Pro or Catena Business), does the same on a schedule, through the same checks.
 
 ### When the panel cannot update itself
 
@@ -72,23 +72,23 @@ Catena's own services are the sign-in service, the reverse proxy, the monitoring
 - **Newer minor and major versions, with a control panel update.** They arrive only with a control panel update (see [Control panel version](#control-panel-version)), after they were tested together before release. The control panel's own update takes any newer version.
 - **The tunnel connector.** It is the one exception: after the waiting period and the vulnerability check, it takes any newer release by itself. The move stands only once the new connector reconnects to Cloudflare; otherwise the server puts the previous one back by itself.
 
-The **Monitoring** card of the **System** page names each of them that stops answering (see [Monitoring and alerts](/en/features/monitoring-alerts/)).
+The **Monitoring** card of the **Overview** names each of them that stops answering (see [Monitoring and alerts](/en/features/monitoring-alerts/)).
 
 A service that keeps data has it copied before it moves, and put back if the move rolls back (see [Rollback and quarantine](#rollback-and-quarantine)).
 
 ## Applications (Catena Pro)
 
-The maintenance updates every application on the **Apps** page, and Catena's own services as described in [Catena's own services](#catenas-own-services). It first takes a backup and verifies it, and stops before any update if that fails, unless you left the backup step out (see [Schedules](/en/configuration/schedules/#maintenance)). You can leave out any step, and Catena warns when the combination is unsafe (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)).
+The maintenance updates every application listed in **Apps** > **Applications**, and Catena's own services as described in [Catena's own services](#catenas-own-services). It first takes a backup and verifies it, and stops before any update if that fails, unless you left the backup step out (see [Schedules](/en/configuration/schedules/#maintenance)). You can leave out any step, and Catena warns when the combination is unsafe (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)).
 
 An application is updated in two ways, and the maintenance does both: it moves an application to a newer version of itself from its repository, then moves the images inside each application file to newer tags.
 
 ### Apps added from a repository
 
-You add an application from a repository on the server's list (see [Add an app from a repository](/en/configure-apps/#add-an-app-from-a-repository)). The repository publishes each version of an application as a tag, written `<app>/<version>-<revision>`, and the **Apps** page shows the one an application runs as "Version `<tag>` from `<repository>`". A newer version is a newer tag of the same application.
+You add an application from a repository on the server's list (see [Add an app from a repository](/en/configure-apps/#add-an-app-from-a-repository)). The repository publishes each version of an application as a tag, written `<app>/<version>-<revision>`, and **Apps** > **Applications** shows the one an application runs as "Version `<tag>` from `<repository>`". A newer version is a newer tag of the same application.
 
 1. **Waiting period.** A tag is taken only after Catena has seen it for the waiting period (7 days by default, the same setting as for images: see [Waiting period and vulnerability gate](#waiting-period-and-vulnerability-gate)). The count starts when Catena first sees the tag. When the newest tag has not waited long enough, the newest one that has is taken.
 2. **Trusted repository.** The update applies by itself. Catena's catalog is trusted. A repository you add is trusted only if you tick **Trusted: apply its updates by themselves**.
-3. **Repository that is not trusted.** The update is offered and waits for you. The tile shows "Update `<tag>` offered", and the **Update** part of the application's page, opened with the gear on its card, reads "Update to: `<version>`". Tick "Move to version `<version>` now" and press **Update to `<version>`**. The update then runs as one by the maintenance would, without the waiting period (see [Update an app by hand](#update-an-app-by-hand)).
+3. **Repository that is not trusted.** The update is offered and waits for you. The tile shows "Update `<tag>` offered", and the **Update** tab of the application's page, opened with the gear on its card, reads "Update to: `<version>`". Tick "Move to version `<version>` now" and press **Update to `<version>`**. The update then runs as one by the maintenance would, without the waiting period (see [Update an app by hand](#update-an-app-by-hand)).
 4. **Version older than 12 months.** When the version an application runs dates from more than 12 months ago, an update to a newer one is only offered, even from a trusted repository.
 5. **Beyond the update level.** A catalog app has the setting **Automatic updates: major, minor, patch or off** in its settings file, `major` by default (see [The vps.auto-update label](#the-vpsauto-update-label)). The maintenance applies a newer tag only within that level: `minor` stays within the running major version, `patch` within the running minor version, and `off` moves nothing. A newer tag beyond the level is offered as in step 3, and the Log gives the reason. You confirm it as in step 3, whatever the level.
 
@@ -100,7 +100,7 @@ Every update first holds the application: its address answers a bare 503 (servic
 
 After an update stands, Catena keeps the application's previous files and the copies of its data for 14 days and until a backup taken after the update has succeeded, whichever is later. While they exist, an administrator can put the application back as it was before the update, on every edition:
 
-1. On the **Apps** page, open the application's page. While the copies exist, its **Update** part offers "Put back the previous version", with a note that the files and data go back to how they were before the update.
+1. On **Apps** > **Applications**, open the application's page with the gear on its card. While the copies exist, its **Update** tab offers "Put back the previous version", with a note that the files and data go back to how they were before the update.
 2. Tick "Put `<app>` back to what it ran before its last update".
 3. Press **Put back the previous version**.
 
@@ -108,7 +108,7 @@ The revert stops the application, puts back its previous files and data and star
 
 ### Apps changed outside Catena
 
-Catena updates an application only while its files and its services are what Catena last deployed. The **Apps** page says when they are not, with a badge on the application's page and on its line under **Manage applications**:
+Catena updates an application only while its files and its services are what Catena last deployed. **Apps** > **Applications** says when they are not, with a badge on the application's card and on the **Overview** tab of its page:
 
 | Badge | Meaning |
 |---|---|
@@ -117,7 +117,7 @@ Catena updates an application only while its files and its services are what Cat
 | **Own version of the file** | The files and services are as deployed, but the compose file is not that of a version of a repository. |
 | **Stopped** | The application is stopped. |
 
-The maintenance leaves such an application alone, and a revert refuses it. A service that runs on the server without having been added by Catena is listed under **Outside Catena** and is never updated. Portainer and Arcane are optional apps of the catalog. The applications you deploy with them are in this group: Catena gives them routes, sign-in, monitoring and backups of their data through their labels, and their updates are that manager's job. Catena updates Portainer and Arcane themselves.
+The maintenance leaves such an application alone, and a revert refuses it. A service that runs on the server without having been added by Catena is listed under **Outside Catena** on **Apps** > **Applications** and is never updated. Portainer and Arcane are optional apps of the catalog. The applications you deploy with them are in this group: Catena gives them routes, sign-in, monitoring and backups of their data through their labels, and their updates are that manager's job. Catena updates Portainer and Arcane themselves.
 
 ### Which images are eligible
 
@@ -131,7 +131,7 @@ An app added from a repository takes from a registry only the patch releases of 
 
 ### Waiting period and vulnerability gate
 
-A new release is only adopted after it has waited a number of days, 7 by default. The wait counts from the date the version was first published, as the server first saw it: when a registry publishes the same version again, for example rebuilt on a newer base image, the wait does not start over. To change it, set **Days a new version waits before an update takes it** (0 to 90, where 0 means no wait) beside **Updates** on the **Schedules** page (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)). A release no source can date is adopted only when its scan is clean.
+A new release is only adopted after it has waited a number of days, 7 by default. The wait counts from the date the version was first published, as the server first saw it: when a registry publishes the same version again, for example rebuilt on a newer base image, the wait does not start over. To change it, set **Days a new version waits before an update takes it** (0 to 90, where 0 means no wait) beside **Updates** on **Maintenance** > **Schedule and steps** (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)). A release no source can date is adopted only when its scan is clean.
 
 Before an update, the candidate releases are scanned for known vulnerabilities (Trivy, high and critical severities, up to four candidates):
 
@@ -150,7 +150,7 @@ Before one of Catena's own services that keeps data moves to a new version, its 
 
 A catalog app's template can set `vps.auto-update=off` on a service whose files a new version may rewrite past what the version before it reads. The maintenance never moves such a service. One catalog service is kept off this way: Plane's object storage.
 
-On every edition, a check each day looks at each of these services for a newer version, and on Catena Pro the maintenance looks too. The check only reports: it moves nothing. When it finds a newer version, the app's tile on the **Apps** tab shows a notice that only administrators see:
+On every edition, a check each day looks at each of these services for a newer version, and on Catena Pro the maintenance looks too. The check only reports: it moves nothing. When it finds a newer version, the app's tile on **Apps** > **Applications** shows a notice that only administrators see:
 
 - "`<service>` is kept off the automatic updates. Version `<new>` is available; it runs `<current>`." names the service, the version it runs and the version found.
 - A second line says what is known of the vulnerabilities. It reads "Not checked for known vulnerabilities." when the scanner is off or could not read the running version, and "The running version has no known high or critical vulnerability with a fix." when it is clean. Otherwise it counts the high or critical vulnerabilities of the running version that have a fix. A newer version is checked only once it is on the server, so until then the line adds "Whether `<new>` fixes them is not known". Once it is on the server, the line reads "`<new>` fixes `<n>` of the `<m>` known high or critical vulnerabilities of the running version and brings `<k>` new ones.", and the confirmation page lists them under **Fixed:** and **New:**.
@@ -159,7 +159,7 @@ The notice disappears when no check has reported for two days, so it never names
 
 To apply the update:
 
-1. On the **Apps** tab, press **Update `<service>`** on the notice.
+1. On **Apps** > **Applications**, press **Update `<service>`** on the notice.
 2. Read the page **Update a service kept off the automatic updates**. It names the service, the version it runs and the version offered.
 3. Tick "I understand that `<service>` pauses while its data is copied, then restarts on the new version, and that the application stops for a few minutes if the update has to be rolled back."
 4. Press **Update `<service>` to `<new>`**.
@@ -175,19 +175,13 @@ The service stays off the automatic updates afterwards, and its next version is 
 
 The tile and the page report where the update got to: "Updating `<service>` to `<new>`.", "`<service>` was updated to `<new>`.", or, when it did not hold, "The update of `<service>` to `<new>` did not hold and was rolled back" with the reason. A rollback that could not finish cleanly needs your attention; the **Log** tab and the server's update log say how far it got.
 
-### Managed updates panel
+### Managed updates tab
 
-The **Managed updates** panel (Catena Pro) shows "Current state:" (IDLE when nothing runs) and a table of the last 14 runs with **Time**, **Terminal state** and **Result**. It reads "No managed-update runs recorded yet." until one has run. Three actions drive it:
-
-| Action | Effect |
-|---|---|
-| **Run the maintenance now** | Runs the whole maintenance immediately, backup first. |
-| **Show managed-update status** | Prints the current state of the maintenance. |
-| **Install managed engines on this server** | Reinstalls the host-side update tools from the image the panel runs; used after a panel update. |
+**Maintenance** > **Managed updates** (Catena Pro) shows "Current state" (IDLE when nothing runs) and a table of the last 14 runs with **Time**, **Terminal state** and **Result**. It reads "No managed-update runs recorded yet." until one has run. **Run the maintenance now**, in the header of every **Maintenance** tab, runs the whole maintenance immediately, backup first.
 
 ## Log events
 
-The **Log** page records every update decision, among them:
+The **Log** (**Reports and logs** > **Log**) records every update decision, among them:
 
 | Event |
 |---|
@@ -199,7 +193,7 @@ The **Log** page records every update decision, among them:
 | Security advisories flagged in host packages or application images, and cleared. |
 | No backup is configured; the updates run without one. |
 | The maintenance completed, or did not complete cleanly and the step that failed. |
-| A combination of steps chosen on the Schedules page is unsafe (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)). |
+| A combination of steps chosen on the Schedule and steps tab is unsafe (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)). |
 | `<app>` was updated to `<version>` but the update could not be recorded, so applying the saved settings puts the previous version back. |
 | The update of `<app>` to `<version>` was rolled back but its record could not be cleared, so applying the saved settings may install `<version>` again. |
 | The update leaves `<app>` alone: a service of it is not running. Its updates resume once the service runs. |
@@ -208,21 +202,21 @@ The **Log** page records every update decision, among them:
 
 ## Update an app by hand
 
-On every edition, Community included, you update an app added from a repository from its own page, at any time after its first start. The **Update** part is on the page of every app that has a folder on this server. Before the first start it holds **Version**, to choose the version the app starts with (see [Settings, deploy, take down and delete](/en/configure-apps/#settings-deploy-take-down-and-delete)). An app not added from a repository reads "It was not added from a repository, so Catena has no newer version to move it to." An app whose folder or settings cannot be read names the problem and reads "Catena cannot check for an update until this is fixed."
+On every edition, Community included, you update an app added from a repository from its own page, at any time after its first start. The **Update** tab is on the page of every app that has a folder on this server. Before the first start it holds **Version**, to choose the version the app starts with (see [Settings, deploy, take down and delete](/en/configure-apps/#settings-deploy-take-down-and-delete)). An app not added from a repository reads "It was not added from a repository, so Catena has no newer version to move it to." An app whose folder or settings cannot be read names the problem and reads "Catena cannot check for an update until this is fixed."
 
-1. Open **Apps** and the app's page, then **Update**.
+1. Open **Apps** > **Applications**, the app's page with the gear on its card, then **Update**.
 2. Read "Running: `<version>`" and "Update to: `<version>`". When the app must pass through other versions on the way, the part says how many.
 3. Tick the confirmation and press **Update to `<version>`**.
 
-From the press, the button reads **Updating** and stays greyed out until the update ends. Beside it, the **Update** part says what the update waits for, such as [another task that changes the whole server](/en/configure-apps/#changes-that-run-together), then each step as it comes: checking the app and the new version, copying its data and databases, deploying and downloading the new version with the amount received, waiting for its services to start, checking that it answers and stays healthy and, when it does not, putting the previous version back. Meanwhile the other buttons of the app's page that change it (deploy, take down, delete, name, settings, back up, [put back the previous version](#revert-an-update)) are unavailable. The page follows the update by itself: at its end, the part reads "Updated to `<version>`.", or "The last update failed on `<date>`:" with the server's reason, which stays until the app's next change. A page you open while the update runs shows the same. A second press while an update runs is refused with "`<app>` is already being updated. Nothing new was started."
+From the press, the button reads **Updating** and stays greyed out until the update ends. Beside it, the **Update** tab says what the update waits for, such as [another task that changes the whole server](/en/configure-apps/#changes-that-run-together), then each step as it comes: checking the app and the new version, copying its data and databases, deploying and downloading the new version with the amount received, waiting for its services to start, checking that it answers and stays healthy and, when it does not, putting the previous version back. Meanwhile the other buttons of the app's page that change it (deploy, take down, delete, name, settings, back up, [put back the previous version](#revert-an-update)) are unavailable. The page follows the update by itself: at its end, the tab reads "Updated to `<version>`.", or "The last update failed on `<date>`:" with the server's reason, which stays until the app's next change. A page you open while the update runs shows the same. A second press while an update runs is refused with "`<app>` is already being updated. Nothing new was started."
 
 The update takes a copy of the app's databases and data first, checks the app's health afterwards and puts the previous version back by itself if the app is less healthy than before (see [Rollback and quarantine](#rollback-and-quarantine)). It skips the waiting period, as an update you start always does.
 
-An update moves an app at most one major version at a time, whether the maintenance or you start it. When the repository publishes a later major version, the **Update** part says that it comes after this update: once this update stands, the part offers the next one. The server refuses a version that is not newer than the one running, that was set aside after a rollback or that is more than one major version ahead, and gives the reason in the part. The part reads "This is the newest version its repository publishes." when there is nothing to move to, and a held update shows why, for example files changed by hand (see [Apps changed outside Catena](#apps-changed-outside-catena)).
+An update moves an app at most one major version at a time, whether the maintenance or you start it. When the repository publishes a later major version, the **Update** tab says that it comes after this update: once this update stands, the tab offers the next one. The server refuses a version that is not newer than the one running, that was set aside after a rollback or that is more than one major version ahead, and gives the reason in the tab. The tab reads "This is the newest version its repository publishes." when there is nothing to move to, and a held update shows why, for example files changed by hand (see [Apps changed outside Catena](#apps-changed-outside-catena)).
 
 ## Community: applications
 
-Without the maintenance, Catena looks for no newer version of your applications and applies none by itself: an application stays on the version you added until you update it by hand (see [Update an app by hand](#update-an-app-by-hand)). The security alerts tell you when an application carries an exploited vulnerability, or a critical or high one that an update on offer fixes (see [Security alerts](/en/configuration/vulnerabilities/#security-alerts-every-edition)). The **Upgrades** category of **Actions** is empty on Community: its buttons arrive with a subscription.
+Without the maintenance, Catena looks for no newer version of your applications and applies none by itself: an application stays on the version you added until you update it by hand (see [Update an app by hand](#update-an-app-by-hand)). The security alerts tell you when an application carries an exploited vulnerability, or a critical or high one that an update on offer fixes (see [Security alerts](/en/configuration/vulnerabilities/#security-alerts-every-edition)). **Run the maintenance now** needs a subscription.
 
 ## Troubleshooting
 
@@ -230,7 +224,7 @@ Without the maintenance, Catena looks for no newer version of your applications 
 |---|---|
 | An application never updates | Its tag is partial or floating, its label is `off` (see [Services kept off the automatic updates](#services-kept-off-the-automatic-updates)), or its newest release is younger than 7 days or adds a vulnerability. |
 | "The last attempt did not finish." under **Control panel version** | The update was put back. Read the log in the section, then retry. |
-| The restart banner stays | Restart from **System** > **Restart**, or let the maintenance do it. |
+| The restart banner stays | Restart from **Maintenance** > **System packages** > **Restart this server**, or let the maintenance do it. |
 | The version list is replaced by a text box | The registry could not be reached; type the version. |
 | An application is never updated, though its repository has newer versions | The application's page shows why: a badge such as **Files changed by hand** (see [Apps changed outside Catena](#apps-changed-outside-catena)), or an offer waiting for you because the repository is not trusted. The **Update** part says why an update is held. |
 | The update leaves an application alone | Fix the service that is down. The next maintenance run takes the application again once every service runs. |

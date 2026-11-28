@@ -9,7 +9,7 @@ Every public address of the server is a name under one domain, served through a 
 
 - A Cloudflare account, with your domain added to Cloudflare and using Cloudflare's name servers (the free plan is enough).
 - A Cloudflare API token with the permissions below.
-- The panel open on **Settings** > **Domain**.
+- The panel open on **Server settings** > **Domain**.
 
 ## The API token
 
@@ -26,7 +26,7 @@ Community attaches a single domain. A token that reaches several domains lists t
 
 ## Apply a domain
 
-1. Open **Settings** > **Domain**.
+1. Open **Server settings** > **Domain**.
 2. Paste the token in **Cloudflare API token**. As soon as you type it, the domains it reaches fill the list. Until then the list reads "Enter a Cloudflare API token to list its domains".
 3. Choose the domain in **Domain**.
 4. Read the warning, then press **Apply**.
@@ -61,7 +61,7 @@ After a domain change, the name shown on the sign-in page at `auth.yourdomain.co
 
 ## Infrastructure app subdomains
 
-**Settings** > **Infrastructure app subdomains** sets the name each of the server's own services answers on, under the domain. Each field shows the name in use.
+**Server settings** > **Domain**, in **Infrastructure app subdomains**, sets the name each of the server's own services answers on, under the domain. Each field shows the name in use.
 
 | Field | Service | Default | Address |
 |---|---|---|---|
@@ -77,18 +77,18 @@ Rules, for the fields above and the same for an application's name:
 - A blank field keeps the name in use. To return to a default, type the default name.
 - The section ends with **Save and apply**: the saved settings are applied and the services behind the renamed addresses restart briefly.
 
-When the panel's own name changes, **Server configuration** first shows "This dashboard moves to {address} once the server serves the new domain. The link to it appears here as soon as it does.", with the new address in place of `{address}`. Once the server serves the new domain, it shows "This dashboard moves to a new address once the configuration is applied. It opens there on its own as soon as the new address answers; until then, the address is:" followed by a link to the new address, which opens as soon as it answers. Your bookmarks to the old address stop working.
+When the panel's own name changes, the **Server configuration** section of **Server settings** > **Updates and configuration** first shows "This dashboard moves to {address} once the server serves the new domain. The link to it appears here as soon as it does.", with the new address in place of `{address}`. Once the server serves the new domain, it shows "This dashboard moves to a new address once the configuration is applied. It opens there on its own as soon as the new address answers; until then, the address is:" followed by a link to the new address, which opens as soon as it answers. Your bookmarks to the old address stop working.
 
 ## Extra domains
 
-Catena Pro serves several domains from one server. **Settings** > **Domain** lists the **First domain**, which you apply as described above, then the **Other domains**. Each domain is its own sign-on: people using one domain never see another domain's login. The shared dashboards stay on the first domain. The editions are compared at [catena.run](https://catena.run/en/#pricing).
+Catena Pro serves several domains from one server. **Server settings** > **Domain** lists the **First domain**, which you apply as described above, then the **Other domains**. Each domain is its own sign-on: people using one domain never see another domain's login. The shared dashboards stay on the first domain. The editions are compared at [catena.run](https://catena.run/en/#pricing).
 
 ### Add a domain
 
 The domain must be in the same Cloudflare account as the first domain.
 
 1. In Cloudflare, create a token with **Zone:DNS:Edit** on the domain to add.
-2. Open **Settings** > **Domain**.
+2. Open **Server settings** > **Domain**.
 3. In **Other domains**, paste the token in **Cloudflare API token for this domain**. The domains it reaches fill the list.
 4. Choose the domain in **Domain**, then press **Add the domain**.
 
@@ -123,4 +123,5 @@ When a subscription lapses, or without one, the extra domains stay saved but are
 
 - "Cloudflare API token rejected": confirm in Cloudflare that the token is active and was created with the permissions above, on the right account.
 - The domain is missing from the list: the token does not reach it. Create the token on the zone, or add the zone to the token.
-- Public addresses stay unreachable well beyond a few minutes: open **Server configuration** in **Settings** and read the last attempt's log. Running the **Apply** again is safe.
+- Public addresses stay unreachable well beyond a few minutes: open **Server settings** > **Updates and configuration** and read the last attempt's log in **Server configuration**. Running the **Apply** again is safe.
+- The domain answers nothing after a change: press **Restart the tunnel**, which restarts the tunnel that carries the server's domains, on **Server settings** > **Domain**.

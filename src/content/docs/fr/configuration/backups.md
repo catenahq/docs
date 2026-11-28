@@ -3,7 +3,7 @@ title: "Sauvegardes et stockage S3"
 description: "Où les sauvegardes sont écrites, comment elles sont chiffrées, ce qu'elles contiennent, et comment la trousse de reprise et les copies hors site les protègent."
 ---
 
-Les sauvegardes sont chiffrées sur le serveur avant d'en sortir et sont écrites dans un seau compatible S3 dont vous êtes propriétaire. Catena ne conserve aucune copie des données. Cette page couvre les réglages de stockage, le mot de passe de sauvegarde, la trousse de reprise, les copies hors site et le lancement manuel d'une sauvegarde. Le moment où les sauvegardes s'exécutent seules, et le nombre conservé, se règlent dans la page [Horaires](/fr/configuration/schedules/).
+Les sauvegardes sont chiffrées sur le serveur avant d'en sortir et sont écrites dans un seau compatible S3 dont vous êtes propriétaire. Catena ne conserve aucune copie des données. Cette page couvre les réglages de stockage, le mot de passe de sauvegarde, la trousse de reprise, les copies hors site et le lancement manuel d'une sauvegarde. Le moment où les sauvegardes s'exécutent seules, et le nombre conservé, se règlent dans [Horaires](/fr/configuration/schedules/).
 
 ## Prérequis
 
@@ -11,11 +11,11 @@ Les sauvegardes sont chiffrées sur le serveur avant d'en sortir et sont écrite
 - Un fournisseur, ou au minimum une région, différent de celui qui héberge le serveur. Une panne ou un incident unique ne peut alors pas emporter à la fois le serveur et ses sauvegardes.
 - Un accès administrateur au panneau (voir [Accès administrateur et réseau privé](/fr/configuration/admin-access/)).
 
-Le seau est un seau ordinaire : les sauvegardes au-delà des nombres de conservation de la page Horaires sont supprimées une fois par jour, et avant chaque copie hors site. Le verrouillage d'objets (Object Lock) et le versionnage appartiennent à la destination d'une [copie hors site](#copies-hors-site), pas à ce seau.
+Le seau est un seau ordinaire : les sauvegardes au-delà des nombres de conservation de **Sauvegardes** > **Horaire et conservation** sont supprimées une fois par jour, et avant chaque copie hors site. Le verrouillage d'objets (Object Lock) et le versionnage appartiennent à la destination d'une [copie hors site](#copies-hors-site), pas à ce seau.
 
 ## Dépôt de sauvegarde
 
-Ouvrez **Paramètres** > **Dépôt de sauvegarde**. Le dépôt est une seule adresse qui contient déjà le point d'accès et le seau :
+Ouvrez **Sauvegardes** > **Destination**. Sa section **Dépôt de sauvegarde** contient les clés et l'adresse du dépôt. Le dépôt est une seule adresse qui contient déjà le point d'accès et le seau :
 
 ```text
 s3:https://<point-d-acces>/<seau>
@@ -46,9 +46,9 @@ Une fois les valeurs stockées, le panneau vérifie le point d'accès et affiche
 
 Les sauvegardes sont chiffrées avec un mot de passe que le serveur génère. Il est affiché une seule fois.
 
-1. Enregistrez l'adresse du dépôt et les deux clés, comme ci-dessus. D'ici là, la section indique : "Saisissez d'abord ci-dessus le dépôt de sauvegarde et ses deux clés : le mot de passe est vérifié contre le dépôt avant d'être conservé."
-2. Sous **Mot de passe de sauvegarde**, appuyez sur **Générer le mot de passe de chiffrement des sauvegardes**.
-3. Copiez aussitôt le mot de passe dans un gestionnaire de mots de passe. La page confirme par "Mot de passe de chiffrement des sauvegardes généré et stocké sur ce serveur." et "Conservez-le dès maintenant dans un gestionnaire de mots de passe. Il n'est plus affiché, et recharger cette page le masque."
+1. Enregistrez l'adresse du dépôt et les deux clés, comme ci-dessus, et appuyez sur **Enregistrer**. Tant que le serveur ne détient aucun mot de passe de sauvegarde, l'enregistrement le génère et l'affiche une seule fois sous **Mot de passe de sauvegarde**, après l'avertissement "Enregistrer cette destination génère le mot de passe de chiffrement des sauvegardes et l'affiche une seule fois, ici. Ayez un gestionnaire de mots de passe sous la main : les sauvegardes sont illisibles sans ce mot de passe, et Catena n'en conserve aucune autre copie."
+2. Quand la destination est enregistrée et que le mot de passe ne l'est pas (le serveur était occupé ou n'a pas répondu), **Mot de passe de sauvegarde** offre **Générer le mot de passe de chiffrement des sauvegardes**. Appuyez dessus.
+3. Copiez aussitôt le mot de passe dans un gestionnaire de mots de passe. La page confirme par "Mot de passe de chiffrement des sauvegardes généré et stocké sur ce serveur." et "Conservez ce mot de passe dès maintenant dans un gestionnaire de mots de passe. Les sauvegardes sont illisibles sans lui." Appuyez sur **Je l'ai conservé** une fois fait.
 
 Le serveur garde le mot de passe pour exécuter les sauvegardes, et Catena n'en conserve aucune autre copie. Sans lui, tout le contenu du seau est illisible. Le mot de passe est aussi nécessaire pour lire ces sauvegardes depuis un autre serveur (voir [Restauration et migration](/fr/configuration/restore-and-migrate/)).
 
@@ -61,7 +61,7 @@ Une fois le mot de passe créé, la section offre deux outils :
 
 ## Trousse de reprise après sinistre
 
-La section **Trousse de reprise après sinistre** liste les quatre valeurs qui reconstruisent à elles seules le serveur sur une machine neuve :
+La section **Trousse de reprise après sinistre** de **Sauvegardes** > **Trousse de reprise** liste les quatre valeurs qui reconstruisent à elles seules le serveur sur une machine neuve :
 
 - l'adresse du dépôt de sauvegarde,
 - la clé d'accès S3,
@@ -70,7 +70,7 @@ La section **Trousse de reprise après sinistre** liste les quatre valeurs qui r
 
 Tout le reste, y compris chaque réglage interne et chaque secret qu'utilisent les applications, se trouve dans la sauvegarde chiffrée. Les valeurs restent masquées dans la page parce qu'elle est joignable de partout, et que les afficher les inscrirait dans l'historique du navigateur et dans les captures d'écran.
 
-**Afficher les valeurs** les affiche une fois. La consultation est consignée dans le journal administratif du serveur, avec le compte et l'heure : "Affichées une fois, et consignées : cette consultation est désormais une entrée du journal administratif de ce serveur, avec le compte et l'heure. Recharger la page les masque de nouveau." Tant que les identifiants de sauvegarde ne sont pas définis, la section indique "La trousse de reprise apparaît une fois les identifiants de sauvegarde ci-dessus définis."
+**Afficher les valeurs** les affiche une fois. La consultation est consignée dans le journal administratif du serveur, avec le compte et l'heure : "Affichées une fois, et consignées : cette consultation est désormais une entrée du journal administratif de ce serveur, avec le compte et l'heure. Recharger la page les masque de nouveau." Tant que la destination de sauvegarde et ses clés ne sont pas enregistrées, la section indique "La trousse de reprise apparaît une fois la destination de sauvegarde et ses clés enregistrées dans l'onglet Destination."
 
 Conservez les quatre valeurs dans un gestionnaire de mots de passe, en entrées séparées, hors du serveur et hors du seau. La reconstruction d'un serveur à partir d'elles est décrite dans la page [Restauration et migration](/fr/configuration/restore-and-migrate/).
 
@@ -111,7 +111,7 @@ Créez une paire de clés par seau de destination, pour que la fuite d'une paire
 | Clé | Droits | Où elle se trouve |
 |---|---|---|
 | Clé de copie | Écriture et lecture, jamais de suppression : `s3:PutObject`, `s3:GetObject`, `s3:GetObjectVersion`, `s3:ListBucket`, `s3:GetBucketLocation`, `s3:AbortMultipartUpload`, `s3:ListMultipartUploadParts`. Omettez `s3:DeleteObject`, `s3:DeleteObjectVersion`, `s3:PutObjectRetention` et `s3:BypassGovernanceRetention`. | Dans les champs **Clé d'accès S3 de la destination** et **Clé secrète S3 de la destination** de la ligne. |
-| Clé de restauration | Lecture seule : lister le seau, lire les objets (les versions antérieures aussi, pour restaurer un moment passé) et trouver l'emplacement du seau (`s3:ListBucket`, `s3:GetObject`, `s3:GetObjectVersion`, `s3:GetBucketLocation`). | Dans un gestionnaire de mots de passe. Vous la saisissez dans la page **Restauration** au besoin (voir [Restaurer la sauvegarde d'un autre serveur](/fr/configuration/restore-and-migrate/#restaurer-la-sauvegarde-dun-autre-serveur)); elle n'est pas conservée sur le serveur. |
+| Clé de restauration | Lecture seule : lister le seau, lire les objets (les versions antérieures aussi, pour restaurer un moment passé) et trouver l'emplacement du seau (`s3:ListBucket`, `s3:GetObject`, `s3:GetObjectVersion`, `s3:GetBucketLocation`). | Dans un gestionnaire de mots de passe. Vous la saisissez dans **Restauration** > **Sauvegardes d'un autre serveur** au besoin (voir [Restaurer la sauvegarde d'un autre serveur](/fr/configuration/restore-and-migrate/#restaurer-la-sauvegarde-dun-autre-serveur)); elle n'est pas conservée sur le serveur. |
 | Clé d'élagage | Les droits de la clé de copie, plus `s3:DeleteObject` et `s3:DeleteObjectVersion`. | Jamais sur le serveur. Dans un gestionnaire de mots de passe, utilisée depuis votre propre ordinateur seulement lorsque le fournisseur n'a pas de règle de cycle de vie et que vous devez supprimer d'anciennes versions à la main. |
 
 Une clé de copie sans droit de suppression garantit qu'aucune demande de suppression venant du serveur n'atteint la destination, et toute suppression visible dans le journal d'accès du fournisseur ne vient pas de Catena. Certains fournisseurs exigent aussi le droit de suppression pour nettoyer les téléversements inachevés; ajoutez-le seulement si les copies échouent pour cette raison.
@@ -127,7 +127,7 @@ Pour remplacer une clé : saisissez la nouvelle dans la ligne, attendez qu'une e
 
 ### Étapes
 
-1. Ouvrez **Paramètres** > **Copies hors site**. La section demande Catena Business. Sans cette édition, elle indique "Disponible avec une licence Catena Business." avec un lien vers **Abonnement**, et n'affiche aucun formulaire. Lorsque des copies sont déjà déclarées, elle en donne le nombre, et elles reprennent dès que la licence inclut Business.
+1. Ouvrez **Sauvegardes** > **Copies hors site**. L'onglet demande Catena Business. Sans cette édition, il reste dans le menu avec la marque d'édition, indique "Les copies hors site viennent avec Catena Business." avec le lien **Saisir ou changer la clé d'abonnement**, et n'affiche aucun formulaire. Lorsque des copies sont déjà déclarées, elle en donne le nombre, et elles reprennent dès que la licence inclut Business.
 2. Sous **Ajouter une copie**, remplissez une ligne :
 
 | Champ | Contenu |
@@ -142,13 +142,13 @@ Pour remplacer une clé : saisissez la nouvelle dans la ligne, attendez qu'une e
 
 Saisissez les deux jeux de clés dans la ligne, même pour le dépôt de sauvegarde, dont les clés sont aussi conservées sous **Dépôt de sauvegarde** : cette liste décide de ce qui est copié où. La source et la destination doivent être des seaux différents, et vous pouvez ajouter 32 lignes au plus. Laissez le secret vide sur une ligne existante pour conserver celui qui est stocké. Tant qu'aucune ligne n'existe, la section indique "Aucune copie hors site n'est déclarée, donc rien n'est copié hors site."
 
-Les copies s'exécutent selon la tâche **Copie hors site** de la page [Horaires](/fr/configuration/schedules/), livrée désactivée : activez-la là une fois la ligne enregistrée. Elles s'exécutent aussi comme étape de la maintenance. Une destination injoignable ou non configurée est consignée comme sautée et n'arrête pas les sauvegardes.
+Les copies s'exécutent selon la tâche **Copie hors site**, réglée plus bas sur le même onglet (voir [Horaires](/fr/configuration/schedules/)), livrée désactivée : activez-la là une fois la ligne enregistrée. Elles s'exécutent aussi comme étape de la maintenance. Une destination injoignable ou non configurée est consignée comme sautée et n'arrête pas les sauvegardes.
 
 ### Comportement d'une copie
 
 - Avant chaque copie, les sauvegardes au-delà des nombres de conservation sont supprimées du dépôt de sauvegarde et le dépôt est vérifié, de sorte que le stockage non réinscriptible ne reçoit que les sauvegardes que vous conservez. Tant qu'une copie hors site existe, ce nettoyage ne supprime que les données qu'aucune sauvegarde conservée n'utilise et ne réécrit jamais un stockage en partie utilisé : le stockage non réinscriptible contient donc chaque donnée une seule fois.
 - Une copie ne fait qu'ajouter. Rien de ce qu'elle a écrit n'est ensuite modifié ni supprimé. Un seau retiré de la liste conserve toutes les copies déjà faites, et le coût de stockage croît avec le volume de changements.
-- Une copie verrouillée est lue sur place. La page **Restauration** restaure le serveur depuis la copie hors site de son dépôt de sauvegarde et remet en place tout seau déclaré depuis sa copie (voir [Restaurer la sauvegarde d'un autre serveur](/fr/configuration/restore-and-migrate/#restaurer-la-sauvegarde-dun-autre-serveur) et [Remettre un seau en place depuis sa copie hors site](/fr/configuration/restore-and-migrate/#remettre-un-seau-en-place-depuis-sa-copie-hors-site)).
+- Une copie verrouillée est lue sur place. **Restauration** > **Sauvegardes d'un autre serveur** restaure le serveur depuis la copie hors site de son dépôt de sauvegarde et **Restauration** > **Réparer un seau** remet en place tout seau déclaré depuis sa copie (voir [Restaurer la sauvegarde d'un autre serveur](/fr/configuration/restore-and-migrate/#restaurer-la-sauvegarde-dun-autre-serveur) et [Remettre un seau en place depuis sa copie hors site](/fr/configuration/restore-and-migrate/#remettre-un-seau-en-place-depuis-sa-copie-hors-site)).
 - La copie d'un seau autre que le dépôt de sauvegarde est une copie planifiée ordinaire de ce seau. Aucune restauration ne la rattache à une application.
 
 ## Ce que contient une sauvegarde
@@ -168,9 +168,9 @@ L'export des bases est automatique pour chaque conteneur en marche dont l'image 
 
 Chaque export est vérifié complet, et chaque fichier de base de données copié passe une vérification d'intégrité, avant que la sauvegarde compte. Un export ou une vérification qui échoue fait échouer toute la sauvegarde, et l'alerte **Échec de la sauvegarde** nomme l'application (voir [Alertes](/fr/configuration/alerts/)). Une base qui n'est pas encore en marche est un autre cas : une sauvegarde attend jusqu'à dix minutes que la base de données de chaque application déployée soit en marche avant de l'exporter, et une base encore arrêtée après ce délai est laissée de côté dans cette sauvegarde, la sauvegarde de tout le reste se poursuit, et l'exécution est signalée comme échouée, avec le nom de l'application.
 
-Une application dont les fichiers vont avec sa base de données, comme des téléversements que nomment les lignes de sa base, reste en marche pendant la sauvegarde. Le serveur surveille ses fichiers depuis avant son export jusqu'à la fin de la copie de la sauvegarde. Quand l'un d'eux change pendant ce temps, l'export de l'application et la copie de la sauvegarde sont refaits, deux fois au plus. S'il change encore, l'application est arrêtée un moment (ou placée dans le mode sauvegarde que son entrée déclare) pour la dernière copie, et en est sortie juste après, même quand la sauvegarde échoue. Une application dont les fichiers ne peuvent pas être surveillés, ou dont l'entrée le demande, est arrêtée dès la première copie. Une sauvegarde garde un seul instantané : chaque instantané qu'elle remplace est supprimé. La carte **Sauvegarde** de la page **Système** nomme les applications refaites ou arrêtées. Cela vaut pour la sauvegarde que prend la maintenance, pour celle que la tâche **Sauvegarde** exécute selon son propre horaire et pour **Lancer une sauvegarde**. Une restauration sort du mode maintenance les applications qu'elle remet en place.
+Une application dont les fichiers vont avec sa base de données, comme des téléversements que nomment les lignes de sa base, reste en marche pendant la sauvegarde. Le serveur surveille ses fichiers depuis avant son export jusqu'à la fin de la copie de la sauvegarde. Quand l'un d'eux change pendant ce temps, l'export de l'application et la copie de la sauvegarde sont refaits, deux fois au plus. S'il change encore, l'application est arrêtée un moment (ou placée dans le mode sauvegarde que son entrée déclare) pour la dernière copie, et en est sortie juste après, même quand la sauvegarde échoue. Une application dont les fichiers ne peuvent pas être surveillés, ou dont l'entrée le demande, est arrêtée dès la première copie. Une sauvegarde garde un seul instantané : chaque instantané qu'elle remplace est supprimé. La carte **Sauvegarde** de la **Vue d'ensemble** nomme les applications refaites ou arrêtées. Cela vaut pour la sauvegarde que prend la maintenance, pour celle que la tâche **Sauvegarde** exécute selon son propre horaire et pour **Sauvegarder maintenant**. Une restauration sort du mode maintenance les applications qu'elle remet en place.
 
-Après chaque instantané, le serveur vérifie chaque conteneur en marche pour repérer les dossiers montés depuis l'extérieur de l'ensemble sauvegardé. Une sauvegarde échoue lorsqu'elle en trouve un qui n'est pas listé sous **Autres dossiers à sauvegarder (séparés par des virgules)**; l'action **Vérifier la couverture des sauvegardes** exécute la même vérification sur demande.
+Après chaque instantané, le serveur vérifie chaque conteneur en marche pour repérer les dossiers montés depuis l'extérieur de l'ensemble sauvegardé. Une sauvegarde échoue lorsqu'elle en trouve un qui n'est pas listé sous **Autres dossiers à sauvegarder (séparés par des virgules)**; le bouton **Vérifier la couverture des sauvegardes** de **Sauvegardes** > **Destination** exécute la même vérification sur demande.
 
 ## Garder les fichiers d'une application sur un disque que vous attachez
 
@@ -224,7 +224,7 @@ Une application garde ses fichiers dans un volume Docker, sur le disque du serve
 
 ### Dire à Catena et à l'application où sont les fichiers
 
-1. Ouvrez **Paramètres** > **Dépôt de sauvegarde**, ajoutez le point de montage, `/mnt/data`, à **Autres dossiers à sauvegarder (séparés par des virgules)** et enregistrez. Tout ce qu'il contient va dans chaque sauvegarde. Un montage lié hors du dossier propre de l'application n'est accepté que sous un dossier inscrit ici : faites donc cette étape en premier.
+1. Ouvrez **Sauvegardes** > **Destination**, ajoutez le point de montage, `/mnt/data`, à **Autres dossiers à sauvegarder (séparés par des virgules)** et enregistrez. Tout ce qu'il contient va dans chaque sauvegarde. Un montage lié hors du dossier propre de l'application n'est accepté que sous un dossier inscrit ici : faites donc cette étape en premier.
 2. Ajoutez l'application, puis ouvrez sa page. Réglez le paramètre qui dit où elle garde ses fichiers sur le dossier que vous avez créé, `/mnt/data/my-app`. Les étapes de mise en route de l'application nomment ce paramètre. Il est lu au premier démarrage et verrouillé ensuite (voir [Déclarer les réglages](/fr/configure-apps/#déclarer-les-réglages-facultatif)) : réglez-le donc avant le premier déploiement.
 3. Appuyez sur **Déployer l'application**.
 
@@ -232,9 +232,9 @@ Une application garde ses fichiers dans un volume Docker, sur le disque du serve
 
 Chaque sauvegarde note quels dossiers inscrits se trouvent sur un disque monté, et Catena surveille ces disques pendant son travail :
 
-- **Sauvegarde.** Quand un disque qui était monté lors de la dernière sauvegarde ne l'est plus, la sauvegarde s'arrête avant de rien enregistrer : elle n'enregistre donc jamais un dossier vide à la place des fichiers du disque. La page **Journal** indique "La sauvegarde n'a pas eu lieu : `<dossier>` était un disque monté lors de la dernière sauvegarde et ne l'est plus." Montez le disque au même chemin et relancez la sauvegarde. Si vous avez retiré le disque volontairement, retirez le dossier des **Autres dossiers à sauvegarder**, ce qui met fin à la vérification. Un autre disque monté au même chemin n'arrête pas la sauvegarde : le journal de sauvegarde dit que le disque a changé. Un dossier inscrit qui se trouve dans un disque monté ailleurs est vérifié par l'intermédiaire de ce disque.
+- **Sauvegarde.** Quand un disque qui était monté lors de la dernière sauvegarde ne l'est plus, la sauvegarde s'arrête avant de rien enregistrer : elle n'enregistre donc jamais un dossier vide à la place des fichiers du disque. Le **Journal** (**Rapports et journaux** > **Journal**) indique "La sauvegarde n'a pas eu lieu : `<dossier>` était un disque monté lors de la dernière sauvegarde et ne l'est plus." Montez le disque au même chemin et relancez la sauvegarde. Si vous avez retiré le disque volontairement, retirez le dossier des **Autres dossiers à sauvegarder**, ce qui met fin à la vérification. Un autre disque monté au même chemin n'arrête pas la sauvegarde : le journal de sauvegarde dit que le disque a changé. Un dossier inscrit qui se trouve dans un disque monté ailleurs est vérifié par l'intermédiaire de ce disque.
 - **Déploiement, démarrage et mise à jour.** Une application dont les fichiers sont sur un disque qui n'est pas monté n'est ni déployée, ni démarrée, ni mise à jour. La page nomme le dossier à monter.
-- **Démarrage du serveur.** Une application dont le disque est absent ne peut pas démarrer, car son dossier n'existe pas, et Catena l'arrête au démarrage. La page **Journal** indique "`<application>` a été arrêtée au démarrage du serveur : elle garde ses fichiers dans `<dossier>`, un disque qui n'est pas monté." Montez le disque. L'application revient d'elle-même au prochain démarrage du serveur, ou tout de suite quand vous la déployez depuis la page **Applications**. Une application que vous avez arrêtée vous-même reste arrêtée.
+- **Démarrage du serveur.** Une application dont le disque est absent ne peut pas démarrer, car son dossier n'existe pas, et Catena l'arrête au démarrage. Le **Journal** indique "`<application>` a été arrêtée au démarrage du serveur : elle garde ses fichiers dans `<dossier>`, un disque qui n'est pas monté." Montez le disque. L'application revient d'elle-même au prochain démarrage du serveur, ou tout de suite quand vous la déployez depuis **Applications** > **Applications**. Une application que vous avez arrêtée vous-même reste arrêtée.
 - **Restauration.** Une restauration refuse de commencer, sans rien toucher, quand un disque où elle écrit n'est pas monté ou manque de place (voir [Disques sur lesquels une restauration écrit](/fr/configuration/restore-and-migrate/#disques-sur-lesquels-une-restauration-écrit)).
 
 ### Sauvegarde et restauration
@@ -254,37 +254,35 @@ Catena chiffre elle-même les sauvegardes, avant qu'elles quittent le serveur, a
 
 ## Lancer une sauvegarde manuellement
 
-Les sauvegardes manuelles sont offertes dans toutes les éditions. Ouvrez **Actions**; la catégorie **Sauvegardes** apparaît une fois l'adresse du dépôt et les deux clés enregistrées (d'ici là, la page affiche "Configurer le dépôt de sauvegarde" avec un lien vers les paramètres). Appuyez sur **Exécuter** pour :
+Les sauvegardes manuelles sont offertes dans toutes les éditions. Appuyez sur **Sauvegarder maintenant** dans l'en-tête de n'importe quel onglet de **Sauvegardes**; la réponse s'affiche sous le bouton. Le bouton est grisé, avec la raison et un lien vers **Destination**, tant qu'une sauvegarde ne prendrait rien : aucune destination n'est enregistrée, la destination n'a pas encore de mot de passe de chiffrement, ou les sauvegardes sont en attente après une restauration.
 
-| Action | Effet |
-|---|---|
-| **Lancer une sauvegarde** | Démarre une sauvegarde en arrière-plan. |
-| **Dernier journal de sauvegarde** | Affiche les dernières lignes du journal de sauvegarde. |
-| **Lister les snapshots restic** | Liste les derniers instantanés. |
-| **Vérifier la couverture des sauvegardes** | Signale les dossiers hors de l'ensemble sauvegardé. |
-| **Parcourir les snapshots passés (lecture seule)** | Monte les instantanés en lecture seule sur le serveur, pour en extraire des fichiers. Le montage est libéré après une heure. |
-| **Navigateur de snapshots -- état** | Indique où le navigateur est monté et ce qu'il contient. |
-| **Démonter le navigateur de snapshots** | Libère le montage. |
-| **Exporter le dernier snapshot (tar.gz)** | Dans la catégorie **Récupération** : écrit le dernier instantané dans une archive téléchargeable, sans restauration. |
+D'autres vérifications se trouvent dans l'onglet de ce qu'elles vérifient :
 
-L'archive exportée est listée sous **Téléchargements disponibles** dans la page **Restauration**. La taille de la sauvegarde et le nombre d'instantanés s'affichent dans la page **Système** une fois une sauvegarde effectuée.
+| Bouton | Où | Effet |
+|---|---|---|
+| **Vérifier la couverture des sauvegardes** | **Sauvegardes** > **Destination** | Liste les dossiers du serveur que les applications utilisent et que la sauvegarde laisse de côté. |
+| **Afficher le journal de la dernière sauvegarde** | **Sauvegardes** > **Horaire et conservation** | Affiche les 100 dernières lignes que la sauvegarde a écrites sur ce serveur. |
+| **Ouvrir**, **Fermer** et **Vérifier de nouveau**, sous **Parcourir les fichiers** | **Restauration** > **Sauvegardes de ce serveur** | Ouvre les sauvegardes comme des dossiers en lecture seule, pour en extraire des fichiers; ils se ferment d'eux-mêmes après une heure. |
+| **Créer le fichier**, sous **Téléchargements** | **Restauration** > **Sauvegardes de ce serveur** | Écrit une copie des données de la dernière sauvegarde dans un fichier à télécharger, sans restauration. |
+
+Le fichier est listé sous **Téléchargements** dans cet onglet. La taille de la sauvegarde et le nombre d'instantanés s'affichent dans la **Vue d'ensemble** une fois une sauvegarde effectuée.
 
 ## Lorsqu'aucune sauvegarde n'est configurée
 
-Chaque page d'administration affiche la bannière "Aucune sauvegarde n'est configurée : les mises à jour s'appliquent sans rien vers quoi revenir. En configurer une dans Paramètres." La maintenance applique tout de même les mises à jour dans cet état, et consigne un événement au Journal pour le signaler. Lorsque la maintenance ne change rien (elle est désactivée, ou [Mises à jour et Mise à niveau du moteur Docker](/fr/configuration/schedules/#choisir-les-étapes) sont toutes deux retirées), la bannière est raccourcie : "Aucune sauvegarde n'est configurée. En configurer une dans Paramètres." La bannière reste affichée jusqu'à la configuration d'un dépôt.
+Chaque page d'administration affiche la bannière "Aucune sauvegarde n'est configurée : les mises à jour s'appliquent sans rien vers quoi revenir. En configurer une dans l'onglet Destination, sous Sauvegardes." La maintenance applique tout de même les mises à jour dans cet état, et consigne un événement au Journal pour le signaler. Lorsque la maintenance ne change rien (elle est désactivée, ou [Mises à jour et Mise à niveau du moteur Docker](/fr/configuration/schedules/#choisir-les-étapes) sont toutes deux retirées), la bannière est raccourcie : "Aucune sauvegarde n'est configurée. En configurer une dans l'onglet Destination, sous Sauvegardes." La bannière reste affichée jusqu'à la configuration d'un dépôt.
 
 ## Dépannage
 
 | Symptôme | Cause et correctif |
 |---|---|
-| Les actions de sauvegarde sont absentes de **Actions** | Vous n'avez pas encore enregistré l'adresse du dépôt ou une clé. |
+| **Sauvegarder maintenant** est grisé | Aucune destination n'est enregistrée, elle n'a pas encore de mot de passe de chiffrement, ou les sauvegardes sont en attente après une restauration. La raison s'affiche à côté du bouton. |
 | "Point d'accès valide, mais son contenu n'a pas pu être lu." | Mauvaise paire de clés, absence de droit de lecture sur le seau, ou nom de seau erroné dans l'adresse. Corrigez et enregistrez de nouveau. |
 | **Générer le mot de passe de chiffrement des sauvegardes** est refusé | Un mot de passe existe déjà, ou le seau contient des sauvegardes sous un autre mot de passe. Utilisez un seau vide. |
 | Une sauvegarde échoue sur la couverture | Un conteneur monte un dossier hors de l'ensemble sauvegardé. Listez-le sous **Autres dossiers à sauvegarder (séparés par des virgules)**. |
 | Une sauvegarde échoue sur un export de base de données ou sa vérification | Un conteneur MariaDB ou MySQL sans `MARIADB_ROOT_PASSWORD` ni `MYSQL_ROOT_PASSWORD`, une base qui n'a pu être exportée, un export ou un fichier de base de données copié qui a échoué à sa vérification, ou une application dont la base était encore arrêtée après dix minutes. L'exécution nomme l'application, et le journal de sauvegarde donne la raison. |
 | Une sauvegarde échoue sur une application arrêtée pour la dernière copie | Quelque chose hors de l'application a écrit ses fichiers pendant qu'elle était arrêtée, ou elle n'a pu être arrêtée ou redémarrée. L'exécution nomme l'application : relancez la sauvegarde. |
-| Une sauvegarde n'a pas lieu, et la page **Journal** indique "La sauvegarde n'a pas eu lieu : ... ne l'est plus." | Un dossier inscrit était sur un disque monté lors de la dernière sauvegarde, et le disque n'est pas monté. Montez-le au même chemin, ou retirez le dossier des **Autres dossiers à sauvegarder** si vous avez retiré le disque (voir [Garder les fichiers d'une application sur un disque que vous attachez](#garder-les-fichiers-dune-application-sur-un-disque-que-vous-attachez)). |
-| Une application est arrêtée, et la page **Journal** indique "... a été arrêtée au démarrage du serveur : ..." | Son disque n'est pas monté. Montez-le, puis déployez l'application depuis la page **Applications**, ou redémarrez le serveur. |
-| Vous avez perdu la copie enregistrée du mot de passe | Tant que le serveur fonctionne, **Afficher les valeurs** dans **Trousse de reprise après sinistre** l'affiche de nouveau. Si le serveur a aussi disparu, rien ne permet de lire les sauvegardes. |
+| Une sauvegarde n'a pas lieu, et le **Journal** indique "La sauvegarde n'a pas eu lieu : ... ne l'est plus." | Un dossier inscrit était sur un disque monté lors de la dernière sauvegarde, et le disque n'est pas monté. Montez-le au même chemin, ou retirez le dossier des **Autres dossiers à sauvegarder** si vous avez retiré le disque (voir [Garder les fichiers d'une application sur un disque que vous attachez](#garder-les-fichiers-dune-application-sur-un-disque-que-vous-attachez)). |
+| Une application est arrêtée, et le **Journal** indique "... a été arrêtée au démarrage du serveur : ..." | Son disque n'est pas monté. Montez-le, puis déployez l'application depuis **Applications** > **Applications**, ou redémarrez le serveur. |
+| Vous avez perdu la copie enregistrée du mot de passe | Tant que le serveur fonctionne, **Afficher les valeurs** dans **Sauvegardes** > **Trousse de reprise** l'affiche de nouveau. Si le serveur a aussi disparu, rien ne permet de lire les sauvegardes. |
 
-La page **Journal** consigne chaque sauvegarde terminée avec sa taille; la page [Mises à jour](/fr/configuration/updates/) décrit les autres événements qui y figurent.
+Le **Journal** consigne chaque sauvegarde terminée avec sa taille; la page [Mises à jour](/fr/configuration/updates/) décrit les autres événements qui y figurent.

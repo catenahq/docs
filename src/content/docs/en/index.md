@@ -31,7 +31,7 @@ Once you apply a domain, each service answers on its own subdomain of `yourdomai
 | `dash.yourdomain.com` | The admin panel |
 | `beszel.yourdomain.com` | Beszel resource graphs |
 
-You can change each name in **Settings** > **Infrastructure app subdomains**. Until you apply a domain, nothing is published and you reach the panel through an SSH forward (see [Installation](/en/installation/)).
+You can change each name in **Server settings** > **Domain**, in **Infrastructure app subdomains**. Until you apply a domain, nothing is published and you reach the panel through an SSH forward (see [Installation](/en/installation/)).
 
 ## Editions
 

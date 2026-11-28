@@ -3,16 +3,16 @@ title: "Abonnement"
 description: "Enregistrer votre clé d'abonnement Polar, le sens de chaque état, le transfert d'une clé entre serveurs, et ce qui se verrouille ou continue de fonctionner à la fin de votre abonnement."
 ---
 
-Catena Communauté est gratuit et n'exige aucune clé. Catena Pro et Catena Business débloquent des fonctions supplémentaires du panneau d'administration grâce à une clé d'abonnement vendue par Polar. Vous enregistrez la clé dans **Paramètres** > **Abonnement**. Avec Catena Communauté, vous faites chaque action à la main, Catena Pro exécute les mêmes actions de lui-même, et Catena Business ajoute la reddition de comptes : listes complètes, inventaire logiciel, SBOM, exportations et rapports. Les éditions sont comparées sur [catena.run](https://catena.run/fr/#pricing).
+Catena Communauté est gratuit et n'exige aucune clé. Catena Pro et Catena Business débloquent des fonctions supplémentaires du panneau d'administration grâce à une clé d'abonnement vendue par Polar. Vous enregistrez la clé dans **Paramètres du serveur** > **Abonnement et soutien**. Avec Catena Communauté, vous faites chaque action à la main, Catena Pro exécute les mêmes actions de lui-même, et Catena Business ajoute la reddition de comptes : listes complètes, inventaire logiciel, SBOM, exportations et rapports. Les éditions sont comparées sur [catena.run](https://catena.run/fr/#pricing).
 
 ## Prérequis
 
-- Une clé d'abonnement de Polar. Une commande passée avec **S'abonner à Catena Pro** ou **S'abonner à Catena Business** dans **Paramètres** > **Abonnement**, ou dans la section des prix de [catena.run](https://catena.run/fr/#pricing), vous en donne une.
+- Une clé d'abonnement de Polar. Une commande passée avec **S'abonner à Catena Pro** ou **S'abonner à Catena Business** dans **Paramètres du serveur** > **Abonnement et soutien**, ou dans la section des prix de [catena.run](https://catena.run/fr/#pricing), vous en donne une.
 - Le serveur doit pouvoir joindre Polar en HTTPS.
 
 ## Enregistrer la clé
 
-1. Ouvrez **Paramètres** et allez à **Abonnement**.
+1. Ouvrez **Paramètres du serveur** > **Abonnement et soutien**.
 2. Collez la clé dans **Clé d'abonnement** et appuyez sur **Enregistrer**.
 
 La clé est stockée sur le serveur et n'est jamais réaffichée. La section montre alors :
@@ -43,7 +43,7 @@ Une clé n'est active que sur un serveur à la fois. L'activation est liée à l
 Pour déplacer une clé vers un autre serveur :
 
 1. Libérez la place tenue par l'ancien serveur dans le portail client.
-2. Enregistrez la clé sur le nouveau serveur, dans **Paramètres** > **Abonnement**.
+2. Enregistrez la clé sur le nouveau serveur, dans **Paramètres du serveur** > **Abonnement et soutien**.
 
 L'ancien serveur l'apprend à sa prochaine vérification horaire : son état devient la phrase "Polar n'accorde pas cette clé" ci-dessous et ses fonctions payantes se verrouillent. Un déplacement fait avec [Restauration et migration](/fr/configuration/restore-and-migrate/) libère automatiquement l'ancienne place et active la clé sur le nouveau serveur.
 
@@ -79,7 +79,7 @@ Quand Polar cesse d'accorder la clé, ou que le délai de grâce est écoulé :
 - Les panneaux payants que l'abonnement ne comprend plus restent à leur place dans le menu de gauche, grisés, avec un cadenas après leur nom. Chacun ouvre une explication de la fonction, de l'édition qui la comprend et un bouton **S'abonner**.
 - Tous les horaires sont désactivés, puisque l'activation d'un horaire exige une édition payante, sauf deux : la sauvegarde continue de s'exécuter une fois par semaine et la veille des vulnérabilités une fois par jour, à leur heure par défaut quand l'horaire enregistré était plus fréquent (voir [Lorsque l'abonnement prend fin](/fr/configuration/schedules/#lorsque-labonnement-prend-fin)). Les choix enregistrés sont conservés et reviennent avec l'abonnement.
 - Les actions payantes sont refusées, et les domaines supplémentaires au-delà du domaine principal cessent d'être servis (ils restent enregistrés).
-- Une bannière sur chaque page d'administration mène à la section **Abonnement** et en donne la raison, une entrée s'ajoute au **Journal**, et un courriel part vers votre adresse d'administrateur par le service de courriel configuré (en anglais puis en français). Sans service de courriel, la bannière et l'entrée du journal sont les seuls avis. Voir [Courriel sortant](/fr/configuration/email/).
+- Une bannière sur chaque page d'administration renvoie aux **Paramètres du serveur**, sous **Abonnement et soutien**, pour la raison, une entrée s'ajoute au **Journal**, et un courriel part vers votre adresse d'administrateur par le service de courriel configuré (en anglais puis en français). Sans service de courriel, la bannière et l'entrée du journal sont les seuls avis. Voir [Courriel sortant](/fr/configuration/email/).
 
 Ce qui ne se verrouille jamais : les applications et leurs données, la sauvegarde hebdomadaire, les alertes de sécurité, une vérification sur demande et le correctif d'urgence que vous lancez vous-même (voir [Vulnérabilités](/fr/configuration/vulnerabilities/)), les rapports d'erreurs (voir [Alertes](/fr/configuration/alerts/#envoyer-des-rapports-derreurs-au-soutien-de-catena)), les sauvegardes manuelles, les restaurations du serveur entier, les mises à jour lancées à la main, l'authentification unique et la supervision. Une clé absente, refusée ou non confirmée laisse le serveur sur Catena Communauté et n'empêche jamais une installation ni l'accès aux données.
 
