@@ -110,6 +110,7 @@ Start the block with `schema: 1`. Each command is a list of words, run with `doc
 
 - **`quiesce`** is the backup mode: the `pre` commands run before the backup and the `post` commands after it, even when the backup fails. `post` must succeed when `pre` never ran. Each command may take up to 60 seconds. It runs in the maintenance, which needs Catena Pro or Catena Business (see [Schedules](/en/configuration/schedules/)).
 - **`lifecycle`** holds the update steps, each command taking up to 3600 seconds. `before_update` and `after_update` run around an update. `ready` succeeds once the app is up. `migrate` runs when an update moves the image of `service`, and after a restore of the whole server; when it fails after an update, the update is rolled back. `versioned_volumes` lists the named volumes that the new version upgrades in place and the previous version cannot read: the server copies each before an update that moves `service` and puts the copy back on a rollback. A volume that a database or a one-shot service mounts cannot be listed.
+- **`unversioned_volumes`** names the volumes no new version rewrites, each as `files` (what the app's database names), `state` (kept files nothing names) or `cache` (what the app rebuilds or can lose): an update copies none of them, and a backup does not watch a `cache` volume for changes.
 - **`hooks.verify`** is the check that tells the server the app works (see [Declare a verify check](#declare-a-verify-check-optional)).
 
 The server refuses the app's updates when a `service` names no service of the file, a value holds a `$` or names an image of the file, a timeout exceeds its limit, or the format is too new (rule [K17](#k17)).
@@ -244,6 +245,7 @@ A finding is an **error** when the deploy fails, data is lost, the app cannot be
 | <a id="k15"></a>K15 | error | An address that is not under a domain your server serves. |
 | <a id="k16"></a>K16 | error | A port that another app already opens on your server. |
 | <a id="k17"></a>K17 | error, warning | An `x-catena` block that does not read or does not hold for its file: the server refuses the app's updates. A warning lists the commands it has the server run. |
+| <a id="k18"></a>K18 | error | In a file of Catena's catalog, a named volume the `x-catena` block puts in no class (under `data`, `lifecycle.versioned_volumes` or `unversioned_volumes`), or an app with a database and files its rows name that declares no backup mode. A volume that only database servers mount needs no class; a writable bind folder on a service that is not a database server counts as files. |
 
 ### What reaches the server
 
