@@ -133,6 +133,7 @@ A verify check is the `hooks.verify` list of the `x-catena` block, which starts 
 | `vps.auth.mode` | `public`, `private`, `admin-only` | `private`: the groups in `vps.auth.groups`, or `admin`, `client` and `staff` when none are listed. |
 | `vps.auth.groups` | Keycloak group names, comma-separated | Groups allowed in. Ignored with `public` and `admin-only`. The group `visitor` makes the address public. |
 | `vps.auth.public_paths` | Paths, comma-separated, each starting with `/` | On an address behind sign-in, these exact paths open to everyone. At most 8. `/` and a path under `/oauth2` stay behind the sign-in. |
+| `vps.auth.identity` | `gate` | For a service that signs a person in from the identity the sign-in gate sends. Put the service on a network named `catena-gate-<name>`, declared `external: true`: the server creates it for that one app, and only the gate joins it. The service is not on `catena-network`, publishes no port and is not public. Every path goes through the gate, so `vps.auth.public_paths` is ignored. Any other value is ignored. A second app that declares the same `catena-gate-` network is refused at deploy. |
 | `vps.health.path` | A URL path | The address is up when this path answers 200; without it, the front page is checked. |
 | `vps.health.expect` | Text | Text the reply must contain. Used only with `vps.health.path`. |
 
@@ -228,13 +229,13 @@ A finding is an **error** when the deploy fails, data is lost, the app cannot be
 
 | Rule | Level | What it reports |
 |---|---|---|
-| <a id="k1"></a>K1 | error | A service with an address is not on `catena-network`, or the file does not declare it with `external: true`. |
+| <a id="k1"></a>K1 | error | A service with an address is not on `catena-network`, or the file does not declare it with `external: true`. It also reports an address with `vps.auth.identity` that is on `catena-network`, publishes a port, is on no `catena-gate-` network, or whose `catena-gate-` network is not `external: true`. |
 | <a id="k2"></a>K2 | error | A service that stores data in a volume is not pinned to the data node. Applies from two nodes. |
 | <a id="k3"></a>K3 | error | Several addresses and not exactly one `vps.route.main=true`, or two services with the same address. |
 | <a id="k4"></a>K4 | warning | An app-wide label on a service other than the main address, or an address label on a service with no address. |
 | <a id="k5"></a>K5 | warning | A `vps.*` label under `deploy.labels`, where Catena does not read it. |
 | <a id="k6"></a>K6 | note | A public address with no `vps.health.path`. |
-| <a id="k7"></a>K7 | warning, error | A warning for an access label with no effect: an unknown `vps.auth.mode`, `vps.auth.groups` on a public or admin-only address, `visitor` beside other groups, an unknown Keycloak group, or `vps.auth.public_paths` on a public address. An error for an inexact path, or more than 8. |
+| <a id="k7"></a>K7 | warning, error | A warning for an access label with no effect: an unknown `vps.auth.mode`, `vps.auth.groups` on a public or admin-only address, `visitor` beside other groups, an unknown Keycloak group, or `vps.auth.public_paths` on a public address. It also warns of `vps.auth.identity=gate` with `vps.auth.public_paths`, or of `vps.auth.identity` with another value than `gate`. An error for an inexact path, or more than 8, or for `vps.auth.identity=gate` on a public address. |
 | <a id="k8"></a>K8 | note | An image tag with no full version, or an invalid `vps.auto-update` value. |
 | <a id="k9"></a>K9 | error | A bind mount outside the apps area that is not listed under **Other folders to back up**: the backup fails. |
 | <a id="k11"></a>K11 | note | A `vps.*` label Catena does not read, such as one that names the app or the service. |
@@ -263,7 +264,7 @@ A finding is an **error** when the deploy fails, data is lost, the app cannot be
 | <a id="x12"></a>X12 | error | A mount of the folder that holds the folders Catena deploys apps from: an app that can write there chooses what the server runs as its administrator. |
 | <a id="x13"></a>X13 | error | A value that still depends on a variable once the app folder's `.env` is applied, so the server cannot tell which server path it reaches. Write the path out, or set the variable in `.env`. |
 | <a id="x14"></a>X14 | error | A volume that is not the app's own: one declared `external`, or named otherwise than with the app's name and an underscore. A service that mounts it reads and writes the data of another app or of the server. A file of Catena's catalog whose block declares it passes. |
-| <a id="x15"></a>X15 | error | A network that belongs to Catena (`catena-` and a name, other than `catena-network`): a service on it reaches what the server keeps there, such as a scanner that takes commands without signing in. Only a file of Catena's catalog whose block provides or reads that capability may join it. |
+| <a id="x15"></a>X15 | error | A network that belongs to Catena (`catena-` and a name, other than `catena-network` and the `catena-gate-` network of an app's own sign-in gate, which passes): a service on it reaches what the server keeps there, such as a scanner that takes commands without signing in. Only a file of Catena's catalog whose block provides or reads that capability may join it. |
 | <a id="x16"></a>X16 | error | An `x-catena` block that names a database for the data of a service. Only Catena's own services declare one: the server would export and replay every database of that service with the app's updates. Declare the volume the data lives in instead. |
 | <a id="x17"></a>X17 | error | A bind of a server folder outside the app's own data folder, unless it lies inside a folder listed under **Other folders to back up**; a bind of a listed folder itself is refused. Also reported: a bind of the app's whole data folder, binds that contain each other, and a volume that attaches its own filesystem. |
 | <a id="x18"></a>X18 | error | `cap_add` of capabilities that reach the server past the container: loading code into its kernel, reading or tracing other processes, bypassing file permissions, or changing the network or the clock. A file of Catena's catalog whose block declares them under `capabilities` passes. |
