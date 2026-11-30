@@ -146,7 +146,7 @@ On Catena Pro and Catena Business, there is no limit on how often a job runs. Wi
 
 ### Check tool
 
-On **Maintenance** > **Schedule and steps**, under **Check a schedule**, type an expression and press **Check**. The panel replies "Read as: `<normalized form>`" and the next three run times, before anything is saved. Each job also has its own **Check** button and a read-only **Next runs** line. An invalid expression is refused.
+On **Maintenance** > **Schedule and steps**, under **Check a schedule**, type an expression and press **Check**. The panel replies "Read as: `<normalized form>`" and the next three run times, before anything is saved. Each job also has its own **Check** button and a read-only **Next runs** line. A value you check stays on the page, marked "Not saved", until you save it. An invalid expression is refused.
 
 ## Turning a job on
 
