@@ -21,10 +21,10 @@ checkout. Edits in `contracts/` are visible immediately on the next
 `npm run dev` / `npm run build`.
 
 Local dev assumes the standard `catena/docs/` + `catena/contracts/`
-sibling layout. CI mirrors this: the docs job checks out docs into
-`docs/` and catenahq/contracts into `contracts/` under
-`$GITHUB_WORKSPACE`, then runs npm install + build with
-`working-directory: ./docs`.
+sibling layout. CI mirrors this: the `site` check runs with docs in
+`ws/docs` and catenahq/contracts in `ws/contracts`, and the deploy
+checks out docs into `docs/` and catenahq/contracts into `contracts/`
+under `$GITHUB_WORKSPACE`.
 
 catenahq/contracts is public: the sibling-checkout steps need no
 token.
@@ -36,7 +36,7 @@ token.
 - Standing rule: Catena is fully self-hosted. The
   READER is the admin who owns and runs the VPS. Address the reader
   ("you", "your"; "vous", "votre" in French) and give steps in the
-  imperative ("Open **System**", "Ouvrez **Système**"). What the system
+  imperative ("Open **Overview**", "Ouvrez **Vue d'ensemble**"). What the system
   does stays in the third person. Point at the
   concrete tool or another doc (Tailscale SSH, the recovery keyset +
   self-restore, provider rescue mode, credential regeneration in the

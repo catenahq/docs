@@ -3,7 +3,7 @@ title: "Restore and migrate"
 description: "Putting data back from a backup, rebuilding a lost server on a new machine, and migrating a running server to another one."
 ---
 
-You handle three situations from the **Restore** page of the panel: your server runs but its data is wrong, your server is gone and a new machine replaces it, and you are replacing a working server with another. The first two use backups; the third copies a live server and has a way back until the last few minutes. Backups themselves are set up on the [Backups and S3 storage](/en/configuration/backups/) page.
+You handle three situations from the **Restore** area of the panel: your server runs but its data is wrong, your server is gone and a new machine replaces it, and you are replacing a working server with another. The first two use backups; the third copies a live server and has a way back until the last few minutes. Backups themselves are set up on the [Backups and S3 storage](/en/configuration/backups/) page.
 
 ## Prerequisites
 
@@ -16,7 +16,7 @@ You handle three situations from the **Restore** page of the panel: your server 
 The restore replaces data and nothing else. Applications are stopped while their data is put back, and they come back stopped: you start them yourself once you have checked them (see [Start the applications after a restore](#start-the-applications-after-a-restore)). The restore of a single application leaves that application stopped too. A [migration](#migrate-to-another-server) is the exception: its applications start with the server. The panel, the sign-in and the connection carrying the page stay up throughout, so you can follow the restore from start to finish. There is no rebuild and nothing for you to reconfigure afterwards.
 
 1. Open **Restore**.
-2. The page opens on **Restore a previous version of this server**, which lists this server's backups.
+2. The area opens on **This server's backups**, which lists this server's backups.
 3. Under **Choose a backup**, select one row. Columns are **Taken**, **Server**, **Size** and **Labels**. Each row is a complete restore point; pick the most recent one taken before the problem started. When the repository holds backups from more than one server, the page warns that selecting by timestamp alone can restore another server's data over this one: the **Server** column says which server wrote each snapshot. A backup taken since the last passing repository check, while that check fails, is labelled "Taken while a backup health check was failing": it is kept, never deleted, and the label goes away for later backups once the check passes.
 4. Under **What to put back**, choose the scope:
    - **Everything on this server** returns every application to the selected backup.
@@ -63,7 +63,7 @@ Each backup records which of the folders under **Other folders to back up** lie 
 
 - A folder the restore writes into was on a mounted disk when the backup was taken and is not mounted now. Mount the disk at that path, then start the restore again.
 - The disk mounted there lacks room for the files the backup holds for it. The files the restore replaces count as room. Free space on the disk, or mount a larger one, then start the restore again.
-- A single-application restore concerns an application that kept its files in a folder this server no longer lists under **Other folders to back up**. Add the folder in **Settings** > **Backup repository**, then start the restore again.
+- A single-application restore concerns an application that kept its files in a folder this server no longer lists under **Other folders to back up**. Add the folder in **Backups** > **Destination**, then start the restore again.
 
 A backup that carries no such record gets no disk check. See [Keep an application's files on a disk you attach](/en/configuration/backups/#keep-an-applications-files-on-a-disk-you-attach).
 
@@ -71,18 +71,18 @@ A backup that carries no such record gets no disk check. See [Keep an applicatio
 
 A restore cannot tell whether an application's data was compromised before the backup was taken, so the client applications it brought back stay stopped until you start them. A whole-server restore leaves every client application stopped, and a restore of a single application leaves that application stopped. Catena's own services (the panel, the sign-in and the connection) start as before. Starting the applications works in every edition. Until you start an application, it stays stopped through updates and restarts.
 
-While applications are left stopped, every panel page shows a banner: "Applications the restore of this server left stopped: {apps}. Start them on the Restore page once they are checked." It links to the **Applications left stopped after the restore** section of the **Restore** page.
+While applications are left stopped, every panel page shows a banner: "Applications the restore of this server left stopped: {apps}. Start them on the After a restore tab once they are checked." It links to the **Applications left stopped after the restore** section of **Restore** > **After a restore**.
 
 1. Decide whether each application can be trusted, for example that its backup predates the incident.
-2. Open **Restore** and go to **Applications left stopped after the restore**. Each application has a checkbox, ticked by default, reading "Stopped since" and the date. Untick an application to leave it stopped.
+2. Open **Restore** > **After a restore**, where **Applications left stopped after the restore** lists them. Each application has a checkbox, ticked by default, reading "Stopped since" and the date. Untick an application to leave it stopped.
 3. Tick "I have checked these applications, or accept the risk of starting them".
 4. Press **Start the selected applications**.
 
-Starting an application brings its databases back from the backup where they did not survive, and takes it out of the mode the backup put it in. The section follows the start step by step: Waiting for the backup, the offsite copy or an update to finish, Starting the applications, Restoring the databases, Bringing the applications up to date, Final checks, and Finished. While it runs the section reads "Starting the applications:" followed by the step, and when it ends, "The last start finished."
+Starting an application loads every database export of the backup back, always, and takes it out of the mode the backup put it in. The section follows the start step by step: Waiting for the backup, the offsite copy or an update to finish, Starting the applications, Restoring the databases, Bringing the applications up to date, Final checks, and Finished. While it runs the section reads "Starting the applications:" followed by the step, and when it ends, "The last start finished."
 
 An application that started leaves the list. One that did not come up is stopped again and stays listed with "Its last start did not finish:" followed by the reason, such as "no container of it came up: ...", "it did not start: ..." or "its stored definition names `<image>`, which none of its services ran when the backup was taken (...)". The reasons are shown in English. Fix the cause, then start the application again from the same section. If the whole start stops, the section reads "Starting the applications stopped at:" followed by the step. Starting the applications again runs every step again, and an application already up is not started a second time.
 
-Start these applications from the **Restore** page, not with Docker or another container manager. Starting one there starts it without its database check or its release from backup mode, and the panel warns: "Started outside this panel since the restore, without their database check or their release from backup mode: {apps}. Starting them on the Restore page runs both." That application stays listed. Starting it from the **Restore** page runs what it skipped, without starting it a second time.
+Start these applications from **Restore** > **After a restore**, not with Docker or another container manager. Starting one there starts it without its database check or its release from backup mode, and the panel warns: "Started outside this panel since the restore, without their database check or their release from backup mode: {apps}. Starting them on the After a restore tab runs both." That application stays listed. Starting it there runs what it skipped, without starting it a second time.
 
 You can also start an application left stopped without the panel (see [Leaving Catena](/en/features/backup-restore-migrate/#leaving-catena)).
 
@@ -92,12 +92,12 @@ Restore from backups that are not this server's own: the old server's backups wh
 
 You need the address of the backups, their password (the backup encryption password), and an access key and secret key that can read their bucket. To rebuild a lost server, all four are in the recovery keyset (see [Backups and S3 storage](/en/configuration/backups/#disaster-recovery-keyset)): first install Catena on the new server (see [Installation](/en/installation/)). The installer takes the newest release.
 
-1. Open **Restore** and go to **Restore another server's backup**. The section is offered once the server's installed components support it (see Troubleshooting).
+1. Open **Restore** > **Another server's backups**, the **Restore another server's backup** section. The tab is offered once the server's installed components support it (see Troubleshooting).
 2. Fill in:
 
    | Field | Value |
    |---|---|
-   | **Backup address** | The address of the backups, `s3:https://<endpoint>/<bucket>`. The addresses of this server's offsite copies are suggested, and so are the repositories you [listed in a locked bucket](#list-the-repositories-in-a-locked-bucket). |
+   | **Backup address** | The address of the backups, `s3:https://<endpoint>/<bucket>`. The addresses of this server's offsite copies are suggested, and so are the repositories you [listed in a locked bucket](#list-the-backups-in-a-locked-bucket). |
    | **Backup password** | The backup encryption password |
    | **Storage access key** | The S3 access key |
    | **Storage secret key** | The S3 secret key |
@@ -117,36 +117,36 @@ A whole-server restore cannot tell whether the repository it read, or the backup
 While the backups wait:
 
 - No backup is taken, and each backup run reports a failed attempt. The offsite copy copies nothing and the restore test is skipped.
-- Every admin page shows a banner: "Backups are paused since this server was restored on {date}: a restore cannot tell whether the backup destination is safe to keep writing to. Confirm it, or save a new one, in Settings, under Backup repository."
-- The **Restore status** section reads "The backups wait until the backup destination is confirmed, or a new one saved, in Settings." and offers the choice described under [Choose how the backup repository carries on](#choose-how-the-backup-repository-carries-on).
+- Every admin page shows a banner: "Backups are paused since this server was restored on {date}: a restore cannot tell whether the backup destination is safe to keep writing to. Confirm it, or save a new one, on the Destination tab, under Backups."
+- The **Restore status** section reads "The backups wait until the backup destination is confirmed, or a new one saved, on the Destination tab, under Backups." and "Choose how the backups carry on, on the Destination tab, under Backups." The choice is described under [Choose how the backups carry on](#choose-how-the-backups-carry-on).
 
 To resume them:
 
 1. Check the repository. After a suspected compromise, prefer a new bucket with new keys.
-2. Open **Settings** and go to **Backup repository**. The section reads "Backups are paused since this server was restored on {date} from {repository}. A restore cannot tell whether that repository is safe to keep writing to. Check it, then back up to it again or enter a new destination." When the restore read a repository other than the destination the restored configuration names, the notice names both.
-3. Either tick "Back up to this destination again" to keep the destination as it is, or enter the new destination and its keys.
-4. Save the section.
+2. Open **Backups** > **Destination**. The **After a restore** card reads "Backups are paused since this server was restored on {date} from {repository}. A restore cannot tell whether that repository is safe to keep writing to. Check it, then back up to it again or enter a new destination." When the restore read a repository other than the destination the restored configuration names, the notice names both.
+3. Either tick "Back up to this destination again" and press **Confirm the destination** to keep the destination as it is, or enter the new destination and its keys in the **Backup repository** section below the card.
+4. For a new destination, press **Save** in that section.
 
 Saving checks that the destination answers and creates a repository there when it holds none. The backups resume only when the destination opens. They keep waiting, with the reason in the section, when it does not, when no destination is saved, or while a restore is running or stopped part-way on this server (finish it or clear it on the **Restore** page first).
 
-The backup password follows your choice on the **Restore** page:
+The backup password follows your choice under **How the backups carry on**:
 
-- With **A fresh repository**, or with no choice and a new destination, saving makes a new backup password, shown once under **Backup password** further down the section. Whoever compromised the server before the restore may know the old one.
-- With **Continuity**, the backup password stays the same.
+- With **Start new backups**, or with no choice and a new destination, saving makes a new backup password, shown once under **Backup password** further down the tab. Whoever compromised the server before the restore may know the old one.
+- With **Carry on the same backups**, the backup password stays the same.
 - With no choice, confirming the same destination keeps the password.
 
-The offsite copy that copied the old destination follows the new one. With a fresh repository it copies into a folder of its own in the same locked bucket, named after the new repository, and what it copied of the old one stays where it is. With continuity it carries on in the same folder.
+The offsite copy that copied the old destination follows the new one. With **Start new backups** it copies into a folder of its own in the same locked bucket, named after the new repository, and what it copied of the old one stays where it is. With **Carry on the same backups** it carries on in the same folder.
 
-With continuity, saving first opens the offsite copy and checks that it holds the same repository as the new destination. The backups keep waiting, and the section names the copy and its address, in two cases:
+With **Carry on the same backups**, saving first opens the offsite copy and checks that it holds the same repository as the new destination. The backups keep waiting, and the section names the copy and its address, in two cases:
 
-- The offsite copy holds another repository than the new destination. The reason ends "Put the offsite copy back into the new bucket, or choose a fresh start". Put the offsite copy back into the new bucket first (see [Put a bucket back from its offsite copy](#put-a-bucket-back-from-its-offsite-copy)) and save that bucket again, or choose **A fresh repository** under **How the backup repository carries on** and save again.
-- The offsite copy does not open, so it cannot be checked. Correct the cause the reason gives, such as the keys of the offsite copy in **Settings**, under **Offsite copies**, then save again.
+- The offsite copy holds another repository than the new destination. The reason ends "Put the offsite copy back into the new bucket, or choose a fresh start". Put the offsite copy back into the new bucket first (see [Put a bucket back from its offsite copy](#put-a-bucket-back-from-its-offsite-copy)) and save that bucket again, or choose **Start new backups** under **How the backups carry on** and save again.
+- The offsite copy does not open, so it cannot be checked. Correct the cause the reason gives, such as the keys of the offsite copy on **Backups** > **Offsite copies**, then save again.
 
 ## Turn the updates back on after a restore
 
-For the same reason, a whole-server restore switches the maintenance's **Updates** and **Docker engine upgrade** steps off, and the other steps keep the choice you made. Nothing changes on the server until you decide. Every admin page then shows a banner: "No automatic updates are configured on this server since the restore of {date}. Turn them back on in Schedules, under Maintenance." The **Restore status** section reads "The updates stay off until they are turned back on in Schedules."
+For the same reason, a whole-server restore switches the maintenance's **Updates** and **Docker engine upgrade** steps off, and the other steps keep the choice you made. Nothing changes on the server until you decide. Every admin page then shows a banner: "No automatic updates are configured on this server since the restore of {date}. Turn them back on in Maintenance, under Schedule and steps." The **Restore status** section reads "The updates stay off until they are turned back on in Maintenance, under Schedule and steps."
 
-1. Open **Schedules** and go to **Maintenance**, under **Steps**.
+1. Open **Maintenance** > **Schedule and steps**, under **Steps**.
 2. Tick **Updates**, **Docker engine upgrade**, or both (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)).
 3. Press **Save schedules**.
 
@@ -156,7 +156,7 @@ The banner goes once either step is on. Updates need Catena Pro or Catena Busine
 
 This copies a bucket's offsite copy back into the bucket it was copied from. It works for the backup repository and for any other bucket declared under **Offsite copies**, in every edition. The repair only adds: whatever is missing or different is copied back, and nothing is deleted on either side. The offsite copy is only read.
 
-1. Open **Restore** and go to **Put a bucket back from its offsite copy**. The section is shown once the server's installed components support it (see Troubleshooting). Without a declared copy it reads "No offsite copy is declared on this server. Offsite copies are declared in Settings, under Offsite copies."
+1. Open **Restore** > **Repair a bucket**, the **Put a bucket back from its offsite copy** section. The tab is shown once the server's installed components support it (see Troubleshooting). Without a declared copy it reads "No offsite copy is declared on this server. Offsite copies are declared on the Offsite copies tab, under Backups."
 2. Under **Offsite copy to put back**, choose the copy. Each entry shows its name and the address of the bucket it puts back.
 3. Enter **Access key that reads the offsite copy** and **Secret key that reads the offsite copy**. They are used for this run only and kept nowhere.
 4. Optional: under **Into another bucket (optional)**, the fields start with the bucket the chosen copy is made from (**Address of the new bucket**) and its access key (**Access key that writes the new bucket**), so the files go back where they were. Leave **Secret key that writes the new bucket** blank to keep the secret the server holds. For the backup repository's copy the fields start empty, because the backup repository is never put back into its own bucket. To put the copy into another, empty bucket instead, replace the address, the access key and the secret key with that bucket's: a changed bucket or access key needs its secret. A bucket that holds anything is refused before the copy.
@@ -167,32 +167,32 @@ The section follows the repair step by step: Waiting for the backup, the offsite
 
 The copy writes into the bucket while it runs. A large bucket takes hours, and the storage provider may charge for the data read.
 
-If the repair stops, the section reads "Putting the bucket back stopped at:" followed by the step. Press **Put the bucket back** again with the same entries: starting again copies only what is still missing. The backup repository is never put back into its own bucket: a request to do so is refused before anything is copied. Save a new backup destination in **Settings**, under **Backup repository**, or name a new empty bucket for the copy to go into under **Into another bucket (optional)** and save that bucket as the backup destination (see [Choose how the backup repository carries on](#choose-how-the-backup-repository-carries-on)).
+If the repair stops, the section reads "Putting the bucket back stopped at:" followed by the step. Press **Put the bucket back** again with the same entries: starting again copies only what is still missing. The backup repository is never put back into its own bucket: a request to do so is refused before anything is copied. Save a new backup destination on **Backups** > **Destination**, or name a new empty bucket for the copy to go into under **Into another bucket (optional)** and save that bucket as the backup destination (see [Choose how the backups carry on](#choose-how-the-backups-carry-on)).
 
-### List the repositories in a locked bucket
+### List the backups in a locked bucket
 
 To find the backup repositories an offsite copy's locked bucket holds, such as the one a fresh start copies into its own folder:
 
-1. Below the repair form, under **Repositories in an offsite copy's bucket**, choose the copy under **Offsite copy to put back**.
+1. Below the repair form, under **Backups kept in an offsite copy's bucket**, choose the copy under **Offsite copy to put back**.
 2. Enter **Access key that reads the offsite copy** and **Secret key that reads the offsite copy**. They read the bucket for this request only and are kept nowhere.
-3. Press **List the repositories**.
+3. Press **Show the backups**.
 
-The page reads "Backup repositories in this bucket:" followed by the addresses, "This bucket holds no backup repository." or "The bucket could not be listed." with the reason. Each address is offered as a suggestion in **Backup address** under **Restore another server's backup** (see [Restore another server's backup](#restore-another-servers-backup)).
+The page reads "Backups in this bucket:" followed by the addresses, "This bucket holds no backups." or "The bucket could not be listed." with the reason. Each address is offered as a suggestion in **Backup address** under **Restore another server's backup** (see [Restore another server's backup](#restore-another-servers-backup)).
 
-### Choose how the backup repository carries on
+### Choose how the backups carry on
 
-After a restore, backups wait until you confirm the backup destination, or save a new one, in **Settings** (see [Resume the backups after a restore](#resume-the-backups-after-a-restore)). While they wait, the **Restore** page shows **How the backup repository carries on**, with two choices. Press **Save this choice** to record yours.
+After a restore, backups wait until you confirm the backup destination, or save a new one, on **Backups** > **Destination** (see [Resume the backups after a restore](#resume-the-backups-after-a-restore)). While they wait, the **After a restore** card there shows **How the backups carry on**, with two choices. Press **Save this choice** to record yours.
 
-- **A fresh repository** (selected until you choose otherwise). The backups start a new repository under a new backup password, shown once when you save or confirm the destination in **Settings**. Its offsite copy goes into a new folder of the same locked bucket, beside the old one. Choose this after a suspected compromise.
-- **Continuity**. The backup repository comes back from its offsite copy into a new empty bucket that you name under **Put a bucket back from its offsite copy** (see the steps above, with **Address of the new bucket** filled). Then save that bucket as the backup destination in **Settings**: the backups carry on in it under the same backup password, and the offsite copy carries on in the same folder of the locked bucket, so nothing is stored twice. Choose this after an accident, such as a deleted bucket or a provider outage.
+- **Start new backups** (selected until you choose otherwise). The backups start a new repository under a new backup password, shown once when you save or confirm the destination. Its offsite copy goes into a new folder of the same locked bucket, beside the old one. Choose this after a suspected compromise.
+- **Carry on the same backups**. The backup repository comes back from its offsite copy into a new empty bucket that you name under **Put a bucket back from its offsite copy** (see the steps above, with **Address of the new bucket** filled). Then save that bucket as the backup destination on **Backups** > **Destination**: the backups carry on in it under the same backup password, and the offsite copy carries on in the same folder of the locked bucket, so nothing is stored twice. Choose this after an accident, such as a deleted bucket or a provider outage.
 
-Continuity keeps the repository's master key. A new backup password only re-wraps that key, so anyone who holds the old password and a copy of the old key file can still read the data in the continued repository if they reach its files.
+Carrying on the same backups keeps the repository's master key. A new backup password only re-wraps that key, so anyone who holds the old password and a copy of the old key file can still read the data in the continued repository if they reach its files.
 
 Without a choice, saving a new destination makes a new backup password and confirming the same one does not. A repair and a restore do not run together: each is refused while the other runs.
 
 ## Restore report
 
-The **Restore report** panel (Catena Pro) shows evidence that backups restore: a local restore test with its recovery time, and the state of the offsite copy. The local test is off until you turn it on: it runs on its own **Restore test** schedule, or as a step of the maintenance (see [Schedules](/en/configuration/schedules/)). It downloads as much as the backup holds and needs as much free disk, so turn it on when the server has the room. **Verify my backup can be restored** under **Actions** runs it on demand. A link to the report appears in the **Restore status** section.
+**Reports and logs** > **Restore report** (Catena Pro) shows evidence that backups restore: a local restore test with its recovery time, and the state of the offsite copy. The local test is off until you turn it on: it runs on its own **Restore test** schedule, or as a step of the maintenance (see [Schedules](/en/configuration/schedules/)). It downloads as much as the backup holds and needs as much free disk, so turn it on when the server has the room. **Test a restore now**, in the header of the tab, runs it on demand. A link to the report appears in the **Restore status** section.
 
 The test restores the newest backup into a separate folder on your server, checks what came back, then deletes the folder. Your running applications are not touched.
 
@@ -230,7 +230,7 @@ A migration copies almost everything while the old server keeps serving. Only th
 
 ### On the old server
 
-1. Open the **Migration** panel.
+1. Open **Restore** > **Move a server** and go to **Allow this server to be moved**.
 2. Press **Allow this server to be migrated**. Three fields appear below the button, once: the **Migration ticket**, with a **Copy** button, the **Pairing code**, and **Migration window closes at**, the time the window closes in the server's time zone. Neither the ticket nor the code is stored, and neither is shown again.
 3. Pass both to whoever runs the migration by two different channels: copy the ticket with **Copy**, and read the code aloud.
 
@@ -238,7 +238,7 @@ The window closes on its own after 4 hours, five wrong codes close it too, and *
 
 ### On the new server
 
-1. Open **Restore** and go to **Migrate a live server here**.
+1. Open **Restore** > **Move a server**, the **Migrate a live server here** section.
 2. Paste the **Migration ticket**.
 3. Enter the **Pairing code**.
 4. Leave **The other server's address (optional)** empty to use the address in the ticket, or enter another IP address, for example the old server's private-network address once its public SSH is closed. Never use its web address: that is what moves at the end, so it cannot reach the old server during the migration.
@@ -257,13 +257,13 @@ The window closes on its own after 4 hours, five wrong codes close it too, and *
 
 A migration starts the applications with the server: nothing is left stopped.
 
-After the final checks the old server frees its activation of the subscription key, the new server activates it and then applies the saved settings, which turns on what the key unlocks (extra domains, schedules). Some services restart during that. **Settings** > **Subscription** shows the result. If freeing the old activation fails, free it in Polar's customer portal and save the key again on the new server.
+After the final checks the old server frees its activation of the subscription key, the new server activates it and then applies the saved settings, which turns on what the key unlocks (extra domains, schedules). Some services restart during that. **Server settings** > **Subscription and support** shows the result. If freeing the old activation fails, free it in Polar's customer portal and save the key again on the new server.
 
 ### Calling it off
 
 - Up to and including "Checking that backup", stopping the migration puts the old server back into service by itself. Nothing has started on the new server and the web address still points at the old one.
 - After "Taking the other server out of service", that no longer happens on its own, because the new server may already hold part of the data and starting both would have two servers writing to the same storage. The page reports that the old server is out of service and offers two ways: fix what failed and start the migration again (it continues without copying everything a second time), or put the old server back.
-- To put the old server back, use **Put it back into service** under **Put the other server back into service** on the new server's Restore page (enter the ticket, the pairing code and, if needed, the address again), or **Put this server back into service** in the old server's own **Migration** panel. Its web address still points there, so it serves again as soon as it comes up.
+- To put the old server back, use **Put it back into service** under **Put the other server back into service** on the new server's **Move a server** tab (enter the ticket, the pairing code and, if needed, the address again), or **Put this server back into service** under **Allow this server to be moved** on the old server's own **Move a server** tab. Its web address still points there, so it serves again as soon as it comes up.
 - **Forget this migration** clears the record of an unfinished migration and changes nothing on either server.
 
 After a completed migration the old server is stopped, not erased. Its data and backups are untouched, so you can keep it until the new server has proven itself. Retiring it is a separate step that nothing in the migration performs.
@@ -278,7 +278,7 @@ After a completed migration the old server is stopped, not erased. Its data and 
 | "Choose a backup to restore." followed by a name and "is neither an application on this server nor in this backup" | You ticked or named an application that this server does not run and the chosen backup does not hold. The reason is shown in English. Choose the backup that holds it, or tick an application from the list. Nothing was changed. |
 | "The applications this backup holds could not be read, so nothing was changed." | The server could not read the chosen backup to check an application it does not run. The reason follows, in English. Fix the cause, such as an unreachable repository, then start the restore again. |
 | "The applications this backup holds could not be listed." under **What to put back** | The same read failed when you chose a backup, so **Applications no longer on this server** shows nothing. The reason follows, in English. Fix the cause, then choose the backup again. |
-| "Bringing back an application removed from this server is not available yet: its installed components are older than this panel. Apply the saved settings in Settings, under Server configuration, then try again." | The server's installed components predate the feature. Open **Settings**, go to **Server configuration**, press **Apply the saved settings**, and try again once it finishes. |
+| "Bringing back an application removed from this server is not available yet: its installed components are older than this panel. Apply the saved settings in Server settings, under Updates and configuration, then try again." | The server's installed components predate the feature. Open **Server settings** > **Updates and configuration**, press **Apply the saved settings**, and try again once it finishes. |
 | The restore stops in its first step with "... was a mounted disk ... when snapshot ... was taken, and it is not mounted now" or "... need ..., and the disk mounted at ... has ... free" | A disk the restore writes to is not mounted, or has too little room. Nothing was changed. See [Disks a restore writes to](#disks-a-restore-writes-to). |
 | "A restore is running on this server. Wait for it to finish before migrating a live server here." | A migration cannot start during a restore. |
 | "A migration is already running on this server." | Wait for it, or use **Forget this migration** if it is unfinished. |
@@ -286,16 +286,16 @@ After a completed migration the old server is stopped, not erased. Its data and 
 | The source refused the ticket: its window is closed, it was armed again since, or the ticket is not this server's | The old server did not accept the ticket. Open a new window on the old server, then use its new ticket and code. |
 | The server at that address is not the one that minted the ticket | The address reaches another server, or the old server's SSH host key changed after a reinstall or a restore. Check the address; after a reinstall or a restore, open a new window on the old server and use its new ticket. |
 | "These details were refused." | The backup address, password or keys were not accepted. Check them against the recovery keyset. |
-| The list of backups reads "this server's backup repository refused its access key: the key is wrong or revoked." | The storage provider refused the access key this server holds. The page answers within about 20 seconds instead of waiting. Correct the key in **Settings**, under **Backup**, or enter the keyset of the repository to restore from under **Restore another server's backup**. The same list can also read that the repository did not answer, does not exist, or does not open with the backup password. The reason is shown in English. |
+| The list of backups reads "this server's backup repository refused its access key: the key is wrong or revoked." | The storage provider refused the access key this server holds. The page answers within about 20 seconds instead of waiting. Correct the key on **Backups** > **Destination**, or enter the keyset of the repository to restore from under **Restore another server's backup**. The same list can also read that the repository did not answer, does not exist, or does not open with the backup password. The reason is shown in English. |
 | "A bucket is being put back from its offsite copy. Wait for it to finish before starting a restore." | A bucket repair is running. A restore starts only after it finishes, and a repair is refused the same way while a restore runs ("A restore is running on this server. Wait for it to finish before putting a bucket back."). |
-| "Restoring from another server's backups or the offsite copy is not available on this server yet: its installed components are older than this panel. Apply the saved settings in Settings, under Server configuration, then try again.", "Putting a bucket back is not available on this server yet: its installed components are older than this panel." or "Starting the applications from this page is not available on this server yet: its installed components are older than this panel. Apply the saved settings in Settings, under Server configuration, then try again." | The server's installed components predate the feature. Open **Settings**, go to **Server configuration**, press **Apply the saved settings**, and try again once it finishes. |
+| "Restoring from another server's backups or the offsite copy is not available on this server yet: its installed components are older than this panel. Apply the saved settings in Server settings, under Updates and configuration, then try again.", "Putting a bucket back is not available on this server yet: its installed components are older than this panel." or "Starting the applications from this page is not available on this server yet: its installed components are older than this panel. Apply the saved settings in Server settings, under Updates and configuration, then try again." | The server's installed components predate the feature. Open **Server settings** > **Updates and configuration**, press **Apply the saved settings**, and try again once it finishes. |
 | "Confirm that these applications were checked, or that the risk of starting them is accepted, before starting them." | You have not ticked the confirmation box in **Applications left stopped after the restore**. |
 | "A restore is running on this server. Wait for it to finish before starting the applications." | Applications cannot be started during a restore. |
 | "A bucket is being put back from its offsite copy. Wait for it to finish before starting the applications." | A bucket repair is running. Start the applications after it finishes. |
 | "The applications are already being started on this server." | A start is in progress. Wait for it to finish. |
 | "The applications could not be started." | The request was refused. The server's reason follows, such as "choose at least one application to start" or an application that is no longer left stopped. |
 | "Its last start did not finish:" | The reason follows. The application was stopped again and stays listed. Fix the cause, then start it again from **Applications left stopped after the restore**. |
-| "Started outside this panel since the restore, without their database check or their release from backup mode: ..." | The listed applications were started with Docker or another container manager. Start them from the **Restore** page to run the database check and the release from backup mode they skipped. |
-| "The backups still wait: ..." or "The server did not answer, so the backups still wait. Saving the destination again retries." under **Backup repository** | The destination was saved but the backups did not resume. The reason follows: the destination does not open, no destination is saved, a restore is running or stopped part-way, or, with continuity, the offsite copy holds another repository or does not open (see [Resume the backups after a restore](#resume-the-backups-after-a-restore)). Fix the cause, then save again. |
+| "Started outside this panel since the restore, without their database check or their release from backup mode: ..." | The listed applications were started with Docker or another container manager. Start them from **Restore** > **After a restore** to run the database check and the release from backup mode they skipped. |
+| "The backups still wait: ..." or "The server did not answer, so the backups still wait. Saving the destination again retries." on **Backups** > **Destination** | The destination was saved but the backups did not resume. The reason follows: the destination does not open, no destination is saved, a restore is running or stopped part-way, or, with continuity, the offsite copy holds another repository or does not open (see [Resume the backups after a restore](#resume-the-backups-after-a-restore)). Fix the cause, then save again. |
 | "No new backup password was made, so the backups still wait: ..." | The new backup password could not be made. Save the destination again. |
-| Log: the restore left `<app>` stopped, or the **Restore** page reads "its stored definition names `<image>`, which none of its services ran when the backup was taken (`<images>`)" | The application's restored compose file names an image that none of its services ran when the backup was taken. On the server, as root over SSH, edit `/srv/catena/compose/<app>/docker-compose.yml` so that each image it names is one listed in the parentheses; an image set through a variable counts as the value in the folder's `.env`. Then start the application from the **Restore** page. |
+| Log: the restore left `<app>` stopped, or **Restore** > **After a restore** reads "its stored definition names `<image>`, which none of its services ran when the backup was taken (`<images>`)" | The application's restored compose file names an image that none of its services ran when the backup was taken. On the server, as root over SSH, edit `/srv/catena/compose/<app>/docker-compose.yml` so that each image it names is one listed in the parentheses; an image set through a variable counts as the value in the folder's `.env`. Then start the application from **Restore** > **After a restore**. |

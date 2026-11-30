@@ -135,7 +135,7 @@ The `panel` account can do nothing but forward this port. The server address is 
 
 After you apply a domain, the panel is at `https://dash.yourdomain.com`.
 
-The next step is the [Configuration overview](/en/configuration/), which gives the order for setting up the domain, backups, schedules and the rest in **Settings**.
+The next step is the [Configuration overview](/en/configuration/), which gives the order for setting up the domain, backups, schedules and the rest in the admin panel.
 
 ## Common issues
 
@@ -183,7 +183,7 @@ uvx catena-installer install --inventory prod
 uvx catena-installer install --inventory prod --release vX.Y.Z
 ```
 
-**After public SSH is closed.** Once you tick **Close SSH on public port 22** in **Settings** > **Admin access tunnel**, the installer reaches the server on its tailnet address for that run:
+**After public SSH is closed.** Once you tick **Close SSH on public port 22** in **Security** > **Private network and SSH**, the installer reaches the server on its tailnet address for that run:
 
 ```sh
 uvx catena-installer install --inventory prod --address <tailnet-ip>
@@ -199,7 +199,7 @@ uvx catena-installer uninstall --inventory prod
 
 It unmasks the Debian update timers, removes Catena's automatic-update origins and restart policy, and releases the hold on the container engine packages. It leaves in place, for you to remove deliberately:
 
-- the apps and their data (remove them from the **Apps** page or with Docker);
+- the apps and their data (remove them from **Apps** > **Applications** or with Docker);
 - the accounts created on the server;
 - the Cloudflare tunnel and DNS records (delete them in the Cloudflare dashboard);
 - the Tailscale node (remove it in the Tailscale admin console);

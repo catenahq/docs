@@ -17,28 +17,28 @@ Catena gère une application à partir d'étiquettes (labels) écrites dans son 
 
 ## Ajouter une application depuis un dépôt
 
-Les administrateurs ajoutent les applications avec **Ajouter une application**, au-dessus des cartes de la page **Applications**, et les configurent depuis la page de chaque application, qu'ouvre l'engrenage de sa carte. Chaque application vit dans son propre dossier, qui figure dans chaque sauvegarde et fait tourner l'application sans Catena (voir [Restaurer une application sur n'importe quelle machine](/fr/features/backup-restore-migrate/#restaurer-une-application-sur-nimporte-quelle-machine)).
+Les administrateurs ajoutent les applications dans **Applications** > **Ajouter une application**, et les configurent depuis la page de chaque application, qu'ouvre l'engrenage de sa carte dans **Applications** > **Applications**. Chaque application vit dans son propre dossier, qui figure dans chaque sauvegarde et fait tourner l'application sans Catena (voir [Restaurer une application sur n'importe quelle machine](/fr/features/backup-restore-migrate/#restaurer-une-application-sur-nimporte-quelle-machine)).
 
 Une application vient d'un dépôt git de la liste du serveur; le catalogue de Catena y figure d'emblée. Pour ajouter une application :
 
-1. Ouvrez **Applications** et appuyez sur **Ajouter une application**.
-2. Choisissez le **Dépôt**, saisissez le nom de l'**Application** et appuyez sur **Afficher les versions**. Après avoir publié une nouvelle application ou version, appuyez sur **Lire de nouveau** pour relire tout de suite la liste du dépôt.
-3. Choisissez une **Version** : une étiquette (tag) que le dépôt a publiée pour l'application.
-4. Au besoin, saisissez **Nom sur ce serveur** : lettres minuscules, chiffres et traits d'union.
-5. Appuyez sur **Ajouter**.
+1. Ouvrez **Applications** > **Ajouter une application**. Chaque dépôt de la liste a son propre groupe de cartes, une pour chacune de ses applications. Après avoir publié une nouvelle application ou version, appuyez sur **Lire de nouveau** dans le groupe pour relire tout de suite la liste du dépôt.
+2. Trouvez la carte de l'application. **À propos**, sur la carte, montre ce qu'est l'application. L'application est ajoutée à la version la plus récente que son dépôt a publiée.
+3. Quand le nom est déjà utilisé sur ce serveur, un champ **Nom sur ce serveur** apparaît, rempli d'un nom libre : gardez-le ou saisissez-en un autre, en lettres minuscules, chiffres et traits d'union.
+4. Appuyez sur **Ajouter**. Le bouton indique **Ajout en cours**, puis **Ajoutée**, à côté de **Ouvrir ses réglages**.
 
-Catena récupère l'application à cette version, vérifie son fichier compose (voir [Vérifier une application avec le panneau](#vérifier-une-application-avec-le-panneau)) et laisse l'application arrêtée; un fichier qui comporte une erreur est refusé.
+Catena récupère l'application à cette version, vérifie son fichier compose (voir [Vérifier une application avec le panneau](#vérifier-une-application-avec-le-panneau)) et laisse l'application arrêtée; un fichier qui comporte une erreur est refusé. Pour partir d'une autre version, choisissez-la dans l'onglet **Mise à jour** de la page de l'application avant le premier démarrage.
 
-Appuyez sur l'engrenage de la carte de l'application, saisissez ses réglages (voir [Réglages, déploiement, retrait et suppression](#réglages-déploiement-retrait-et-suppression)), puis appuyez sur **Déployer l'application** dans **Aperçu**. L'application indique **En démarrage** tant qu'elle n'a pas répondu à sa question de disponibilité (voir [Déclarer le mode de sauvegarde et les étapes de mise à jour](#déclarer-le-mode-de-sauvegarde-et-les-étapes-de-mise-à-jour-facultatif)).
+Appuyez sur **Ouvrir ses réglages**, saisissez les réglages de l'application (voir [Réglages, déploiement, retrait et suppression](#réglages-déploiement-retrait-et-suppression)), puis appuyez sur **Déployer l'application** dans l'onglet **Aperçu**. L'application indique **En démarrage** tant qu'elle n'a pas répondu à sa question de disponibilité (voir [Déclarer le mode de sauvegarde et les étapes de mise à jour](#déclarer-le-mode-de-sauvegarde-et-les-étapes-de-mise-à-jour-facultatif)).
 
 ### Réglages, déploiement, retrait et suppression
 
-Chaque application a une page propre. La carte **Sur cette page** ouvre une partie à la fois :
+Chaque application a une page propre, qu'ouvre l'engrenage de sa carte dans **Applications** > **Applications**, avec un onglet pour chaque partie :
 
-- **Aperçu.** **Déployer l'application** (**Redéployer l'application** tant que l'application tourne) déploie le fichier de réglages et le fichier compose tels qu'ils sont. **Retirer l'application** retire les services de l'application et garde ses données, ses fichiers et ses réglages. **Supprimer l'application et ses données**, actif tant que l'application est arrêtée, efface l'application et toutes ses données, après que la page a indiqué la date de la dernière sauvegarde qui la contient (voir [Restauration](/fr/features/backup-restore-migrate/)); quand aucune sauvegarde ne la contient, la page avertit que rien ne pourra la ramener et vous demande de saisir le nom de l'application.
-- **Réglages.** **Ouvrir les paramètres** montre le fichier de réglages de l'application, chaque valeur telle que le fichier la contient. **Enregistrer le fichier de réglages** ne déploie rien : **Redéployer l'application** l'applique à une application qui tourne, et une application arrêtée le prend à son prochain déploiement. Après le premier démarrage de l'application, une valeur générée dont l'application garde sa propre copie demande de cocher une confirmation : changez d'abord la copie de l'application. Une valeur que l'application ne prend qu'avant son premier démarrage, comme le dossier où elle garde ses fichiers (voir [Garder les fichiers d'une application sur un disque que vous attachez](/fr/configuration/backups/#garder-les-fichiers-dune-application-sur-un-disque-que-vous-attachez)), est verrouillée une fois l'application démarrée. Une ligne que Catena écrit elle-même ne peut pas être changée.
+- **Aperçu.** Le champ **Nom**, puis **Déployer l'application** (**Redéployer l'application** tant que l'application tourne) déploie le fichier de réglages et le fichier compose tels qu'ils sont. **Retirer l'application** retire les services de l'application et garde ses données, ses fichiers et ses réglages. **Supprimer l'application et ses données**, actif tant que l'application est arrêtée, efface l'application et toutes ses données, après que la page a indiqué la date de la dernière sauvegarde qui la contient (voir [Restauration](/fr/features/backup-restore-migrate/)); quand aucune sauvegarde ne la contient, la page avertit que rien ne pourra la ramener et vous demande de saisir le nom de l'application.
+- **Réglages.** **Sauvegarder maintenant** lance une sauvegarde, et la ligne au-dessus nomme la dernière sauvegarde qui contient l'application. **Ouvrir les paramètres** montre le fichier de réglages de l'application, chaque valeur telle que le fichier la contient. **Enregistrer le fichier de réglages** ne déploie rien : **Redéployer l'application** l'applique à une application qui tourne, et une application arrêtée le prend à son prochain déploiement. Après le premier démarrage de l'application, une valeur générée dont l'application garde sa propre copie demande de cocher une confirmation : changez d'abord la copie de l'application. Une valeur que l'application ne prend qu'avant son premier démarrage, comme le dossier où elle garde ses fichiers (voir [Garder les fichiers d'une application sur un disque que vous attachez](/fr/configuration/backups/#garder-les-fichiers-dune-application-sur-un-disque-que-vous-attachez)), est verrouillée une fois l'application démarrée. Une ligne que Catena écrit elle-même ne peut pas être changée.
 - **Journaux.** Les lignes les plus récentes de chaque service, dans une console (voir [Consoles](/fr/features/admin-dashboard/#consoles)).
-- **Vulnérabilités.** Ce que la veille des vulnérabilités a trouvé (voir [Page Vulnérabilités](/fr/configuration/vulnerabilities/#page-vulnérabilités)).
+- **Disponibilité.** Chaque adresse de l'application, son état et sa part de chaque période (voir [Supervision et alertes](/fr/features/monitoring-alerts/)).
+- **Vulnérabilités.** Ce que la veille des vulnérabilités a trouvé (voir [Onglet Vulnérabilités](/fr/configuration/vulnerabilities/#onglet-vulnérabilités)).
 - **Mise à jour.** **Version** choisit la version avant le premier démarrage; ensuite, la mise à jour proposée s'affiche ici (voir [mises à jour](/fr/configuration/updates/#applications-ajoutées-depuis-un-dépôt) et [Applications modifiées hors de Catena](/fr/configuration/updates/#applications-modifiées-hors-de-catena)).
 
 ### Changements qui s'exécutent ensemble
@@ -47,7 +47,7 @@ Les changements de deux applications s'exécutent en même temps. Un changement 
 
 ### Dépôts
 
-**Dépôts**, sous **Gérer les applications**, liste les dépôts d'où vous pouvez ajouter des applications. Saisissez l'**Adresse du dépôt** (une adresse `https://` sans mot de passe, sans paramètres de requête et sans fragment) et, pour un dépôt privé, un **Jeton d'accès**. Cochez **De confiance : appliquer ses mises à jour d'elles-mêmes** seulement pour un dépôt dont vous faites confiance à l'auteur, puis appuyez sur **Enregistrer le dépôt**.
+**Applications** > **Dépôts** liste les dépôts d'où vous pouvez ajouter des applications. Saisissez l'**Adresse du dépôt** (une adresse `https://` sans mot de passe, sans paramètres de requête et sans fragment) et, pour un dépôt privé, un **Jeton d'accès**. Cochez **De confiance : appliquer ses mises à jour d'elles-mêmes** seulement pour un dépôt dont vous faites confiance à l'auteur, puis appuyez sur **Enregistrer le dépôt**.
 
 Un dépôt contient `blueprints/<application>/docker-compose.yml` avec les autres fichiers de l'application à côté, au plus 500 fichiers et 5 Mio, sans lien ni sous-module. Il publie chaque version sous forme d'étiquette écrite `<application>/<version>-<révision>`, comme `my-app/1.2.3-1`, où la version et la révision utilisent des lettres, des chiffres et les caractères `.`, `_`, `+` et `-`.
 
@@ -83,8 +83,8 @@ Un service qui porte `vps.route.host` a une **adresse** publique, et son port, q
 
    <Code code={publishedPort} lang="yaml" />
 
-7. **Prévoir les données.** Les volumes nommés figurent dans chaque sauvegarde; déclarez chacun par son nom, car une restauration d'une seule application n'atteint pas un volume anonyme. Un montage lié hors de la zone des applications fait échouer la sauvegarde, sauf si vous inscrivez le dossier sous **Paramètres** > **Dépôt de sauvegarde** > **Autres dossiers à sauvegarder** (voir [Sauvegardes et stockage S3](/fr/configuration/backups/) et la règle [X17](#x17)). Les bases de données sont copiées avant chaque sauvegarde, selon le nom de l'image : `postgres` (sous l'utilisateur de `POSTGRES_USER`), `mariadb` et `mysql` (qui exige `MARIADB_ROOT_PASSWORD` ou `MYSQL_ROOT_PASSWORD`). Les autres moteurs, comme MongoDB ou SQLite, n'ont aucune copie : servez-vous de l'exportation propre à l'application. Une sauvegarde ne met l'application en pause que si son fichier déclare un mode de sauvegarde (voir [Déclarer le mode de sauvegarde et les étapes de mise à jour](#déclarer-le-mode-de-sauvegarde-et-les-étapes-de-mise-à-jour-facultatif)).
-8. **Publier, ajouter et vérifier.** Placez le fichier dans un dépôt git, étiquetez la version, enregistrez le dépôt sous **Dépôts**, ajoutez l'application, saisissez ses mots de passe et ses clés comme réglages (ils restent hors du fichier) et appuyez sur **Déployer l'application**. Ouvrez ensuite l'adresse : sa tuile figure dans l'onglet **Applications** et sa carte sur la page d'état passe au vert (voir [Dépannage](#dépannage)).
+7. **Prévoir les données.** Les volumes nommés figurent dans chaque sauvegarde; déclarez chacun par son nom, car une restauration d'une seule application n'atteint pas un volume anonyme. Un montage lié hors de la zone des applications fait échouer la sauvegarde, sauf si vous inscrivez le dossier sous **Sauvegardes** > **Destination** > **Autres dossiers à sauvegarder** (voir [Sauvegardes et stockage S3](/fr/configuration/backups/) et la règle [X17](#x17)). Les bases de données sont copiées avant chaque sauvegarde, selon le nom de l'image : `postgres` (sous l'utilisateur de `POSTGRES_USER`), `mariadb` et `mysql` (qui exige `MARIADB_ROOT_PASSWORD` ou `MYSQL_ROOT_PASSWORD`). Les autres moteurs, comme MongoDB ou SQLite, n'ont aucune copie : servez-vous de l'exportation propre à l'application. Une sauvegarde ne met l'application en pause que si son fichier déclare un mode de sauvegarde (voir [Déclarer le mode de sauvegarde et les étapes de mise à jour](#déclarer-le-mode-de-sauvegarde-et-les-étapes-de-mise-à-jour-facultatif)).
+8. **Publier, ajouter et vérifier.** Placez le fichier dans un dépôt git, étiquetez la version, enregistrez le dépôt dans **Applications** > **Dépôts**, ajoutez l'application dans **Applications** > **Ajouter une application**, saisissez ses mots de passe et ses clés comme réglages (ils restent hors du fichier) et appuyez sur **Déployer l'application**. Ouvrez ensuite l'adresse : sa tuile figure dans **Applications** > **Applications** et sa carte sur la page d'état passe au vert (voir [Dépannage](#dépannage)).
 
 ## Connexion avec les comptes Catena (facultatif)
 
@@ -133,6 +133,7 @@ Une vérification est la liste `hooks.verify` du bloc `x-catena`, qui commence p
 | `vps.auth.mode` | `public`, `private`, `admin-only` | `private` : les groupes de `vps.auth.groups`, ou `admin`, `client` et `staff` quand aucun n'est listé. |
 | `vps.auth.groups` | Noms de groupes Keycloak, séparés par des virgules | Groupes admis. Ignorée avec `public` et `admin-only`. Le groupe `visitor` rend l'adresse publique. |
 | `vps.auth.public_paths` | Chemins séparés par des virgules, chacun commençant par `/` | Sur une adresse protégée par la connexion, ces chemins exacts s'ouvrent à tous. Au plus 8. `/` et un chemin sous `/oauth2` restent derrière la connexion. |
+| `vps.auth.identity` | `gate` | Pour un service qui connecte une personne à partir de l'identité que lui envoie la barrière de connexion. Placez le service sur un réseau nommé `catena-gate-<nom>`, déclaré `external: true` : le serveur le crée pour cette seule application, et seule la barrière le joint. Le service n'est pas sur `catena-network`, ne publie aucun port et n'est pas public. Tous les chemins passent par la barrière, donc `vps.auth.public_paths` est ignorée. Toute autre valeur est ignorée. Une seconde application qui déclare le même réseau `catena-gate-` est refusée au déploiement. |
 | `vps.health.path` | Un chemin d'URL | L'adresse est en marche quand ce chemin répond 200; sans lui, la page d'accueil est vérifiée. |
 | `vps.health.expect` | Texte | Texte que la réponse doit contenir. Sert seulement avec `vps.health.path`. |
 
@@ -206,7 +207,7 @@ Les étiquettes `vps.auth.oidc` sur `app` ont pour adresse de retour l'adresse d
 
 Le **Vérificateur Compose** lit un fichier compose comme le liront Docker Swarm et votre serveur, avant que vous le déployiez. Seuls les administrateurs le voient.
 
-1. Ouvrez **Applications**, puis **Vérificateur Compose** dans le menu à droite.
+1. Ouvrez **Applications** > **Vérificateur Compose**.
 2. Saisissez le **Nom de l'application**, collez le fichier compose dans **Fichier compose** et sélectionnez **Vérifier**.
 3. Lisez les constats : chacun porte son niveau, sa règle et ce qu'il faut changer. **Ce que cela signifie** ouvre la règle dans les listes ci-dessous.
 4. Quand des corrections s'appliquent, copiez le **Fichier corrigé** dans le fichier de l'application, dans votre dépôt, et publiez une nouvelle version.
@@ -221,19 +222,20 @@ Un constat est une **erreur** quand le déploiement échoue, que des données so
 | <a id="s1"></a>S1 | erreur | Une clé qui fait refuser tout le fichier par Swarm : `mem_limit`, `memswap_limit`, `cpus`, `cpu_shares`, `volumes_from`, `profiles`, `scale`. Les limites vont dans `deploy.resources.limits`, le nombre de répliques dans `deploy.replicas`. |
 | <a id="s2"></a>S2 | avertissement | Une clé que Swarm ignore, comme `depends_on`, `restart`, `container_name`, `expose`, `links`, `build`, `network_mode`, la forme courte de `tmpfs`. |
 | <a id="s3"></a>S3 | erreur | Un port publié par le maillage de routage, qui remplace l'adresse de chaque visiteur. Utilisez `mode: host`. |
-| <a id="s4"></a>S4 | erreur | Une entrée `configs` dont le contenu vient d'un fichier ou d'un texte en ligne. Seuls les `configs` `external: true` sont acceptés. |
+| <a id="s4"></a>S4 | erreur | Une entrée `configs` dont le contenu vient d'un fichier ou d'un texte en ligne. Seuls les `configs` `external: true` sont acceptés. Il en va de même d'une entrée `secrets` dont le contenu vient d'un fichier et d'un `env_file` : le serveur les lit avec les droits d'administrateur. |
+| <a id="s5"></a>S5 | erreur | Le script d'un `entrypoint` ou d'un `command` en ligne (`python -c`, `sh -c`, `bash -c`) n'est pas valide dans son langage. |
 
 ### Ce que Catena lit dans le fichier
 
 | Règle | Niveau | Ce qu'elle signale |
 |---|---|---|
-| <a id="k1"></a>K1 | erreur | Un service qui a une adresse n'est pas sur `catena-network`, ou le fichier ne déclare pas ce réseau avec `external: true`. |
+| <a id="k1"></a>K1 | erreur | Un service qui a une adresse n'est pas sur `catena-network`, ou le fichier ne déclare pas ce réseau avec `external: true`. Elle signale aussi une adresse avec `vps.auth.identity` qui est sur `catena-network`, publie un port, n'est sur aucun réseau `catena-gate-`, ou dont le réseau `catena-gate-` n'est pas `external: true`. |
 | <a id="k2"></a>K2 | erreur | Un service qui stocke des données dans un volume n'est pas épinglé au nœud de données. S'applique dès deux nœuds. |
 | <a id="k3"></a>K3 | erreur | Plusieurs adresses sans exactement un `vps.route.main=true`, ou deux services avec la même adresse. |
 | <a id="k4"></a>K4 | avertissement | Une étiquette de l'application entière sur un autre service que l'adresse principale, ou une étiquette d'adresse sur un service sans adresse. |
 | <a id="k5"></a>K5 | avertissement | Une étiquette `vps.*` sous `deploy.labels`, où Catena ne la lit pas. |
 | <a id="k6"></a>K6 | note | Une adresse publique sans `vps.health.path`. |
-| <a id="k7"></a>K7 | avertissement, erreur | Un avertissement pour une étiquette d'accès sans effet : un `vps.auth.mode` inconnu, `vps.auth.groups` sur une adresse publique ou réservée aux administrateurs, `visitor` à côté d'autres groupes, un groupe Keycloak inconnu, ou `vps.auth.public_paths` sur une adresse publique. Une erreur pour un chemin inexact, ou plus de 8. |
+| <a id="k7"></a>K7 | avertissement, erreur | Un avertissement pour une étiquette d'accès sans effet : un `vps.auth.mode` inconnu, `vps.auth.groups` sur une adresse publique ou réservée aux administrateurs, `visitor` à côté d'autres groupes, un groupe Keycloak inconnu, ou `vps.auth.public_paths` sur une adresse publique. Elle avertit aussi de `vps.auth.identity=gate` avec `vps.auth.public_paths`, ou de `vps.auth.identity` avec une autre valeur que `gate`. Une erreur pour un chemin inexact, ou plus de 8, ou pour `vps.auth.identity=gate` sur une adresse publique. |
 | <a id="k8"></a>K8 | note | Une étiquette d'image sans version complète, ou une valeur de `vps.auto-update` non valide. |
 | <a id="k9"></a>K9 | erreur | Un montage de dossier hors de la zone des applications, absent de **Autres dossiers à sauvegarder** : la sauvegarde échoue. |
 | <a id="k11"></a>K11 | note | Une étiquette `vps.*` que Catena ne lit pas, comme une qui nomme l'application ou le service. |
@@ -259,7 +261,16 @@ Un constat est une **erreur** quand le déploiement échoue, que des données so
 | <a id="x9"></a>X9 | avertissement | Un port publié sur le serveur, joignable sans connexion. |
 | <a id="x10"></a>X10 | erreur | Des étiquettes Traefik, qui n'acheminent rien. Utilisez `vps.route.host` et les étiquettes d'accès. |
 | <a id="x11"></a>X11 | avertissement | Un service de `catena-network` qui garde l'accès réseau brut, avec lequel il pourrait forger du trafic vers les services propres de Catena. Le fichier corrigé ajoute `cap_drop: [NET_RAW]`; une application qui en a besoin ajoute `cap_add: [NET_RAW]` ([X7](#x7) le signale alors). |
+| <a id="x12"></a>X12 | erreur | Un montage du dossier qui contient les dossiers d'où Catena déploie les applications : une application qui peut y écrire choisit ce que le serveur exécute avec les droits d'administrateur. |
+| <a id="x13"></a>X13 | erreur | Une valeur qui dépend encore d'une variable une fois le `.env` du dossier de l'application appliqué : le serveur ne peut pas savoir quel chemin du serveur elle atteint. Écrivez le chemin en toutes lettres, ou définissez la variable dans `.env`. |
+| <a id="x14"></a>X14 | erreur | Un volume qui n'est pas celui de l'application : un volume déclaré `external`, ou nommé autrement qu'avec le nom de l'application suivi d'un trait de soulignement. Un service qui le monte lit et écrit les données d'une autre application ou du serveur. Un fichier du catalogue de Catena dont le bloc le déclare passe. |
+| <a id="x15"></a>X15 | erreur | Un réseau qui appartient à Catena (`catena-` suivi d'un nom, autre que `catena-network` et le réseau `catena-gate-` de la barrière de connexion d'une application, qui passe) : un service qui s'y trouve atteint ce que le serveur y garde, comme un analyseur qui accepte des commandes sans connexion. Seul un fichier du catalogue de Catena dont le bloc fournit ou lit cette capacité peut le joindre. |
+| <a id="x16"></a>X16 | erreur | Un bloc `x-catena` qui nomme une base de données pour les données d'un service. Seuls les services propres de Catena en déclarent une : le serveur exporterait puis rejouerait, avec les mises à jour de l'application, toutes les bases de ce service. Déclarez plutôt le volume où les données se trouvent. |
 | <a id="x17"></a>X17 | erreur | Un montage lié d'un dossier du serveur hors du dossier de données propre à l'application, sauf s'il se trouve dans un dossier inscrit sous **Autres dossiers à sauvegarder**; un montage lié d'un dossier inscrit lui-même est refusé. Sont aussi signalés : un montage lié de tout le dossier de données de l'application, des montages liés qui se contiennent l'un l'autre, et un volume qui attache son propre système de fichiers. |
+| <a id="x18"></a>X18 | erreur | `cap_add` de capacités qui atteignent le serveur au-delà du conteneur : charger du code dans son noyau, lire ou tracer d'autres processus, contourner les permissions de fichiers, ou changer le réseau ou l'horloge. Un fichier du catalogue de Catena dont le bloc les déclare sous `capabilities` passe. |
+| <a id="x19"></a>X19 | erreur | Un bloc `x-catena` qui fournit ou lit une capacité que Catena réserve : un service sur son réseau est cru pour connecter les visiteurs. Seuls des fichiers du catalogue de Catena peuvent l'utiliser. |
+| <a id="x20"></a>X20 | erreur | Un alias réseau sur `catena-network` qui est un nom auquel répondent les services propres de Catena : Docker enverrait à l'application une partie de ce qui est destiné à Catena. Retirez l'alias. |
+| <a id="x21"></a>X21 | erreur | Un secret stocké qui ouvre le serveur lui-même (ses sauvegardes, ses accès d'administrateur, sa licence ou sa connexion), listé dans `secrets` ou lu dans le bloc. Aucune application ne peut le lire. |
 
 ## Dépannage
 

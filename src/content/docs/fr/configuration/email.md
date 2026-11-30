@@ -8,13 +8,13 @@ Tout ce qui, sur le serveur, envoie du courriel automatisé passe par un seul se
 ## Ce qui en dépend
 
 - Les courriels de réinitialisation de mot de passe et les invitations du service de connexion (Keycloak). Voir [Connexion et personnes](/fr/configuration/sign-in-and-people/).
-- Les alertes que vous activez dans **Paramètres** > **Alertes** (une mise à jour disponible ou en échec, une vulnérabilité, un redémarrage nécessaire, un certificat non renouvelé, le verrouillage des fonctions payantes), envoyées aux adresses de courriel des alertes, ou à l'adresse de l'administrateur quand la liste est vide. Voir [Alertes](/fr/configuration/alerts/).
+- Les alertes que vous activez dans **Surveillance** > **Réglages des alertes** (une mise à jour disponible ou en échec, une vulnérabilité, un redémarrage nécessaire, un certificat non renouvelé, le verrouillage des fonctions payantes), envoyées aux adresses de courriel des alertes, ou à l'adresse de l'administrateur quand la liste est vide. Voir [Alertes](/fr/configuration/alerts/).
 - Les alertes de surveillance envoyées au courriel de l'administrateur : une tâche planifiée comme la sauvegarde en retard ou en échec, un service qui ne répond plus, un serveur qui manque d'espace disque, de mémoire ou de processeur. Voir [Alertes](/fr/configuration/alerts/#parcours-dune-alerte-de-service-ou-de-tâche).
 - Les alertes du moniteur de ressources envoyées aux autres adresses qui y sont ajoutées.
 - Les courriels des sites WordPress déployés depuis le catalogue, comme les formulaires de contact.
 - Le courriel qui vous est envoyé quand votre abonnement payant se verrouille, soit l'alerte **Fonctions payantes verrouillées**, activée tant que vous ne la désactivez pas. Voir [Abonnement](/fr/configuration/subscription/).
 
-Une application de messagerie déployée sur le serveur (un serveur de courriel) garde ses propres réglages, distincts. Son mot de passe de relais et sa clé Spamhaus se saisissent dans la partie **Réglages** de la page du serveur de courriel, sous **Applications**; la valeur stockée n'est jamais réaffichée.
+Une application de messagerie déployée sur le serveur (un serveur de courriel) garde ses propres réglages, distincts. Son mot de passe de relais et sa clé Spamhaus se saisissent dans l'onglet **Réglages** de la page du serveur de courriel, sous **Applications**; la valeur stockée n'est jamais réaffichée.
 
 ## Prérequis
 
@@ -23,7 +23,7 @@ Une application de messagerie déployée sur le serveur (un serveur de courriel)
 
 ## Champs
 
-Dans **Paramètres** > **Courriel sortant**, **Envoyer le courriel par** propose :
+Dans **Paramètres du serveur** > **Courriel**, le champ **Envoyer le courriel par** de la section **Courriel sortant** propose :
 
 | Option | Sens |
 |---|---|
@@ -69,9 +69,9 @@ Saisissez l'hôte et le port du relais, son nom d'utilisateur et son mot de pass
 
 ## Vérifier le fonctionnement
 
-Appuyez sur **Envoyer un courriel de test** dans **Paramètres** > **Courriel sortant**. Si rien n'arrive à l'adresse de l'administrateur, vérifiez le dossier des pourriels, puis l'état de vérification du domaine d'envoi chez le fournisseur. Un refus du service s'affiche à côté du bouton, dans les mots du service.
+Appuyez sur **Envoyer un courriel de test** dans **Paramètres du serveur** > **Courriel**. Si rien n'arrive à l'adresse de l'administrateur, vérifiez le dossier des pourriels, puis l'état de vérification du domaine d'envoi chez le fournisseur. Un refus du service s'affiche à côté du bouton, dans les mots du service.
 
-Pour essayer l'usage du service de courriel par le service de connexion lui-même, le lien de mot de passe oublié de la page de connexion, sur `auth.yourdomain.com`, envoie un courriel de réinitialisation à un compte existant. Si rien n'arrive, vérifiez le dossier des pourriels, puis l'état de vérification du domaine d'envoi chez le fournisseur. Le bouton **Test** de l'intégration de courriel de l'administrateur dans Healthchecks (`healthchecks.yourdomain.com` > **Integrations**) envoie une alerte d'essai.
+Pour essayer l'usage du service de courriel par le service de connexion lui-même, le lien de mot de passe oublié de la page de connexion, sur `auth.yourdomain.com`, envoie un courriel de réinitialisation à un compte existant. Si rien n'arrive, vérifiez le dossier des pourriels, puis l'état de vérification du domaine d'envoi chez le fournisseur. **Envoyer une alerte de test** dans **Surveillance** > **Réglages des alertes** envoie une alerte de test à vos adresses d'alerte (voir [Alertes](/fr/configuration/alerts/)).
 
 ## Dépannage
 
