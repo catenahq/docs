@@ -3,7 +3,7 @@ title: "Alerts"
 description: "Choosing which alerts the server sends and where they go: email addresses and webhook addresses, the test alert, the Alerts tab, the off-site heartbeat address, and how service, resource and job alerts reach you."
 ---
 
-The server tells you about its own events: an update available or failed, a vulnerability, a restart needed, a certificate not renewed, the paid features locking, and alerts that stop reaching a destination. Every alert is off until you turn it on, except **Paid features locked**. Each alert goes to the email addresses you list and to the webhook addresses you save, on every edition.
+The server tells you about its own events: an update available or failed, a vulnerability, a restart needed, a certificate not renewed, the paid features locking, and alerts that stop reaching a destination. Every alert is off until you turn it on, except the alert about the paid features locking (the row **The paid features are locked**). Each alert goes to the email addresses you list and to the webhook addresses you save, on every edition.
 
 Alerts about services and resources come from two other on-server tools: the server's own uptime check (is each service and address answering) and Beszel (are CPU, memory and disk healthy). They hand their alerts to the control panel, which sends them like every other alert, and you choose them in the same section. The scheduled jobs report each run to the control panel itself, which raises a job that failed or did not run. The overview is in [Monitoring and alerts](/en/features/monitoring-alerts/). This page covers the settings and the first-time wiring.
 
@@ -14,7 +14,7 @@ Alerts about services and resources come from two other on-server tools: the ser
 | Field | Purpose |
 |---|---|
 | **Alert email addresses** | Up to ten email addresses, each just the address, separated by commas or spaces. Leave it empty to send to the admin email. |
-| One field per alert | **Off** or **On**. See [Alert types](#alert-types). |
+| The grid of alerts | One row for each event, and a checkbox in each of the columns **Alert**, **Message when it ends** and **Remind every seven days**. See [Alert types](#alert-types). |
 | **Lowest vulnerability level named in alerts** | The threshold of the vulnerability alerts. **Exploited vulnerabilities only** names the ones CISA lists as exploited. **Exploited and critical vulnerabilities** adds the critical ones fixed by an update on offer. **Exploited, critical and high vulnerabilities** adds the high ones fixed by an update on offer. It reads as the first one until you choose another. |
 | **Off-site heartbeat address** | The ping address of a check at an outside monitoring service, such as a free healthchecks.io check. Used by the off-site heartbeat (Catena Pro), which you turn on in the **Off-site heartbeat** section of the same tab (see [Schedules](/en/configuration/schedules/)). See [Off-site heartbeat](#off-site-heartbeat). |
 
@@ -24,34 +24,34 @@ The section ends with **Save**, **Send a test heartbeat** and **Send a test aler
 
 ## Alert types
 
-Each alert has its own field, named as in the first column. A failure alert has two more fields, named like it with ": message when it ends" and ": reminder every seven days". An alert that asks you to do something has the first of the two, and **Emergency patch** has neither. Every one of these fields is **Off** until you turn it on, except **Paid features locked**, which is **On**; its message when it ends is **Off**.
+Each alert has its own row in the grid, named as in the first column. Tick **Alert** to be told when it happens. A failure alert has two more boxes in its row, **Message when it ends** and **Remind every seven days**. An alert that asks you to do something has the first of the two, and **An emergency patch runs, whatever its outcome** has neither, so its cells are empty. Every box is unticked until you tick it, except **Alert** on the row **The paid features are locked**, which is ticked; its **Message when it ends** is unticked. Press **Save** to apply the boxes: a box you leave unticked is off.
 
-| Alert | Raised when | Message when it ends | Reminder |
+| When this happens | Raised when | Message when it ends | Reminder |
 |---|---|---|---|
-| **Panel update available** | A newer version of the control panel is on offer. | The panel now runs it. | No |
-| **Application update available** | An update is on offer for an application. One alert for each application. | No update is on offer any more. | No |
-| **Application update failed** | An update failed its checks and was rolled back, or the deployment of the application failed. | An update of the application succeeded. | Yes |
-| **Vulnerability in an application** | The vulnerability watch alerts on an application, by the rule in [Security alerts](/en/configuration/vulnerabilities/#security-alerts-every-edition), at or above the level you chose. | No vulnerability at that level remains, or the application is gone. | No |
-| **Update fixes a vulnerability** | An update on offer replaces the images of an application that carries those vulnerabilities. | The update was applied, or the vulnerabilities are gone. | No |
-| **Emergency patch** | An emergency patch ran, or was refused, with its outcome. | Never ends. | No |
-| **Restart needed** | Installed updates take effect only after the server restarts. | The server restarted. | No |
-| **Restart failed** | A restart by the maintenance did not bring everything back. | A later restart brought everything back. | Yes |
-| **Certificate not renewed** | An application's certificate is missing, has a fifth of its life left, or a renewed one has not reached the application for over a day. | The certificate was renewed. | Yes |
-| **Paid features locked** | The subscription locks the paid features. See [Subscription](/en/configuration/subscription/). | The features unlocked, or the key was removed. | No |
-| **Subscription check failing** | The subscription service has not been reachable to confirm the key. The paid features stay unlocked during the grace period. | The service answered, the grace ended, or the key was removed. | No |
-| **Alerts not delivered** | A destination has failed for a day. | Delivery to it works again. | Yes |
-| **Service down** | The uptime check finds a service or an address down: Catena's own services, an application, or an address you added under [Uptime check](#uptime-check). One alert, then one more when it is back if the message when it ends is on. | The uptime check finds the address answering again. | Yes |
-| **Resource alert** | The resource monitor (Beszel) raises one of its rules: the server silent, or processor, memory or disk past its threshold. See [How service and job alerts flow](#how-service-and-job-alerts-flow). | The resource monitor reports the rule clear. | Yes |
-| **Backup failed** | A backup run failed. A backup held after a restore raises this alert only: the offsite copy and the restore test record a skipped run. | A later backup succeeded. | Yes |
-| **Restore test failed** | A run of the restore test failed. | A later restore test succeeded. | Yes |
-| **Offsite copy failed** | A run of the offsite copy failed. | A later offsite copy succeeded. | Yes |
-| **Backup repository check failed** | A run of the backup repository check failed. | A later backup repository check passed. | Yes |
-| **Scheduled job late** | A job reported no run by its schedule plus a margin (see the rule below), or the maintenance, the vulnerability watch or the off-site heartbeat ended a run failed. | The job reported a run that passed. | Yes |
+| **A panel update is available** | A newer version of the control panel is on offer. | The panel now runs it. | No |
+| **An application update is available** | An update is on offer for an application. One alert for each application. | No update is on offer any more. | No |
+| **An application update fails** | An update failed its checks and was rolled back, or the deployment of the application failed. | An update of the application succeeded. | Yes |
+| **An application has a vulnerability** | The vulnerability watch alerts on an application, by the rule in [Security alerts](/en/configuration/vulnerabilities/#security-alerts-every-edition), at or above the level you chose. | No vulnerability at that level remains, or the application is gone. | No |
+| **An update fixes a vulnerability** | An update on offer replaces the images of an application that carries those vulnerabilities. | The update was applied, or the vulnerabilities are gone. | No |
+| **An emergency patch runs, whatever its outcome** | An emergency patch request ran, whatever its outcome: patched, refused, rolled back, rollback not finished, not verified, or nothing moved. | Never ends. | No |
+| **A restart is needed** | Installed updates take effect only after the server restarts. | The server restarted. | No |
+| **A restart fails** | A restart by the maintenance did not bring everything back. | A later restart brought everything back. | Yes |
+| **A certificate is not renewed** | An application's certificate is missing, has a fifth of its life left, or a renewed one has not reached the application for over a day. | The certificate was renewed. | Yes |
+| **The paid features are locked** | The subscription locks the paid features. See [Subscription](/en/configuration/subscription/). | The features unlocked, or the key was removed. | No |
+| **The subscription check is failing** | The subscription service has not been reachable to confirm the key. The paid features stay unlocked during the grace period. | The service answered, the grace ended, or the key was removed. | No |
+| **Alerts are not delivered** | A destination has failed for a day. | Delivery to it works again. | Yes |
+| **A service is down** | The uptime check finds a service or an address down: Catena's own services, an application, or an address you added under [Uptime check](#uptime-check). One alert, then one more when it is back if the message when it ends is on. | The uptime check finds the address answering again. | Yes |
+| **The resource monitor raises a rule, or the server goes silent** | The resource monitor (Beszel) raises one of its rules: the server silent, or processor, memory or disk past its threshold. See [How service and job alerts flow](#how-service-and-job-alerts-flow). | The resource monitor reports the rule clear. | Yes |
+| **A backup fails** | A backup run failed. A backup held after a restore raises this alert only: the offsite copy and the restore test record a skipped run. | A later backup succeeded. | Yes |
+| **A restore test fails** | A run of the restore test failed. | A later restore test succeeded. | Yes |
+| **An offsite copy fails** | A run of the offsite copy failed. | A later offsite copy succeeded. | Yes |
+| **A backup repository check fails** | A run of the backup repository check failed. | A later backup repository check passed. | Yes |
+| **A scheduled job is late** | A job reported no run by its schedule plus a margin (see the rule below), or the maintenance, the vulnerability watch or the off-site heartbeat ended a run failed. | The job reported a run that passed. | Yes |
 
 How an alert behaves:
 
 - **Turning an alert on sends what is open now,** once. An emergency patch that ran while its alert was off is not sent later.
-- **One message for each alert type** carries everything due for it at that moment, so several applications raising the same alert together arrive as one message. When **Vulnerability in an application** and **Update fixes a vulnerability** are both on, one message names the vulnerabilities and the update.
+- **One message for each alert type** carries everything due for it at that moment, so several applications raising the same alert together arrive as one message. When **An application has a vulnerability** and **An update fixes a vulnerability** are both on, one message names the vulnerabilities and the update.
 - **A reminder** repeats an alert that is still open every seven days.
 - **A job is late** when it reports no run by its schedule plus a margin. A job that is turned off, or that your edition does not run, is never late.
 - **Nothing is sent without a destination.** With no outgoing mail and no webhook address, an alert that is on stays quiet. **Send a test alert** says so.
@@ -111,7 +111,7 @@ A destination that does not answer is tried again after a longer wait each time,
 - **Open alerts** lists what is open now, since when, whether it was sent or is waiting to be sent, and when the next reminder is due.
 - **Recent history** lists what happened in the last 30 days: alert raised, condition ended, message sent, ending message sent, reminder sent, sending given up and dropped.
 
-When a destination has failed for a day, a banner on every admin page reads "Alerts are not reaching one of their destinations. Fix it on the Alert settings tab, under Monitoring: Send a test alert tries each one." The **Alerts** tab shows which destination. The **Alerts not delivered** alert, when it is on, tells you through the other destinations.
+When a destination has failed for a day, a banner on every admin page reads "Alerts are not reaching one of their destinations. Fix it on the Alert settings tab, under Monitoring: Send a test alert tries each one." The **Alerts** tab shows which destination. When the row **Alerts are not delivered** is ticked, the server tells you through the other destinations that an alert did not arrive.
 
 ## Uptime check
 
@@ -121,7 +121,7 @@ The server checks its own services and every address of its applications by itse
 |---|---|
 | **Other addresses to check** | Up to 20 web addresses, http or https, separated by commas or spaces, with no user name or password in the address. |
 
-The field reads "Each address is checked every minute, like the applications. It is up when it answers without an error; a redirect counts as an answer." To empty the list, tick **Check no other address** and save. An address that cannot be checked is listed by its position with the reason, for example "Address 2: holds a user name or password", under "These addresses cannot be checked:". The other reasons are "not a web address (http or https)", "no server name", "longer than 2048 characters" and "more than 20 addresses". Each address you add is listed under **Other addresses** on the **Uptime** tab, and raises **Service down** like any other address (see [Alert types](#alert-types)); it never holds back the updates of the maintenance (see [Schedules](/en/configuration/schedules/)).
+The field reads "Each address is checked every minute, like the applications. It is up when it answers without an error; a redirect counts as an answer." To empty the list, tick **Check no other address** and save. An address that cannot be checked is listed by its position with the reason, for example "Address 2: holds a user name or password", under "These addresses cannot be checked:". The other reasons are "not a web address (http or https)", "no server name", "longer than 2048 characters" and "more than 20 addresses". Each address you add is listed under **Other addresses** on the **Uptime** tab, and, like any other address, the server raises an alert when it is down (the row **A service is down**) (see [Alert types](#alert-types)); it never holds back the updates of the maintenance (see [Schedules](/en/configuration/schedules/)).
 
 ## Off-site heartbeat
 
@@ -134,9 +134,9 @@ A monitor on the server cannot report an outage that takes the whole server down
 Service, resource and scheduled job alerts are all sent by the control panel, to the email addresses and webhook addresses of **Monitoring** > **Alert settings**, through the service chosen in [Outgoing email](/en/configuration/email/).
 
 1. The uptime check checks Catena's own services (the admin panel, Keycloak, Beszel and, once a domain is set, the Cloudflare tunnel), every address of every application and the addresses you added, every minute. After 3 failed checks in a row it raises an alert, and after 2 good answers it resolves it.
-2. The uptime check posts each alert to the control panel, which sends it as **Service down** when that alert is on.
-3. Beszel watches the server with rules created once and never overwritten: status (agent silent) for 5 minutes, CPU at 90% for 10 minutes, memory at 90% for 10 minutes, disk at 85% for 10 minutes. It posts each alert to the control panel, which sends it as **Resource alert** when that alert is on.
-4. Scheduled jobs (backup, repository check, restore test, offsite copy, maintenance, vulnerability watch, off-site heartbeat, restart probe) report each run to the control panel. A run that failed raises the job's own alert (**Backup failed**, **Restore test failed**, **Offsite copy failed**, **Backup repository check failed**) or, for the others, **Scheduled job late**. The control panel itself notices a job that missed its run, by its schedule plus a margin. The maintenance reports to the backup and offsite copy only while its backup and offsite copy steps are on (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)). The vulnerability watch also raises **Scheduled job late** when it cannot run (see [the second alert on the Vulnerabilities tab](/en/configuration/vulnerabilities/#alerts)).
+2. The uptime check posts each alert to the control panel, which sends it when the **Alert** box of the row **A service is down** is ticked.
+3. Beszel watches the server with rules created once and never overwritten: status (agent silent) for 5 minutes, CPU at 90% for 10 minutes, memory at 90% for 10 minutes, disk at 85% for 10 minutes. It posts each alert to the control panel, which sends it when the **Alert** box of the row **The resource monitor raises a rule, or the server goes silent** is ticked.
+4. Scheduled jobs (backup, repository check, restore test, offsite copy, maintenance, vulnerability watch, off-site heartbeat, restart probe) report each run to the control panel. When a run fails, the server raises the job's own alert, in the rows **A backup fails**, **A restore test fails**, **An offsite copy fails** and **A backup repository check fails**, or, for the other jobs, in the row **A scheduled job is late**. The control panel itself notices a job that missed its run, by its schedule plus a margin. The maintenance reports to the backup and offsite copy only while its backup and offsite copy steps are on (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)). When the vulnerability watch cannot run, the server also raises an alert, in the row **A scheduled job is late** (see [the second alert on the Vulnerabilities tab](/en/configuration/vulnerabilities/#alerts)).
 
 ## Send error reports to Catena support
 
@@ -175,4 +175,4 @@ You can change the subdomain names in [Domain and Cloudflare](/en/configuration/
 - Nothing arrives by email, but webhooks work: **Send mail through** is set to **No outgoing mail** in **Server settings** > **Mail**, or the mail went to the spam folder.
 - A webhook address is refused: it must be a public https address, and not one that leads to this server or a private network. The card lists each refused address by its position with the reason.
 - A job shows failed or late on the **Overview**: the job failed, or did not run at its schedule. Check the **Log** and [Schedules](/en/configuration/schedules/).
-- A failed or late job sent no message: turn on its alert in **Monitoring** > **Alert settings** (**Backup failed**, **Restore test failed**, **Offsite copy failed**, **Backup repository check failed** or **Scheduled job late**). Every one is off until you do.
+- A failed or late job sent no message: turn on its alert in **Monitoring** > **Alert settings** (the rows **A backup fails**, **A restore test fails**, **An offsite copy fails**, **A backup repository check fails** or **A scheduled job is late**). Every one is off until you do.

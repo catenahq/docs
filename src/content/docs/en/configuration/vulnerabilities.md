@@ -108,7 +108,7 @@ On every edition, **Check now** runs the watch in the background: a fresh databa
 
 The alerts follow the rule in [Security alerts](#security-alerts-every-edition). They go to the destinations set in **Monitoring** > **Alert settings**, for the alerts you turned on there (see [Alerts](/en/configuration/alerts/)).
 
-A second alert, **Scheduled job late**, is raised when the watch itself cannot check: the same causes the page warns about. It goes to the destinations set in **Monitoring** > **Alert settings**, when you turned that alert on (see [Alerts](/en/configuration/alerts/#how-service-and-job-alerts-flow)).
+A second alert, in the row **A scheduled job is late**, is raised when the watch itself cannot check: the same causes the page warns about. It goes to the destinations set in **Monitoring** > **Alert settings**, when you turned that alert on (see [Alerts](/en/configuration/alerts/#how-service-and-job-alerts-flow)).
 
 ### Patch a vulnerability
 
@@ -142,10 +142,10 @@ The patch continues on the server if you close the page. **Last patch** on the *
 
 ### Automatic patch
 
-On **Security** > **Vulnerabilities**, the **Automatic patch** field chooses what the server does about an exploited vulnerability:
+On **Security** > **Vulnerabilities**, the **Patch exploited vulnerabilities automatically** checkbox chooses what the server does about an exploited vulnerability. Press **Save** after you change it:
 
-- **Off: a person confirms each patch** (the default).
-- **Patch exploited vulnerabilities automatically**: each time the watch finds a vulnerability CISA lists as exploited in an application service, the server patches that service as a confirmed patch would, with the same copy, health check and rollback.
+- Unticked (the default): a person confirms each patch.
+- Ticked: each time the watch finds a vulnerability CISA lists as exploited in an application service, the server patches that service as a confirmed patch would, with the same copy, health check and rollback.
 
 The automatic patch never moves a service kept off the automatic updates, and it waits while updates are paused. It asks about one service and vulnerability at most once a day, so a version published later is still taken. It needs Catena Pro, which automates the patch you start yourself on every edition: the setting can be saved without it, and nothing is patched until the subscription includes it. **Last patch** says "Started by the automatic patch" for its runs.
 
