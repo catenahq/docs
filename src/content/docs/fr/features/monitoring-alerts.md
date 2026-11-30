@@ -17,7 +17,7 @@ Beszel est installé par défaut comme application et se configure lui-même. Vo
 - Le temps pendant lequel le serveur n'a pas vérifié est indiqué comme **Non mesuré** et est exclu de la part.
 - L'historique est conservé 400 jours et fait partie de la sauvegarde.
 
-La carte **Surveillance** de la **Vue d'ensemble** compte ce qui est en service et en panne, et son titre ouvre l'onglet **Disponibilité**. Les tuiles de **Applications** prennent leur point d'état de cette vérification, et la page de chaque application a un onglet **Disponibilité** avec ses adresses et la part de chaque période.
+La carte **Surveillance** de la **Vue d'ensemble** compte ce qui est en service et en panne tels que les services sont à l'ouverture de la page, et le dit lorsqu'un service n'a pas répondu ; son titre ouvre l'onglet **Disponibilité**. Les tuiles de **Applications** prennent leur point d'état de cette vérification, et la page de chaque application a un onglet **Disponibilité** avec ses adresses et la part de chaque période.
 
 **Gatus.** Un nouveau serveur ne l'installe pas. Il reste au catalogue comme application ordinaire : ajoutez-le depuis **Applications** si vous voulez une page d'état publique ou privée bien à vous. Il ne vérifie que les adresses que vous lui ajoutez.
 
