@@ -12,7 +12,7 @@ Tout ce qui, sur le serveur, envoie du courriel automatisé passe par un seul se
 - Les alertes de surveillance envoyées au courriel de l'administrateur : une tâche planifiée comme la sauvegarde en retard ou en échec, un service qui ne répond plus, un serveur qui manque d'espace disque, de mémoire ou de processeur. Voir [Alertes](/fr/configuration/alerts/#parcours-dune-alerte-de-service-ou-de-tâche).
 - Les alertes du moniteur de ressources envoyées aux autres adresses qui y sont ajoutées.
 - Les courriels des sites WordPress déployés depuis le catalogue, comme les formulaires de contact.
-- Le courriel qui vous est envoyé quand votre abonnement payant se verrouille, soit l'alerte **Fonctions payantes verrouillées**, activée tant que vous ne la désactivez pas. Voir [Abonnement](/fr/configuration/subscription/).
+- Le courriel qui vous est envoyé quand votre abonnement payant se verrouille, soit l'alerte de la ligne **Les fonctions payantes sont verrouillées**, cochée tant que vous ne la décochez pas. Voir [Abonnement](/fr/configuration/subscription/).
 
 Une application de messagerie déployée sur le serveur (un serveur de courriel) garde ses propres réglages, distincts. Son mot de passe de relais et sa clé Spamhaus se saisissent dans l'onglet **Réglages** de la page du serveur de courriel, sous **Applications**; la valeur stockée n'est jamais réaffichée.
 

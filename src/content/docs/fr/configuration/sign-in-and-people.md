@@ -7,16 +7,16 @@ Un seul compte ouvre toutes les applications du serveur. Les comptes vivent dans
 
 ## Exigences de connexion
 
-Dans **Sécurité** > **Connexion**, le champ **Ce qu'exige la connexion** de la section **Exigences de connexion** propose :
+Dans **Sécurité** > **Connexion**, la section **Exigences de connexion** contient une case, **Exiger une application d'authentification à la connexion, en plus du mot de passe** :
 
-| Option | Effet |
+| Case | Effet |
 |---|---|
-| **Mot de passe seulement** | La valeur par défaut. |
-| **Mot de passe et application d'authentification** | Chaque compte doit configurer une application d'authentification. |
+| Décochée | La valeur par défaut : le mot de passe seul ouvre une session. |
+| Cochée | Chaque compte doit configurer une application d'authentification. |
 
 Le réglage s'applique à tous les comptes, y compris ceux qui existent déjà : chaque personne doit configurer une application d'authentification à sa prochaine connexion, sans possibilité de reporter. Il couvre aussi les administrateurs de la console propre à Keycloak, décrite plus bas. La section se termine par **Enregistrer et appliquer**; le service de connexion redémarre brièvement.
 
-Tant que le réglage est sur **Mot de passe seulement**, un avis en haut de chaque page d'administration recommande l'application d'authentification. **Fermer** le masque définitivement, et choisir **Mot de passe et application d'authentification** le masque aussi.
+Tant que la case est décochée, un avis en haut de chaque page d'administration recommande l'application d'authentification. **Fermer** le masque définitivement, et cocher **Exiger une application d'authentification à la connexion, en plus du mot de passe** le masque aussi.
 
 À chaque configuration, le domaine de sécurité maintient aussi ces règles : l'inscription libre est désactivée, le courriel sert d'identifiant, les courriels en double sont refusés, les noms d'utilisateur ne sont pas modifiables et la protection contre les attaques par force brute est active. Le refus d'un compte hors des groupes d'une application n'est pas une connexion échouée pour cette protection (voir [Groupes](#groupes)).
 

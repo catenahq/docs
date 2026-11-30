@@ -108,7 +108,7 @@ Dans toutes les éditions, **Vérifier maintenant** lance la veille en arrière-
 
 Les alertes suivent la règle des [Alertes de sécurité](#alertes-de-sécurité-toutes-les-éditions). Elles vont aux destinations réglées dans **Surveillance** > **Réglages des alertes**, pour les alertes que vous y avez activées (voir [Alertes](/fr/configuration/alerts/)).
 
-Une seconde alerte, **Tâche planifiée en retard**, est déclenchée lorsque la veille elle-même ne peut pas vérifier : les mêmes causes que celles dont la page avertit. Elle va aux destinations réglées dans **Surveillance** > **Réglages des alertes**, quand vous avez activé cette alerte (voir [Alertes](/fr/configuration/alerts/#parcours-dune-alerte-de-service-ou-de-tâche)).
+Une seconde alerte, dans la ligne **Une tâche planifiée est en retard**, est déclenchée lorsque la veille elle-même ne peut pas vérifier : les mêmes causes que celles dont la page avertit. Elle va aux destinations réglées dans **Surveillance** > **Réglages des alertes**, quand vous avez activé cette alerte (voir [Alertes](/fr/configuration/alerts/#parcours-dune-alerte-de-service-ou-de-tâche)).
 
 ### Corriger une vulnérabilité
 
@@ -142,10 +142,10 @@ Le correctif se poursuit sur le serveur si vous fermez la page. **Dernier correc
 
 ### Correctif automatique
 
-Dans **Sécurité** > **Vulnérabilités**, le champ **Correctif automatique** choisit ce que le serveur fait face à une vulnérabilité exploitée :
+Dans **Sécurité** > **Vulnérabilités**, la case **Corriger automatiquement les vulnérabilités exploitées** choisit ce que le serveur fait face à une vulnérabilité exploitée. Appuyez sur **Enregistrer** après l'avoir changée :
 
-- **Désactivé : une personne confirme chaque correctif** (par défaut).
-- **Corriger automatiquement les vulnérabilités exploitées** : chaque fois que la veille trouve, dans un service d'application, une vulnérabilité que la CISA signale comme exploitée, le serveur corrige ce service comme le ferait un correctif confirmé, avec la même copie, le même contrôle de santé et le même retour arrière.
+- Décochée (par défaut) : une personne confirme chaque correctif.
+- Cochée : chaque fois que la veille trouve, dans un service d'application, une vulnérabilité que la CISA signale comme exploitée, le serveur corrige ce service comme le ferait un correctif confirmé, avec la même copie, le même contrôle de santé et le même retour arrière.
 
 Le correctif automatique ne fait jamais évoluer un service exclu des mises à jour automatiques, et il attend pendant que les mises à jour sont en pause. Il ne s'enquiert d'un service et d'une vulnérabilité qu'une fois par jour au plus, de sorte qu'une version publiée plus tard est tout de même prise. Il exige Catena Pro, qui automatise le correctif que vous lancez vous-même dans toutes les éditions : le réglage peut s'enregistrer sans, et rien n'est corrigé tant que l'abonnement ne l'inclut pas. **Dernier correctif** indique "Lancé par le correctif automatique" pour ses exécutions.
 

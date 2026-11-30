@@ -7,16 +7,16 @@ One account signs in to every application on the server. Accounts live in Keyclo
 
 ## Sign-in requirements
 
-In **Security** > **Sign-in**, the **Sign-in requirements** section's **What signing in requires** offers:
+In **Security** > **Sign-in**, the **Sign-in requirements** section has one checkbox, **Require an authenticator app at sign-in, in addition to the password**:
 
-| Option | Effect |
+| Checkbox | Effect |
 |---|---|
-| **Password only** | The default. |
-| **Password and an authenticator app** | Every account must set up an authenticator app. |
+| Unticked | The default: the password alone signs in. |
+| Ticked | Every account must set up an authenticator app. |
 
 The setting applies to every account, existing ones included: each person is asked to set up an authenticator app at the next sign-in and cannot skip it. It covers the administrators of Keycloak's own console too, described below. The section ends with **Save and apply**; the sign-in service restarts briefly.
 
-While the setting is on **Password only**, a notice at the top of every admin page recommends the authenticator app. **Dismiss** hides it for good, and selecting **Password and an authenticator app** hides it too.
+While the box is unticked, a notice at the top of every admin page recommends the authenticator app. **Dismiss** hides it for good, and ticking **Require an authenticator app at sign-in, in addition to the password** hides it too.
 
 The realm also keeps these rules on every configuration run: self-registration is off, the email address is the username, duplicate emails are refused, usernames cannot be edited, and brute-force protection is on. An application's refusal of an account outside its groups is not a failed sign-in for that protection (see [Groups](#groups)).
 

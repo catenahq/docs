@@ -12,7 +12,7 @@ Everything on the server that sends automated email goes through one outside mai
 - Monitoring alerts to the admin email: a scheduled job such as the backup late or failed, a service that stops answering, the server short of disk, memory or processor. See [Alerts](/en/configuration/alerts/#how-service-and-job-alerts-flow).
 - Alerts from the resource monitor to other addresses added in it.
 - Email from WordPress sites deployed from the catalog, such as contact forms.
-- The email sent to you when your paid subscription locks, which is the **Paid features locked** alert, on until you turn it off. See [Subscription](/en/configuration/subscription/).
+- The email sent to you when your paid subscription locks, which is the alert of the row **The paid features are locked**, ticked until you untick it. See [Subscription](/en/configuration/subscription/).
 
 A mailbox application deployed on the server (a mail server app) keeps its own separate settings. Its relay password and its Spamhaus key are set in the **Settings** tab of the mail server's page under **Apps**; the stored value is never shown again.
 
