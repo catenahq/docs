@@ -111,7 +111,7 @@ A destination that does not answer is tried again after a longer wait each time,
 - **Open alerts** lists what is open now, since when, whether it was sent or is waiting to be sent, and when the next reminder is due.
 - **Recent history** lists what happened in the last 30 days: alert raised, condition ended, message sent, ending message sent, reminder sent, sending given up and dropped.
 
-When a destination has failed for a day, a banner on every admin page reads "Alerts are not reaching one of their destinations. Fix it on the Alert settings tab, under Monitoring: Send a test alert tries each one." The **Alerts** tab shows which destination. When the row **Alerts are not delivered** is ticked, the server tells you through the other destinations that an alert did not arrive.
+When a destination has failed for a day, the bell in the top bar lists an error that reads "Alerts are not reaching one of their destinations. Fix it on the Alert settings tab, under Monitoring: Send a test alert tries each one." The **Alerts** tab shows which destination. When the row **Alerts are not delivered** is ticked, the server tells you through the other destinations that an alert did not arrive.
 
 ## Uptime check
 

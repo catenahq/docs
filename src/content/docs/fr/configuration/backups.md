@@ -269,7 +269,7 @@ Le fichier est listé sous **Téléchargements** dans cet onglet. La taille de l
 
 ## Lorsqu'aucune sauvegarde n'est configurée
 
-Chaque page d'administration affiche la bannière "Aucune sauvegarde n'est configurée : les mises à jour s'appliquent sans rien vers quoi revenir. En configurer une dans l'onglet Destination, sous Sauvegardes." La maintenance applique tout de même les mises à jour dans cet état, et consigne un événement au Journal pour le signaler. Lorsque la maintenance ne change rien (elle est désactivée, ou [Mises à jour et Mise à niveau du moteur Docker](/fr/configuration/schedules/#choisir-les-étapes) sont toutes deux retirées), la bannière est raccourcie : "Aucune sauvegarde n'est configurée. En configurer une dans l'onglet Destination, sous Sauvegardes." La bannière reste affichée jusqu'à la configuration d'un dépôt.
+La cloche de la barre du haut de chaque page d'administration liste l'avertissement "Aucune sauvegarde n'est configurée : les mises à jour s'appliquent sans rien vers quoi revenir. En configurer une dans l'onglet Destination, sous Sauvegardes." La maintenance applique tout de même les mises à jour dans cet état, et consigne un événement au Journal pour le signaler. Lorsque la maintenance ne change rien (elle est désactivée, ou [Mises à jour et Mise à niveau du moteur Docker](/fr/configuration/schedules/#choisir-les-étapes) sont toutes deux retirées), l'alerte est raccourcie : "Aucune sauvegarde n'est configurée. En configurer une dans l'onglet Destination, sous Sauvegardes." L'alerte reste affichée jusqu'à la configuration d'un dépôt.
 
 ## Dépannage
 

@@ -71,7 +71,7 @@ A backup that carries no such record gets no disk check. See [Keep an applicatio
 
 A restore cannot tell whether an application's data was compromised before the backup was taken, so the client applications it brought back stay stopped until you start them. A whole-server restore leaves every client application stopped, and a restore of a single application leaves that application stopped. Catena's own services (the panel, the sign-in and the connection) start as before. Starting the applications works in every edition. Until you start an application, it stays stopped through updates and restarts.
 
-While applications are left stopped, every panel page shows a banner: "Applications the restore of this server left stopped: {apps}. Start them on the After a restore tab once they are checked." It links to the **Applications left stopped after the restore** section of **Restore** > **After a restore**.
+While applications are left stopped, the bell in the top bar of every panel page lists a warning: "Applications the restore of this server left stopped: {apps}. Start them on the After a restore tab once they are checked." It links to the **Applications left stopped after the restore** section of **Restore** > **After a restore**.
 
 1. Decide whether each application can be trusted, for example that its backup predates the incident.
 2. Open **Restore** > **After a restore**, where **Applications left stopped after the restore** lists them. Each application has a checkbox, ticked by default, reading "Stopped since" and the date. Untick an application to leave it stopped.
@@ -117,7 +117,7 @@ A whole-server restore cannot tell whether the repository it read, or the backup
 While the backups wait:
 
 - No backup is taken, and each backup run reports a failed attempt. The offsite copy copies nothing and the restore test is skipped.
-- Every admin page shows a banner: "Backups are paused since this server was restored on {date}: a restore cannot tell whether the backup destination is safe to keep writing to. Confirm it, or save a new one, on the Destination tab, under Backups."
+- The bell in the top bar of every admin page lists a warning: "Backups are paused since this server was restored on {date}: a restore cannot tell whether the backup destination is safe to keep writing to. Confirm it, or save a new one, on the Destination tab, under Backups."
 - The **Restore status** section reads "The backups wait until the backup destination is confirmed, or a new one saved, on the Destination tab, under Backups." and "Choose how the backups carry on, on the Destination tab, under Backups." The choice is described under [Choose how the backups carry on](#choose-how-the-backups-carry-on).
 
 To resume them:
@@ -144,13 +144,13 @@ With **Carry on the same backups**, saving first opens the offsite copy and chec
 
 ## Turn the updates back on after a restore
 
-For the same reason, a whole-server restore switches the maintenance's **Updates** and **Docker engine upgrade** steps off, and the other steps keep the choice you made. Nothing changes on the server until you decide. Every admin page then shows a banner: "No automatic updates are configured on this server since the restore of {date}. Turn them back on in Maintenance, under Schedule and steps." The **Restore status** section reads "The updates stay off until they are turned back on in Maintenance, under Schedule and steps."
+For the same reason, a whole-server restore switches the maintenance's **Updates** and **Docker engine upgrade** steps off, and the other steps keep the choice you made. Nothing changes on the server until you decide. The bell in the top bar of every admin page then lists a warning: "No automatic updates are configured on this server since the restore of {date}. Turn them back on in Maintenance, under Schedule and steps." The **Restore status** section reads "The updates stay off until they are turned back on in Maintenance, under Schedule and steps."
 
 1. Open **Maintenance** > **Schedule and steps**, under **Steps**.
 2. Tick **Updates**, **Docker engine upgrade**, or both (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)).
 3. Press **Save schedules**.
 
-The banner goes once either step is on. Updates need Catena Pro or Catena Business, and the maintenance itself must be turned on.
+The warning goes once either step is on. Updates need Catena Pro or Catena Business, and the maintenance itself must be turned on.
 
 ## Put a bucket back from its offsite copy
 

@@ -19,7 +19,7 @@ On Community, the maintenance updates no application; you update an app added fr
 
 Debian's automatic security updates run on every server, in every edition. They cover the security suite, stable updates, point releases and the private-network client's own repository. They never restart the server by themselves.
 
-A restart is needed when an update replaces something that is already running. The server is asked whether one is due when a page loads, and the answer is kept for 30 seconds, so the banner and the card clear soon after a restart. While one is due, every admin page shows "Server updates need a restart to apply." with **Restart now**, and the **Restart** card of **Maintenance** > **System packages** lists what asked for it and which services still run on replaced libraries. When the server does not answer, that card reads "Unknown: this server did not answer the restart check. Reload the page in a minute to ask again."
+A restart is needed when an update replaces something that is already running. The server is asked whether one is due when a page loads, and the answer is kept for 30 seconds, so the alert and the card clear soon after a restart. While one is due, the bell in the top bar of every admin page lists the warning "Server updates need a restart to apply.", which links to the **Restart** card of **Maintenance** > **System packages**. That card offers **Restart now** and lists what asked for it and which services still run on replaced libraries. When the server does not answer, that card reads "Unknown: this server did not answer the restart check. Reload the page in a minute to ask again."
 
 To restart:
 
@@ -224,7 +224,7 @@ Without the maintenance, Catena looks for no newer version of your applications 
 |---|---|
 | An application never updates | Its tag is partial or floating, its label is `off` (see [Services kept off the automatic updates](#services-kept-off-the-automatic-updates)), or its newest release is younger than 7 days or adds a vulnerability. |
 | "The last attempt did not finish." under **Control panel version** | The update was put back. Read the log in the section, then retry. |
-| The restart banner stays | Restart from **Maintenance** > **System packages** > **Restart this server**, or let the maintenance do it. |
+| The restart alert stays in the bell | Restart from **Maintenance** > **System packages** > **Restart this server**, or let the maintenance do it. |
 | The version list is replaced by a text box | The registry could not be reached; type the version. |
 | An application is never updated, though its repository has newer versions | The application's page shows why: a badge such as **Files changed by hand** (see [Apps changed outside Catena](#apps-changed-outside-catena)), or an offer waiting for you because the repository is not trusted. The **Update** part says why an update is held. |
 | The update leaves an application alone | Fix the service that is down. The next maintenance run takes the application again once every service runs. |

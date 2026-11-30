@@ -269,7 +269,7 @@ The file is listed under **Downloads** on that tab. Backup size and snapshot cou
 
 ## When no backup is configured
 
-Every admin page shows the banner "No backup is configured: updates run with nothing to return to. Configure one on the Destination tab, under Backups." The maintenance still applies updates in that state, and records a Log event saying so. When the maintenance changes nothing (it is off, or [Updates and Docker engine upgrade](/en/configuration/schedules/#choosing-the-steps) are both left out), the banner is shortened to "No backup is configured. Configure one on the Destination tab, under Backups." The banner stays until a repository is configured.
+The bell in the top bar of every admin page lists the warning "No backup is configured: updates run with nothing to return to. Configure one on the Destination tab, under Backups." The maintenance still applies updates in that state, and records a Log event saying so. When the maintenance changes nothing (it is off, or [Updates and Docker engine upgrade](/en/configuration/schedules/#choosing-the-steps) are both left out), the alert is shortened to "No backup is configured. Configure one on the Destination tab, under Backups." The alert stays until a repository is configured.
 
 ## Troubleshooting
 

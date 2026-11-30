@@ -25,7 +25,7 @@ Le tableau de bord d'administration est un panneau unique pour l'état, les appl
 
 **Panneaux payants.** Un panneau que votre abonnement débloque s'ouvre normalement. Celui qu'il ne débloque pas reste à sa place, dans le menu ou dans les onglets de sa zone, grisé avec un cadenas après son nom, et ouvre une explication de ce qu'il fait, de l'édition qui le comprend et un bouton **S'abonner**. Le panneau reste refusé tant qu'une clé ne le débloque pas.
 
-**Bannières.** Les pages d'administration affichent une bannière quand un redémarrage est en attente, quand aucune sauvegarde n'est configurée ou quand les fonctions payantes sont verrouillées. Les applications et leurs données continuent de fonctionner dans tous les cas.
+**Cloche.** La cloche de la barre du haut de chaque page d'administration liste ce qui demande votre attention, comme un redémarrage en attente, aucune sauvegarde configurée ou des fonctions payantes verrouillées, chaque élément avec sa gravité et un lien vers l'endroit qui le corrige, ainsi que les travaux en cours (voir [Vue d'ensemble de la configuration](/fr/configuration/)). Les applications et leurs données continuent de fonctionner dans tous les cas.
 
 **Trousse de reprise après sinistre.** Masquée par défaut; le journal consigne le moment où vous l'affichez.
 

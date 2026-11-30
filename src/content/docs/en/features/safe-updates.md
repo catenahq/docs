@@ -7,11 +7,11 @@ The operating system patches itself on every edition. Apps and Catena's own serv
 
 ## Operating system
 
-Debian's unattended upgrades is the only thing that applies OS packages: security updates, stable updates and point releases. The server never restarts on its own initiative. An hourly check reads whether a restart is needed, and a banner on every admin page says so. The restart is your decision, taken from **Maintenance** > **System packages** (**Restart this server**), or by the maintenance, which restarts only as its last step, only when one is due and only when that schedule is on.
+Debian's unattended upgrades is the only thing that applies OS packages: security updates, stable updates and point releases. The server never restarts on its own initiative. An hourly check reads whether a restart is needed, and the bell in the top bar of every admin page lists it. The restart is your decision, taken from **Maintenance** > **System packages** (**Restart this server**), or by the maintenance, which restarts only as its last step, only when one is due and only when that schedule is on.
 
 ## Maintenance
 
-On Catena Pro and Catena Business, **Maintenance** > **Schedule and steps** (off by default, 03:00 when turned on) runs its steps in order: a free-disk check, a backup, a restore check, a check of the backup repository, the offsite copy, an uptime health gate, container updates, a vulnerability scan, the Docker engine upgrade and the restart if due. The maintenance stops before any update when the disk floor, the backup, its verification or the health gate fails, and it resumes after a reboot. Without a configured backup, updates still run and a warning banner says there is nothing to return to. You choose which steps run, and a warning appears when a combination is unsafe (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)).
+On Catena Pro and Catena Business, **Maintenance** > **Schedule and steps** (off by default, 03:00 when turned on) runs its steps in order: a free-disk check, a backup, a restore check, a check of the backup repository, the offsite copy, an uptime health gate, container updates, a vulnerability scan, the Docker engine upgrade and the restart if due. The maintenance stops before any update when the disk floor, the backup, its verification or the health gate fails, and it resumes after a reboot. Without a configured backup, updates still run and the bell lists a warning that there is nothing to return to. You choose which steps run, and a warning appears when a combination is unsafe (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)).
 
 ## App updates
 
