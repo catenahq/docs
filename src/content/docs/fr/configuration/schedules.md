@@ -146,7 +146,7 @@ Avec Catena Pro et Catena Business, la fréquence d'exécution d'une tâche n'a 
 
 ### Outil de vérification
 
-Dans **Maintenance** > **Horaire et étapes**, sous **Vérifier un horaire**, saisissez une expression et appuyez sur **Vérifier**. Le panneau répond "Interprété comme : `<forme normalisée>`" et donne les trois prochaines exécutions, avant tout enregistrement. Chaque tâche a aussi son propre bouton **Vérifier** et une ligne **Prochaines exécutions** en lecture seule. Une expression invalide est refusée.
+Dans **Maintenance** > **Horaire et étapes**, sous **Vérifier un horaire**, saisissez une expression et appuyez sur **Vérifier**. Le panneau répond "Interprété comme : `<forme normalisée>`" et donne les trois prochaines exécutions, avant tout enregistrement. Chaque tâche a aussi son propre bouton **Vérifier** et une ligne **Prochaines exécutions** en lecture seule. Une valeur vérifiée reste sur la page, marquée "Non enregistré", jusqu'à ce que vous l'enregistriez. Une expression invalide est refusée.
 
 ## Activer une tâche
 
