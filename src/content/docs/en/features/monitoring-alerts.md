@@ -17,7 +17,7 @@ Beszel is installed by default as an application and sets itself up. You set its
 - Time the server did not check is shown as **Not measured** and is left out of the share.
 - The history is kept for 400 days and is part of the backup.
 
-The **Monitoring** card of the **Overview** counts what is up and down, and its title opens the **Uptime** tab. The tiles of **Apps** take their status dot from the check, and the page of each application has an **Uptime** tab with its addresses and the share of each span.
+The **Monitoring** card of the **Overview** counts what is up and down as the services are when the page opens, and says so when a service did not answer; its title opens the **Uptime** tab. The tiles of **Apps** take their status dot from the check, and the page of each application has an **Uptime** tab with its addresses and the share of each span.
 
 **Gatus.** A new server does not install it. It stays in the catalog as an ordinary application: add it from **Apps** if you want a public or private status page of your own. It checks only the addresses you add to it.
 
