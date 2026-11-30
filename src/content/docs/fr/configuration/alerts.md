@@ -111,7 +111,7 @@ Une destination qui ne répond pas est essayée de nouveau après une attente pl
 - **Alertes en cours** liste ce qui est ouvert maintenant, depuis quand, si l'alerte a été envoyée ou attend d'être envoyée, et le moment du prochain rappel.
 - **Historique récent** liste ce qui s'est passé durant les 30 derniers jours : alerte déclenchée, situation terminée, message envoyé, message de fin envoyé, rappel envoyé, envoi abandonné et abandonnée.
 
-Quand une destination est en échec depuis un jour, une bannière sur chaque page d'administration indique "Les alertes n'atteignent pas l'une de leurs destinations. Corrigez-la dans l'onglet Réglages des alertes, sous Surveillance : Envoyer une alerte de test essaie chacune." L'onglet **Alertes** indique laquelle. Quand la ligne **Des alertes ne sont pas remises** est cochée, le serveur vous avertit par les autres destinations qu'une alerte n'est pas arrivée.
+Quand une destination est en échec depuis un jour, la cloche de la barre du haut liste une erreur qui indique "Les alertes n'atteignent pas l'une de leurs destinations. Corrigez-la dans l'onglet Réglages des alertes, sous Surveillance : Envoyer une alerte de test essaie chacune." L'onglet **Alertes** indique laquelle. Quand la ligne **Des alertes ne sont pas remises** est cochée, le serveur vous avertit par les autres destinations qu'une alerte n'est pas arrivée.
 
 ## Vérification de disponibilité
 

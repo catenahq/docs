@@ -27,7 +27,7 @@ The **Monitoring** card of the **Overview** counts what is up and down, and its 
 
 **Off-site heartbeat.** The monitors on the server cannot report an outage that takes the whole server down. With Catena Pro, the off-site heartbeat calls a check at an outside monitoring service on the schedule you set in [Schedules](/en/configuration/schedules/); you save its address in **Monitoring** > **Alert settings**. When the calls stop, the outside service raises the alarm, and a call that names a silent monitor reports the monitor that stopped.
 
-**Other signals.** The panel shows tiles for monitoring status and exposed ports, a banner for missing backups and pending restarts, and an **Overview** with active alerts and jobs that have not yet reported. Antivirus watch and mail delivery canaries run as timers.
+**Other signals.** The panel shows tiles for monitoring status and exposed ports, a bell in the top bar that lists missing backups, pending restarts and the other open alerts, and an **Overview** with active alerts and jobs that have not yet reported. Antivirus watch and mail delivery canaries run as timers.
 
 **Healthchecks.** A new server does not install it. It stays in the catalog as an ordinary application that you install, update and remove like any other, with its own sign-in. A server that already runs it keeps it running as an ordinary application: Catena no longer pings it, reads it or signs in to it, so the checks Catena made in it stop receiving pings and Healthchecks emails each one once as down. Keep it, or open its page in **Apps**, choose **Take down application**, then **Delete application and data**.
 

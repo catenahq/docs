@@ -25,7 +25,7 @@ The admin dashboard is one panel for status, apps, backups, restores, schedules 
 
 **Paid panels.** A panel your subscription unlocks opens normally. One it does not unlock stays in its place, in the menu or in the tabs of its area, greyed with a lock after its name, and opens an explainer with what it does, the edition that includes it and a **Subscribe** button. The panel stays refused until a key unlocks it.
 
-**Banners.** Admin pages show a banner when a restart is pending, when no backup is configured, or when the paid features are locked. Applications and their data keep running in every case.
+**Bell.** The bell in the top bar of every admin page lists what needs attention, such as a pending restart, no backup configured or locked paid features, each with its severity and a link to the place that fixes it, and the work under way (see [Configuration overview](/en/configuration/)). Applications and their data keep running in every case.
 
 **Disaster-recovery keyset.** Hidden by default; the log records when you reveal it.
 

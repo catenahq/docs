@@ -16,7 +16,7 @@ Dans **Sécurité** > **Connexion**, la section **Exigences de connexion** conti
 
 Le réglage s'applique à tous les comptes, y compris ceux qui existent déjà : chaque personne doit configurer une application d'authentification à sa prochaine connexion, sans possibilité de reporter. Il couvre aussi les administrateurs de la console propre à Keycloak, décrite plus bas. La section se termine par **Enregistrer et appliquer**; le service de connexion redémarre brièvement.
 
-Tant que la case est décochée, un avis en haut de chaque page d'administration recommande l'application d'authentification. **Fermer** le masque définitivement, et cocher **Exiger une application d'authentification à la connexion, en plus du mot de passe** le masque aussi.
+Tant que la case est décochée, la cloche de la barre du haut de chaque page d'administration liste une recommandation d'utiliser l'application d'authentification. Son bouton **Fermer** la masque définitivement, et cocher **Exiger une application d'authentification à la connexion, en plus du mot de passe** le masque aussi.
 
 À chaque configuration, le domaine de sécurité maintient aussi ces règles : l'inscription libre est désactivée, le courriel sert d'identifiant, les courriels en double sont refusés, les noms d'utilisateur ne sont pas modifiables et la protection contre les attaques par force brute est active. Le refus d'un compte hors des groupes d'une application n'est pas une connexion échouée pour cette protection (voir [Groupes](#groupes)).
 

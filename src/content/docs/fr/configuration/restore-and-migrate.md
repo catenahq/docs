@@ -71,7 +71,7 @@ Une sauvegarde qui ne porte pas cette note n'a aucune vérification de disque. V
 
 Une restauration ne peut pas savoir si les données d'une application étaient compromises avant la sauvegarde; les applications clientes qu'elle a ramenées restent donc à l'arrêt jusqu'à ce que vous les démarriez. Une restauration du serveur entier laisse toutes les applications clientes à l'arrêt, et la restauration d'une seule application laisse cette application à l'arrêt. Les services propres à Catena (le panneau, l'authentification et la connexion) démarrent comme avant. Le démarrage des applications est offert dans toutes les éditions. Tant que vous n'avez pas démarré une application, elle reste à l'arrêt malgré les mises à jour et les redémarrages.
 
-Tant que des applications sont laissées à l'arrêt, chaque page du panneau affiche une bannière : "Applications laissées à l'arrêt par la restauration de ce serveur : {apps}. Les démarrer depuis l'onglet Après une restauration une fois vérifiées." Elle renvoie à la section **Applications laissées à l'arrêt après la restauration** de **Restauration** > **Après une restauration**.
+Tant que des applications sont laissées à l'arrêt, la cloche de la barre du haut de chaque page du panneau liste un avertissement : "Applications laissées à l'arrêt par la restauration de ce serveur : {apps}. Les démarrer depuis l'onglet Après une restauration une fois vérifiées." Elle renvoie à la section **Applications laissées à l'arrêt après la restauration** de **Restauration** > **Après une restauration**.
 
 1. Décidez si chaque application est digne de confiance, par exemple si sa sauvegarde est antérieure à l'incident.
 2. Ouvrez **Restauration** > **Après une restauration**, où **Applications laissées à l'arrêt après la restauration** les liste. Chaque application a une case, cochée par défaut, qui indique "À l'arrêt depuis le" et la date. Décochez une application pour la laisser à l'arrêt.
@@ -117,7 +117,7 @@ Une restauration du serveur entier ne peut pas savoir si le dépôt qu'elle a lu
 Tant que les sauvegardes attendent :
 
 - Aucune sauvegarde n'est faite, et chaque exécution de sauvegarde signale une tentative échouée. La copie hors site ne copie rien et le test de restauration est ignoré.
-- Chaque page d'administration affiche une bannière : "Les sauvegardes sont en pause depuis la restauration de ce serveur le {date} : une restauration ne peut pas savoir si la destination de sauvegarde peut encore recevoir des écritures sans risque. La confirmer, ou en enregistrer une nouvelle, dans l'onglet Destination, sous Sauvegardes."
+- La cloche de la barre du haut de chaque page d'administration liste un avertissement : "Les sauvegardes sont en pause depuis la restauration de ce serveur le {date} : une restauration ne peut pas savoir si la destination de sauvegarde peut encore recevoir des écritures sans risque. La confirmer, ou en enregistrer une nouvelle, dans l'onglet Destination, sous Sauvegardes."
 - La section **État de la restauration** indique "Les sauvegardes restent en attente jusqu'à ce que la destination de sauvegarde soit confirmée, ou qu'une nouvelle soit enregistrée, dans l'onglet Destination, sous Sauvegardes." et "Choisir comment les sauvegardes se poursuivent, dans l'onglet Destination, sous Sauvegardes." Le choix est décrit sous [Choisir comment les sauvegardes se poursuivent](#choisir-comment-les-sauvegardes-se-poursuivent).
 
 Pour les reprendre :
@@ -144,13 +144,13 @@ Avec la continuité, l'enregistrement ouvre d'abord la copie hors site et vérif
 
 ## Réactiver les mises à jour après une restauration
 
-Pour la même raison, une restauration du serveur entier désactive les étapes **Mises à jour** et **Mise à niveau du moteur Docker** de la maintenance, et les autres étapes gardent le choix que vous avez fait. Rien ne change sur le serveur tant que vous n'avez pas décidé. Chaque page d'administration affiche alors une bannière : "Aucune mise à jour automatique n'est configurée sur ce serveur depuis la restauration du {date}. Les réactiver dans Maintenance, sous Horaire et étapes." La section **État de la restauration** indique "Les mises à jour restent désactivées jusqu'à ce qu'elles soient réactivées dans Maintenance, sous Horaire et étapes."
+Pour la même raison, une restauration du serveur entier désactive les étapes **Mises à jour** et **Mise à niveau du moteur Docker** de la maintenance, et les autres étapes gardent le choix que vous avez fait. Rien ne change sur le serveur tant que vous n'avez pas décidé. La cloche de la barre du haut de chaque page d'administration liste alors un avertissement : "Aucune mise à jour automatique n'est configurée sur ce serveur depuis la restauration du {date}. Les réactiver dans Maintenance, sous Horaire et étapes." La section **État de la restauration** indique "Les mises à jour restent désactivées jusqu'à ce qu'elles soient réactivées dans Maintenance, sous Horaire et étapes."
 
 1. Ouvrez **Maintenance** > **Horaire et étapes**, sous **Étapes**.
 2. Cochez **Mises à jour**, **Mise à niveau du moteur Docker**, ou les deux (voir [Choisir les étapes](/fr/configuration/schedules/#choisir-les-étapes)).
 3. Appuyez sur **Enregistrer les horaires**.
 
-La bannière disparaît dès que l'une des deux étapes est activée. Les mises à jour exigent Catena Pro ou Catena Business, et la maintenance elle-même doit être activée.
+L'avertissement disparaît dès que l'une des deux étapes est activée. Les mises à jour exigent Catena Pro ou Catena Business, et la maintenance elle-même doit être activée.
 
 ## Remettre un seau en place depuis sa copie hors site
 
