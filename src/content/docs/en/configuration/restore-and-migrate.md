@@ -36,7 +36,7 @@ The option "Copy the data only and start nothing. Use this to get ready for a mi
 
 The **Restore status** section names the step in progress, in this order: Checks before anything is touched (this includes the version rule below), Recording what is running now, Stopping the applications, Copying data back, Downloading the applications, Loading the saved settings, Starting the core services, Leaving the applications stopped, Applying the saved settings to this server, Bringing the applications back, Restoring the databases, Bringing the applications up to date, Final checks, and Finished.
 
-A finished restore reads "The applications this restore brought back stay stopped until they are started.", with a link to the section below.
+A finished restore reads "The applications this restore brought back stay stopped until they are started.", with a link to **Restore** > **After a restore** (see [Start the applications after a restore](#start-the-applications-after-a-restore)).
 
 ### A restore that stops part-way
 
@@ -127,7 +127,7 @@ To resume them:
 3. Either tick "Back up to this destination again" and press **Confirm the destination** to keep the destination as it is, or enter the new destination and its keys in the **Backup repository** section below the card.
 4. For a new destination, press **Save** in that section.
 
-Saving checks that the destination answers and creates a repository there when it holds none. The backups resume only when the destination opens. They keep waiting, with the reason in the section, when it does not, when no destination is saved, or while a restore is running or stopped part-way on this server (finish it or clear it on the **Restore** page first).
+Saving checks that the destination answers and creates a repository there when it holds none. The backups resume only when the destination opens. They keep waiting, with the reason in the section, when it does not, when no destination is saved, or while a restore is running or stopped part-way on this server (finish it or clear it on **Restore** > **This server's backups** first).
 
 The backup password follows your choice under **How the backups carry on**:
 

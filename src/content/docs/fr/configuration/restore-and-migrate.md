@@ -36,7 +36,7 @@ L'option "Copier les données seulement, sans rien démarrer. Sert à préparer 
 
 La section **État de la restauration** nomme l'étape en cours, dans cet ordre : Vérifications avant toute action (elles comprennent la règle de version ci-dessous), Enregistrement de ce qui fonctionne actuellement, Arrêt des applications, Copie des données, Téléchargement des applications, Reprise des réglages sauvegardés, Démarrage des services de base, Maintien des applications à l'arrêt, Application des réglages sauvegardés à ce serveur, Remise en service des applications, Restauration des bases de données, Mise à jour des applications, Vérifications finales, et Terminé.
 
-Une restauration terminée indique que les applications qu'elle a ramenées restent à l'arrêt jusqu'à ce qu'elles soient démarrées, avec un lien vers la section ci-dessous.
+Une restauration terminée indique que les applications qu'elle a ramenées restent à l'arrêt jusqu'à ce qu'elles soient démarrées, avec un lien vers **Restauration** > **Après une restauration** (voir [Démarrer les applications après une restauration](#démarrer-les-applications-après-une-restauration)).
 
 ### Restauration interrompue
 
@@ -127,7 +127,7 @@ Pour les reprendre :
 3. Cochez "Sauvegarder de nouveau vers cette destination" et appuyez sur **Confirmer la destination** pour garder la destination telle quelle, ou saisissez la nouvelle destination et ses clés dans la section **Dépôt de sauvegarde** sous la carte.
 4. Pour une nouvelle destination, appuyez sur **Enregistrer** dans cette section.
 
-L'enregistrement vérifie que la destination répond et y crée un dépôt s'il n'y en a pas. Les sauvegardes ne reprennent que si la destination s'ouvre. Elles restent en attente, avec la raison dans la section, si elle ne s'ouvre pas, si aucune destination n'est enregistrée, ou pendant qu'une restauration est en cours ou arrêtée en cours de route sur ce serveur (terminez-la ou effacez-la d'abord dans **Restauration**).
+L'enregistrement vérifie que la destination répond et y crée un dépôt s'il n'y en a pas. Les sauvegardes ne reprennent que si la destination s'ouvre. Elles restent en attente, avec la raison dans la section, si elle ne s'ouvre pas, si aucune destination n'est enregistrée, ou pendant qu'une restauration est en cours ou arrêtée en cours de route sur ce serveur (terminez-la ou effacez-la d'abord dans **Restauration** > **Sauvegardes de ce serveur**).
 
 Le mot de passe de sauvegarde suit votre choix sous **Comment les sauvegardes se poursuivent** :
 
