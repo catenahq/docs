@@ -25,7 +25,6 @@ Chaque réglage se trouve dans l'onglet de ce qu'il gouverne :
 | **Paramètres du serveur** > **Domaine** | Le jeton Cloudflare et le domaine, les sous-domaines des applications d'infrastructure, les autres domaines, le redémarrage du tunnel |
 | **Paramètres du serveur** > **Courriel** | Le courriel sortant |
 | **Paramètres du serveur** > **Heure et langue** | Le fuseau horaire et les paramètres régionaux |
-| **Paramètres du serveur** > **Partage de stockage** | Le compte du partage de stockage de masse |
 | **Paramètres du serveur** > **Mises à jour et configuration** | La version du panneau de contrôle, la configuration du serveur et leurs horaires |
 | **Paramètres du serveur** > **Abonnement et soutien** | La clé d'abonnement, les rapports d'erreurs au soutien de Catena |
 | **Sécurité** > **Connexion** | L'exigence de connexion |

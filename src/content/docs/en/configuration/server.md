@@ -1,6 +1,6 @@
 ---
 title: "Server settings"
-description: "Time zone and locale, the bulk storage share account, applying the saved settings to the server, and where the disaster-recovery keyset lives."
+description: "Time zone and locale, applying the saved settings to the server, and where the disaster-recovery keyset lives."
 ---
 
 ## Time zone and locale
@@ -13,15 +13,6 @@ description: "Time zone and locale, the bulk storage share account, applying the
 | **Locale** | Default `en_CA.UTF-8`. Options: English (Canada), French (Canada), English (United States), English (United Kingdom), French (France), German (Germany), Spanish (Spain), Italian (Italy), Dutch (Netherlands), Portuguese (Brazil), Neutral (C). |
 
 The section ends with **Save and apply**. A name that is not a time zone is refused: "A time zone name such as America/Toronto." Schedules follow the server's time zone, so a change here shifts the clock time at which they run. See [Schedules](/en/configuration/schedules/).
-
-## Bulk storage share
-
-**Server settings** > **Storage share**, in **Bulk storage share (Windows/CIFS)**, is for a server you set up at install to mount a bulk storage share from a NAS over CIFS, the Windows file-sharing protocol. It holds the account that opens the share:
-
-- **Bulk storage username (Windows share)**
-- **Bulk storage password (Windows share)**
-
-A share mounted over NFS needs none, and a server with no share leaves both blank. The mount itself is part of the server's installation, so a change here takes effect when you apply the installation again (`uvx catena-installer install --inventory <name>`, safe to rerun). The section has a plain **Save**; nothing restarts. The password is stored and never shown again.
 
 ## Server configuration
 

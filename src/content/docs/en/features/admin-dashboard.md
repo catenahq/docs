@@ -19,7 +19,7 @@ The admin dashboard is one panel for status, apps, backups, restores, schedules 
 - **Maintenance.** **Schedule and steps** sets when the maintenance runs and the steps it takes, **Managed updates** shows its state and recent runs, and **System packages** the operating system's pending updates, its automatic upgrade log and the **Restart** card. **Run the maintenance now** is in the header of each (see [Schedules](/en/configuration/schedules/) and [Updates](/en/configuration/updates/)).
 - **Reports and logs.** **Log** is the maintenance log; **Restore report**, **Monthly report**, **Compliance report** and **Audit log** are the paid reports below.
 - **People.** The accounts and groups that sign in to the apps (see [Sign-in and people](/en/configuration/sign-in-and-people/)).
-- **Server settings.** **Domain**, **Mail**, **Time and language**, **Storage share**, **Updates and configuration** and **Subscription and support** (see [Configuration overview](/en/configuration/)).
+- **Server settings.** **Domain**, **Mail**, **Time and language**, **Updates and configuration** and **Subscription and support** (see [Configuration overview](/en/configuration/)).
 
 **Safe actions.** The panel container never edits the server directly. A button dispatches a named action to the host over SSH, and unknown names are rejected. Every action a button triggers is logged in the server's system journal.
 
