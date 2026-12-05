@@ -68,7 +68,7 @@ A service that carries `vps.route.host` has a public **address**, and its port, 
 1. **Choose the app's name.** One short name of lower-case letters, digits and hyphens, such as `my-app`. The proxy reaches the front-door service at `my-app_web`: the app's name, an underscore and the service's key in the file.
 2. **Make the file ready for Docker Swarm.** Swarm refuses some compose keys and ignores others (rules [S1](#s1), [S2](#s2), [S3](#s3) and [S4](#s4)), and some keys ask for control of the server ([X1](#x1), [X3](#x3) and [X5](#x5)). Also:
    - Every service that mounts a named volume or a host folder has the placement constraint `node.labels.catena.role==data`: swarm creates a volume empty on another server, without an error.
-   - Write no `depends_on`: swarm has no start ordering. When a crash and restart does damage, the entrypoint waits for the database itself.
+   - Write no `depends_on`: swarm has no start ordering. Installing or starting the app starts its database and cache services first and the others once those run healthy; a restart of the server starts them all at once. Give the database service a health check so the others wait until it answers. When a crash and restart does damage, the entrypoint still waits for the database itself.
    - Write `deploy.restart_policy` only for a service that must not restart (`condition: none`) or only after a failure (`condition: on-failure`).
    - Write `tmpfs` in long form (`type: tmpfs`). A tmpfs mount is `noexec`: a path that needs execution is a volume.
    - Every service that joins `catena-network` has `cap_drop: [NET_RAW]`, so that it cannot forge traffic to Catena's own services; an app that needs raw packets adds `cap_add: [NET_RAW]` instead ([X11](#x11)).
@@ -220,7 +220,7 @@ A finding is an **error** when the deploy fails, data is lost, the app cannot be
 |---|---|---|
 | <a id="s0"></a>S0 | error | The file is not valid YAML, is not a compose file, has no services, or has a service that is not a set of keys. |
 | <a id="s1"></a>S1 | error | A key that makes Swarm refuse the whole file: `mem_limit`, `memswap_limit`, `cpus`, `cpu_shares`, `volumes_from`, `profiles`, `scale`. Limits move to `deploy.resources.limits`, the replica count to `deploy.replicas`. |
-| <a id="s2"></a>S2 | warning | A key that Swarm ignores, such as `depends_on`, `restart`, `container_name`, `expose`, `links`, `build`, `network_mode`, the short `tmpfs`. |
+| <a id="s2"></a>S2 | warning | A key that Swarm ignores, such as `depends_on`, `restart`, `container_name`, `expose`, `links`, `build`, `network_mode`, the short `tmpfs`. Catena starts the database and cache services first, so `depends_on` is not needed. |
 | <a id="s3"></a>S3 | error | A port published through the routing mesh, which replaces each visitor's address. Use `mode: host`. |
 | <a id="s4"></a>S4 | error | A `configs` entry that takes its content from a file or inline text. Only `external: true` configs are accepted. The same goes for a `secrets` entry that takes its content from a file, and for an `env_file`: the server reads them with its administrator's rights. |
 | <a id="s5"></a>S5 | error | The script of an inline `entrypoint` or `command` (`python -c`, `sh -c`, `bash -c`) does not parse in its language. |
