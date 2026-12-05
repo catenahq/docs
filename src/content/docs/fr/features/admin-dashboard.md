@@ -19,7 +19,7 @@ Le tableau de bord d'administration est un panneau unique pour l'état, les appl
 - **Maintenance.** **Horaire et étapes** règle le moment où la maintenance s'exécute et les étapes qu'elle suit, **Mises à jour gérées** montre son état et ses dernières exécutions, et **Paquets du système** les mises à jour en attente du système d'exploitation, son journal des mises à jour automatiques et la carte **Redémarrage**. **Lancer la maintenance maintenant** figure dans l'en-tête de chacun (voir [Horaires](/fr/configuration/schedules/) et [Mises à jour](/fr/configuration/updates/)).
 - **Rapports et journaux.** **Journal** est le journal de maintenance; **Rapport de restauration**, **Rapport mensuel**, **Rapport de conformité** et **Journal d'audit** sont les rapports payants ci-dessous.
 - **Personnes.** Les comptes et les groupes qui se connectent aux applications (voir [Connexion et personnes](/fr/configuration/sign-in-and-people/)).
-- **Paramètres du serveur.** **Domaine**, **Courriel**, **Heure et langue**, **Partage de stockage**, **Mises à jour et configuration** et **Abonnement et soutien** (voir [Vue d'ensemble de la configuration](/fr/configuration/)).
+- **Paramètres du serveur.** **Domaine**, **Courriel**, **Heure et langue**, **Mises à jour et configuration** et **Abonnement et soutien** (voir [Vue d'ensemble de la configuration](/fr/configuration/)).
 
 **Actions sûres.** Le conteneur du panneau ne modifie jamais le serveur directement. Un bouton envoie une action nommée à l'hôte par SSH, et les noms inconnus sont refusés. Chaque action déclenchée par un bouton est consignée au journal système du serveur.
 

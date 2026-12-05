@@ -25,7 +25,6 @@ Each setting sits in the tab of what it governs:
 | **Server settings** > **Domain** | The Cloudflare token and the domain, the infrastructure app subdomains, the other domains, the restart of the tunnel |
 | **Server settings** > **Mail** | Outgoing mail |
 | **Server settings** > **Time and language** | Time zone and locale |
-| **Server settings** > **Storage share** | The bulk storage share account |
 | **Server settings** > **Updates and configuration** | The control panel version, the server configuration, and their schedules |
 | **Server settings** > **Subscription and support** | The subscription key, the error reports to Catena support |
 | **Security** > **Sign-in** | The sign-in requirement |
