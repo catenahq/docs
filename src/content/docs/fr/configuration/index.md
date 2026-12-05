@@ -38,6 +38,8 @@ Chaque réglage se trouve dans l'onglet de ce qu'il gouverne :
 | **Surveillance** > **Réglages des alertes** | Les alertes, les adresses de webhook, le signal de vie hors site et son horaire |
 | **Surveillance** > **Disponibilité** | Les autres adresses que la vérification de disponibilité surveille |
 
+La barre du haut contient un interrupteur **Avancé**, désactivé par défaut, à côté des boutons de langue et de thème. Activez-le pour afficher les outils qui servent à empaqueter et à diagnostiquer les applications : **Dépôts** et **Vérificateur Compose** dans **Applications**, **Journaux** dans la page de chaque application, le bouton qui ouvre le fichier de réglages d'une application et la carte de la console de connexion dans **Applications** > **Applications**. L'interrupteur est conservé dans ce navigateur seulement, et chacune de ces pages s'ouvre toujours par son adresse quand il est désactivé.
+
 ## Comment fonctionne un enregistrement
 
 - Un onglet affiche ses sections l'une sous l'autre, chacune dans sa propre carte.
