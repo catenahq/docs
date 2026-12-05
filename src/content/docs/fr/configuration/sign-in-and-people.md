@@ -72,11 +72,11 @@ Si vous désactivez le domaine de sécurité `vps` dans Keycloak, il reste désa
 
 Le nom de la page de connexion suit le domaine du serveur : après un [changement de domaine](/fr/configuration/domain/), il prend le nouveau domaine. Un nom que vous avez défini vous-même dans les paramètres du domaine de sécurité reste.
 
-## Personnes (Catena Pro)
+## Personnes
 
-**Personnes**, dans le menu, gère les comptes et les groupes depuis le panneau d'administration. Les éditions sont comparées sur [catena.run](https://catena.run/fr/#pricing).
+**Personnes**, dans le menu, liste les comptes et les groupes du serveur dans toutes les éditions : **Groupes**, avec les applications que chacun ouvre, et **Personnes**, avec le nom d'utilisateur, le courriel et la mention "désactivé" pour les comptes désactivés. Sans Catena Pro, la page se contente de lister, et son lien **Modifier les utilisateurs et les groupes dans Keycloak** ouvre la console du service de connexion (voir [Gérer les personnes dans Keycloak](#gérer-les-personnes-dans-keycloak-toutes-les-éditions)).
 
-Il affiche **Groupes**, avec les applications que chacun ouvre, et **Personnes**, avec le nom d'utilisateur, le courriel et la mention "désactivé" pour les comptes désactivés. Il permet d'inviter des personnes, de créer, renommer et supprimer des groupes, d'y ajouter des personnes et de désactiver des comptes.
+Avec Catena Pro ou Business, vous gérez les comptes et les groupes depuis le panneau d'administration : inviter des personnes, créer, renommer et supprimer des groupes, y ajouter des personnes et désactiver des comptes. Le lien **Configuration avancée des accès** ouvre la même console. Les éditions sont comparées sur [catena.run](https://catena.run/fr/#pricing).
 
 **Inviter une personne** demande une adresse courriel, un prénom, un nom et un groupe, et pour un client l'accès aux applications à donner. La personne reçoit un courriel du service de connexion avec un lien pour confirmer l'adresse et choisir un mot de passe; le lien fonctionne pendant 3 jours. **Envoyer un lien de mot de passe**, sur la ligne de la personne, en envoie un nouveau. Les invitations exigent un [Courriel sortant](/fr/configuration/email/).
 

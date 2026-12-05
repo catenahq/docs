@@ -72,11 +72,11 @@ If you switch the `vps` realm off in Keycloak, it stays off. Updates and configu
 
 The name on the sign-in page follows the server's domain: after a [domain change](/en/configuration/domain/) it takes the new domain. A name you set yourself in the realm settings stays.
 
-## People (Catena Pro)
+## People
 
-**People** in the menu manages accounts and groups from the admin panel. The editions are compared at [catena.run](https://catena.run/en/#pricing).
+**People** in the menu lists the server's accounts and groups on every edition: **Groups**, with the applications each one opens, and **People**, with username, email and a "disabled" marker for disabled accounts. Without Catena Pro the page only lists, and its link **Edit users and groups in Keycloak** opens the sign-in service's console (see [Manage people in Keycloak](#manage-people-in-keycloak-every-edition)).
 
-It shows **Groups**, with the applications each one opens, and **People**, with username, email and a "disabled" marker for disabled accounts. It can invite people, create, rename and delete groups, add people to groups and disable accounts.
+With Catena Pro or Business, you manage accounts and groups from the admin panel: invite people, create, rename and delete groups, add people to groups and disable accounts. The link **Advanced access configuration** opens the same console. The editions are compared at [catena.run](https://catena.run/en/#pricing).
 
 **Invite a person** takes an email address, a first name, a last name and a group, and for a client the app access to give. The person gets an email from the sign-in service with a link to confirm the address and choose a password; the link works for 3 days. **Email a password link**, on the person's row, sends a new one. Invitations need [Outgoing email](/en/configuration/email/).
 
