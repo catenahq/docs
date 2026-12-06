@@ -192,7 +192,7 @@ Without a choice, saving a new destination makes a new backup password and confi
 
 ## Restore report
 
-**Reports and logs** > **Restore report** (Catena Pro) shows evidence that backups restore: a local restore test with its recovery time, and the state of the offsite copy. The local test is off until you turn it on: it runs on its own **Restore test** schedule, or as a step of the maintenance (see [Schedules](/en/configuration/schedules/)). It downloads as much as the backup holds and needs as much free disk, so turn it on when the server has the room. **Test a restore now**, in the header of the tab, runs it on demand. A link to the report appears in the **Restore status** section.
+**Reports and logs** > **Restore report** (Catena Pro) shows evidence that backups restore: a local restore test with its recovery time, and the state of the offsite copy. The local test is off until you turn it on: it runs on its own **Restore test** schedule, or as a step of the maintenance (see [Schedules](/en/configuration/schedules/)). It downloads as much as the backup holds and needs as much free disk, so turn it on when the server has the room. **Test a restore now**, in the header of the tab, runs it on demand, with the start-up test, and can take up to 30 minutes. A link to the report appears in the **Restore status** section.
 
 The test restores the newest backup into a separate folder on your server, checks what came back, then deletes the folder. Your running applications are not touched.
 
@@ -202,7 +202,7 @@ Catena Pro shows:
 - The backup the test restored, by its identifier and the time it was taken.
 - When a test failed, the step it stopped at.
 - When the test last ran and its recovery time.
-- The result of the weekly start-up test.
+- The result of the weekly start-up test: the applications that may not start from the backup and what to do, or the applications the test itself could not check, which needs nothing from you. A result from an earlier version of Catena says so: press **Test a restore now** to run it again.
 - The state of the offsite copy.
 
 Catena Business adds the detail, item by item:
