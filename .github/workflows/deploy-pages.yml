@@ -38,7 +38,7 @@ jobs:
           path: docs
           persist-credentials: false
       - name: Check out sibling contracts
-        uses: catenahq/contracts/.github/actions/checkout-sibling@ede5b1277e10a673fd5ff7791e4abfd20dbd3738 # main
+        uses: catenahq/contracts/.github/actions/checkout-sibling@633e17fb565a0fbc29239827410b1cc412468167 # main
         with:
           repository: catenahq/contracts
           path: contracts
