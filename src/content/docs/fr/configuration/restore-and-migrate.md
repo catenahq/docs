@@ -192,7 +192,7 @@ Sans choix, enregistrer une nouvelle destination crée un nouveau mot de passe d
 
 ## Rapport de restauration
 
-**Rapports et journaux** > **Rapport de restauration** (Catena Pro) montre la preuve que les sauvegardes se restaurent : un test de restauration local avec son temps de récupération, et l'état de la copie hors site. Le test local est désactivé tant que vous ne l'activez pas : il s'exécute selon son propre horaire **Test de restauration**, ou comme étape de la maintenance (voir [Horaires](/fr/configuration/schedules/)). Il télécharge autant que la sauvegarde contient et demande autant d'espace disque libre : activez-le lorsque le serveur a la place. **Tester une restauration maintenant**, dans l'en-tête de l'onglet, l'exécute sur demande. Un lien vers le rapport figure dans la section **État de la restauration**.
+**Rapports et journaux** > **Rapport de restauration** (Catena Pro) montre la preuve que les sauvegardes se restaurent : un test de restauration local avec son temps de récupération, et l'état de la copie hors site. Le test local est désactivé tant que vous ne l'activez pas : il s'exécute selon son propre horaire **Test de restauration**, ou comme étape de la maintenance (voir [Horaires](/fr/configuration/schedules/)). Il télécharge autant que la sauvegarde contient et demande autant d'espace disque libre : activez-le lorsque le serveur a la place. **Tester une restauration maintenant**, dans l'en-tête de l'onglet, le lance sur demande, avec le test de démarrage, et peut prendre jusqu'à 30 minutes. Un lien vers le rapport figure dans la section **État de la restauration**.
 
 Le test restaure la sauvegarde la plus récente dans un dossier séparé de votre serveur, vérifie ce qui est revenu, puis supprime le dossier. Vos applications en cours d'exécution ne sont pas touchées.
 
@@ -202,7 +202,7 @@ Catena Pro montre :
 - La sauvegarde que le test a restaurée, par son identifiant et l'heure de sa prise.
 - Lorsqu'un test a échoué, l'étape où il s'est arrêté.
 - Le moment du dernier test et son temps de récupération.
-- Le résultat du test de démarrage hebdomadaire.
+- Le résultat du test de démarrage hebdomadaire : les applications qui pourraient ne pas démarrer à partir de la sauvegarde et quoi faire, ou les applications que le test lui-même n'a pas pu vérifier, ce qui ne vous demande rien. Un résultat d'une version antérieure de Catena l'indique : appuyez sur **Tester une restauration maintenant** pour le relancer.
 - L'état de la copie hors site.
 
 Catena Business ajoute le détail, élément par élément :
