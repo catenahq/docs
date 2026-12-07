@@ -16,7 +16,7 @@ Small and mid-size organizations that want to own the software they depend on, w
 | Cloudflare tunnel | Carries all web traffic to the server, so no web port is open on the machine. |
 | Traefik | Routes each address to the right app. |
 | Keycloak | One sign-on for every app, with groups deciding who can open what. |
-| catena-admin | The admin panel: apps (add, configure, deploy, take down, update and remove them), status, actions, restore, schedules and settings. |
+| catena-admin | The admin panel: apps (add, configure, deploy, stop, update and remove them), status, actions, restore, schedules and settings. |
 | restic backups | Encrypted backups sent to S3 storage you own. |
 | Uptime check, Beszel | The server checks its own services and every application address, and Beszel graphs server resources. Their alerts, and those of the scheduled jobs, reach you through the panel's alerts. |
 | Tailnet (optional) | A private network for administration. |

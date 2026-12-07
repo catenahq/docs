@@ -220,7 +220,7 @@ Une application garde ses fichiers dans un volume Docker, sur le disque du serve
    mkdir /mnt/data/my-app
    ```
 
-   Ne donnez jamais à une application le dossier de premier niveau du disque, `/mnt/data`. Tant que le disque est absent, le dossier qu'il contient n'existe pas : l'application ne démarre pas et n'écrit rien sur le disque système, alors que le dossier de premier niveau existe avec ou sans le disque. La vérification d'application refuse un montage lié du dossier de premier niveau (voir la règle [X17](/fr/configure-apps/#x17)). Les notes propres à l'application disent si le dossier doit avoir un propriétaire particulier (voir [Réglages, déploiement, retrait et suppression](/fr/configure-apps/#réglages-déploiement-retrait-et-suppression)).
+   Ne donnez jamais à une application le dossier de premier niveau du disque, `/mnt/data`. Tant que le disque est absent, le dossier qu'il contient n'existe pas : l'application ne démarre pas et n'écrit rien sur le disque système, alors que le dossier de premier niveau existe avec ou sans le disque. La vérification d'application refuse un montage lié du dossier de premier niveau (voir la règle [X17](/fr/configure-apps/#x17)). Les notes propres à l'application disent si le dossier doit avoir un propriétaire particulier (voir [Réglages, déploiement, arrêt et suppression](/fr/configure-apps/#réglages-déploiement-arrêt-et-suppression)).
 
 ### Dire à Catena et à l'application où sont les fichiers
 
@@ -248,7 +248,7 @@ Chaque sauvegarde note quels dossiers inscrits se trouvent sur un disque monté,
 Catena ne met en place aucun chiffrement des fichiers d'une application. Deux options distinctes existent :
 
 - **Le chiffrement de volume du fournisseur**, quand votre fournisseur en offre un, s'active à la création ou à l'attachement du volume. Le serveur voit le disque déchiffré tant qu'il est attaché, et Catena ne gère ni n'affiche la clé du fournisseur. Il protège le contenu du volume chez le fournisseur, pas contre quelqu'un qui atteint le serveur en marche.
-- **Le chiffrement propre à une application pour ses fichiers au repos**, quand l'application en offre un, est un réglage de l'application. Les notes de l'application, sur sa page sous **En savoir plus sur cette application** (voir [Réglages, déploiement, retrait et suppression](/fr/configure-apps/#réglages-déploiement-retrait-et-suppression)), disent comment l'activer, ce qu'il couvre, où sont ses clés et ce qui est perdu sans elles. Il fonctionne de la même façon sur un volume et sur un disque attaché.
+- **Le chiffrement propre à une application pour ses fichiers au repos**, quand l'application en offre un, est un réglage de l'application. Les notes de l'application, sur sa page sous **En savoir plus sur cette application** (voir [Réglages, déploiement, arrêt et suppression](/fr/configure-apps/#réglages-déploiement-arrêt-et-suppression)), disent comment l'activer, ce qu'il couvre, où sont ses clés et ce qui est perdu sans elles. Il fonctionne de la même façon sur un volume et sur un disque attaché.
 
 Catena chiffre elle-même les sauvegardes, avant qu'elles quittent le serveur, avec le mot de passe de sauvegarde, quelle que soit l'option que vous choisissez.
 

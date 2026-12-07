@@ -28,13 +28,13 @@ An app comes from a git repository on the server's list; Catena's catalog is on 
 
 Catena fetches the app at that version, checks its compose file (see [Check an app with the panel](#check-an-app-with-the-panel)) and leaves the app stopped; a file with an error is refused. To start from another version, choose it on the **Update** tab of the app's page before the first start.
 
-Press **Open its settings**, enter the app's settings (see [Settings, deploy, take down and delete](#settings-deploy-take-down-and-delete)), then press **Deploy application** on the **Overview** tab. The app reads **Starting** until it has answered its ready question (see [Declare the backup mode and update steps](#declare-the-backup-mode-and-update-steps-optional)).
+Press **Open its settings**, enter the app's settings (see [Settings, deploy, stop and delete](#settings-deploy-stop-and-delete)), then press **Deploy application** on the **Overview** tab. The app reads **Starting** until it has answered its ready question (see [Declare the backup mode and update steps](#declare-the-backup-mode-and-update-steps-optional)).
 
-### Settings, deploy, take down and delete
+### Settings, deploy, stop and delete
 
 Each app has a page of its own, opened with the gear on its card in **Apps** > **Applications**, with one tab for each part:
 
-- **Overview.** The **Name** field, then **Deploy application** (**Redeploy application** while the app runs) deploys the settings file and the compose file as they are. **Take down application** removes the app's services and keeps its data, files and settings. **Delete application and data**, on while the app is down, erases the app and all its data, after the page says the date of the latest backup that holds the app (see [Restore](/en/features/backup-restore-migrate/)); when no backup holds it, the page warns that nothing can bring it back and asks you to type the app's name.
+- **Overview.** The **Name** field, then **Deploy application** (**Redeploy application** while the app runs) deploys the settings file and the compose file as they are. **Stop application** removes the app's services and keeps its data, files and settings. **Delete application and data**, on while the app is down, erases the app and all its data, after the page says the date of the latest backup that holds the app (see [Restore](/en/features/backup-restore-migrate/)); when no backup holds it, the page warns that nothing can bring it back and asks you to type the app's name.
 - **Settings.** **Back up now** starts a backup, and the line above it names the latest backup that holds the app. **Open the settings** shows the app's settings file, every value as the file holds it. **Save the settings file** deploys nothing: **Redeploy application** applies it to a running app, and an app that is down takes it at its next deploy. After the app's first start, a generated value that the app keeps its own copy of asks for a confirmation tick: change the app's copy first. A value the app takes only before its first start, such as the folder it keeps its files in (see [Keep an application's files on a disk you attach](/en/configuration/backups/#keep-an-applications-files-on-a-disk-you-attach)), is locked once the app has run. A line that Catena writes itself cannot be changed.
 - **Logs.** The newest lines of each service, in a console (see [Consoles](/en/features/admin-dashboard/#consoles)).
 - **Uptime.** Each address of the app, its state and its share of each span (see [Monitoring and alerts](/en/features/monitoring-alerts/)).
@@ -98,7 +98,7 @@ Declare each value the file reads as `${VARIABLE}` in the `x-catena` block, with
 
 <Code code={appSettings} lang="yaml" />
 
-`first_start_only: true` on a setting locks it once the app has been deployed; on a generated key it says the app reads the value at its first start only. `applied_on_deploy: true` says the app takes a generated value again at each deploy; set one of the two at most. Without either on a generated key, the app is taken to keep its own copy, and a change after the first start asks for the confirmation described in [Settings, deploy, take down and delete](#settings-deploy-take-down-and-delete). `note` is one sentence in English that becomes the comment above the key in the settings file.
+`first_start_only: true` on a setting locks it once the app has been deployed; on a generated key it says the app reads the value at its first start only. `applied_on_deploy: true` says the app takes a generated value again at each deploy; set one of the two at most. Without either on a generated key, the app is taken to keep its own copy, and a change after the first start asks for the confirmation described in [Settings, deploy, stop and delete](#settings-deploy-stop-and-delete). `note` is one sentence in English that becomes the comment above the key in the settings file.
 
 ## Declare the backup mode and update steps (optional)
 
