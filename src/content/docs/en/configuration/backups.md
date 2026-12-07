@@ -220,7 +220,7 @@ An application keeps its files in a Docker volume on the server's own disk unles
    mkdir /mnt/data/my-app
    ```
 
-   Never give an application the disk's top folder, `/mnt/data`. While the disk is missing, the folder inside it does not exist, so the application does not start and writes nothing onto the system disk, whereas the top folder exists with or without the disk. The application check refuses a bind of the top folder (see rule [X17](/en/configure-apps/#x17)). The application's own notes say whether the folder needs a particular owner (see [Settings, deploy, take down and delete](/en/configure-apps/#settings-deploy-take-down-and-delete)).
+   Never give an application the disk's top folder, `/mnt/data`. While the disk is missing, the folder inside it does not exist, so the application does not start and writes nothing onto the system disk, whereas the top folder exists with or without the disk. The application check refuses a bind of the top folder (see rule [X17](/en/configure-apps/#x17)). The application's own notes say whether the folder needs a particular owner (see [Settings, deploy, stop and delete](/en/configure-apps/#settings-deploy-stop-and-delete)).
 
 ### Tell Catena and the application
 
@@ -248,7 +248,7 @@ Each backup records which listed folders lie on a mounted disk, and Catena watch
 Catena sets up no encryption of an application's files. Two separate options exist:
 
 - **The provider's volume encryption**, where your provider offers it, is turned on when you create or attach the volume. The server sees the disk decrypted while it is attached, and Catena neither manages nor shows the provider's key. It protects the volume's content at the provider, not against someone who reaches the running server.
-- **An application's own encryption of its files at rest**, where the application offers it, is a setting of the application. The application's notes on its page, under **More about this application** (see [Settings, deploy, take down and delete](/en/configure-apps/#settings-deploy-take-down-and-delete)), say how to turn it on, what it covers, where its keys live and what is lost without them. It works the same on a volume and on an attached disk.
+- **An application's own encryption of its files at rest**, where the application offers it, is a setting of the application. The application's notes on its page, under **More about this application** (see [Settings, deploy, stop and delete](/en/configure-apps/#settings-deploy-stop-and-delete)), say how to turn it on, what it covers, where its keys live and what is lost without them. It works the same on a volume and on an attached disk.
 
 Catena encrypts the backups itself, before they leave the server, with the backup password, whichever option you choose.
 
