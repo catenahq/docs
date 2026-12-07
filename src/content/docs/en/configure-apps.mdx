@@ -245,7 +245,7 @@ A finding is an **error** when the deploy fails, data is lost, the app cannot be
 | <a id="k15"></a>K15 | error | An address that is not under a domain your server serves. |
 | <a id="k16"></a>K16 | error | A port that another app already opens on your server. |
 | <a id="k17"></a>K17 | error, warning | An `x-catena` block that does not read or does not hold for its file: the server refuses the app's updates. A warning lists the commands it has the server run. |
-| <a id="k18"></a>K18 | error | In a file of Catena's catalog, a named volume the `x-catena` block puts in no class (under `data`, `lifecycle.versioned_volumes` or `unversioned_volumes`), or an app with a database and files its rows name that declares no backup mode. A volume that only database servers mount needs no class; a writable bind folder on a service that is not a database server counts as files. |
+| <a id="k18"></a>K18 | error | In a file of Catena's catalog, a named volume the `x-catena` block puts in no class (under `data`, `lifecycle.versioned_volumes` or `unversioned_volumes`). A volume that only database servers mount needs no class. |
 
 ### What reaches the server
 
