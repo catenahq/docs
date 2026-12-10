@@ -50,20 +50,20 @@ Les deux sont informatives et n'interrompent jamais la maintenance. Seul l'éche
 Avant la mise à jour d'une application, les versions candidates sont analysées de la même façon :
 
 - Une version qui ajoute une nouvelle vulnérabilité élevée ou critique n'est jamais adoptée. Le moteur se rabat sur une version inférieure propre, ou la mise à jour attend.
-- Une version plus récente qui supprime une vulnérabilité élevée ou critique de la version en cours est appliquée sans le délai d'attente habituel de 7 jours.
+- Une version plus récente qui supprime une vulnérabilité élevée ou critique de la version en cours est appliquée sans le délai d'attente habituel.
 
 Les règles sur les étiquettes, les étiquettes d'application et le retour arrière se trouvent dans la page [Mises à jour](/fr/configuration/updates/).
 
 ## Que faire d'un constat
 
 1. Ouvrez le **Journal** pour voir de quel côté vient le constat : une image d'application ou un paquet de l'hôte.
-2. Pour une image d'application, une version plus récente l'élimine généralement. La maintenance applique une telle version d'elle-même, sans le délai de 7 jours, sauf si l'application porte l'étiquette `vps.auto-update=off` si son étiquette d'image n'est pas une étiquette de version complète, ou si elle a été modifiée hors de Catena (voir [Applications modifiées hors de Catena](/fr/configuration/updates/#applications-modifiées-hors-de-catena)). Pour une application ajoutée depuis un dépôt, le correctif est une version plus récente de l'application, et il s'arrête au niveau de mise à jour de l'application lorsque vous l'avez abaissé : au-delà de ce niveau, le correctif est proposé, le Journal en donne la raison et un administrateur le confirme (voir [Applications ajoutées depuis un dépôt](/fr/configuration/updates/#applications-ajoutées-depuis-un-dépôt)). Sinon, "Mettre à jour pour corriger." mène à son onglet **Mise à jour**, où vous la mettez à jour à la main (voir [Mettre une application à jour à la main](/fr/configuration/updates/#mettre-une-application-à-jour-à-la-main)).
+2. Pour une image d'application, une version plus récente l'élimine généralement. La maintenance applique une telle version d'elle-même, sans le délai d'attente, sauf si l'application porte l'étiquette `vps.auto-update=off` si son étiquette d'image n'est pas une étiquette de version complète, ou si elle a été modifiée hors de Catena (voir [Applications modifiées hors de Catena](/fr/configuration/updates/#applications-modifiées-hors-de-catena)). Pour une application ajoutée depuis un dépôt, le correctif est une version plus récente de l'application, et il s'arrête au niveau de mise à jour de l'application lorsque vous l'avez abaissé : au-delà de ce niveau, le correctif est proposé, le Journal en donne la raison et un administrateur le confirme (voir [Applications ajoutées depuis un dépôt](/fr/configuration/updates/#applications-ajoutées-depuis-un-dépôt)). Sinon, "Mettre à jour pour corriger." mène à son onglet **Mise à jour**, où vous la mettez à jour à la main (voir [Mettre une application à jour à la main](/fr/configuration/updates/#mettre-une-application-à-jour-à-la-main)).
 3. Pour un paquet de l'hôte, les mises à jour de sécurité automatiques appliquent le correctif. Si un redémarrage est en attente, redémarrez depuis **Maintenance** > **Paquets du système** > **Redémarrer ce serveur**. **Mises à jour en attente**, sur le même onglet, liste ce qui attend.
 4. Si aucune version plus récente n'existe encore, le constat demeure jusqu'à la reconstruction de l'image en amont. La prochaine analyse des images le déclare corrigé dans le Journal dès qu'il a disparu.
 
 ## Alertes de sécurité (toutes les éditions)
 
-Votre serveur vérifie les logiciels de chaque application et service en marche à l'aide d'une base de vulnérabilités et de la liste de la CISA des vulnérabilités que des attaquants exploitent activement. Le serveur télécharge les deux comme des données et fait la vérification localement : aucune liste de vos logiciels ne le quitte. La vérification est la tâche **Veille des vulnérabilités** (voir [Horaires](/fr/configuration/schedules/)). Elle s'exécute au plus une fois par jour sans abonnement payant. Un serveur sans abonnement qui n'a jamais enregistré ses horaires l'exécute à 1 h chaque jour.
+Votre serveur vérifie les logiciels de chaque application et service en marche à l'aide d'une base de vulnérabilités et de la liste de la CISA des vulnérabilités que des attaquants exploitent activement. Le serveur télécharge les deux comme des données et fait la vérification localement : aucune liste de vos logiciels ne le quitte. La vérification est la tâche **Veille des vulnérabilités** (voir [Horaires](/fr/configuration/schedules/)). Elle s'exécute toutes les heures dans toutes les éditions, et sans abonnement payant jamais plus souvent. Un serveur qui n'a jamais enregistré ses horaires l'exécute toutes les heures.
 
 La veille alerte sur chaque vulnérabilité qui est :
 
@@ -115,13 +115,18 @@ Une seconde alerte, dans la ligne **Une tâche planifiée est en retard**, est d
 Le correctif est à vous de le lancer dans toutes les éditions. Il ne prend qu'une vulnérabilité que la page liste pour votre édition.
 
 1. Dans **Vulnérabilités**, appuyez sur **Corriger** à côté de la vulnérabilité.
-2. Lisez la page **Corriger une vulnérabilité**. Elle liste les services d'application atteints et ce que fait le correctif. Un correctif fait évoluer au plus 20 services; les autres restent listés pour le suivant. Les services de l'infrastructure propre au serveur sont listés à part : ses mises à jour les font évoluer, ils ne se corrigent donc pas d'ici.
+2. Lisez la page **Corriger une vulnérabilité**. Elle liste les services d'application atteints et ce que fait le correctif. Un correctif fait évoluer au plus 20 services; les autres restent listés pour le suivant. Les services que le correctif ne fait pas évoluer, comme ceux qui n'appartiennent à aucune application déployée sur ce serveur, sont listés à part.
 3. Cochez "Je comprends que chaque service listé redémarre sur sa nouvelle version, et qu'un service dont le passage ne tient pas revient à la version qu'il exécute maintenant."
 4. Appuyez sur **Corriger `<vulnérabilité>`**.
 
-Le correctif fait passer chaque service à la plus ancienne version que permet sa politique de mise à jour et qu'une analyse sur le serveur montre exempte de la vulnérabilité, même si cette version est plus récente que le délai d'attente habituel (voir [Mises à jour](/fr/configuration/updates/#délai-dattente-et-barrière-de-vulnérabilités)). Avant le passage, il copie la base de données et les données du service. Il vérifie ensuite que le serveur est en aussi bonne santé qu'avant et remet tout en place sinon, comme le fait toute mise à jour. Il analyse de nouveau la nouvelle image et lance la veille : l'alerte est donc levée dès que la vulnérabilité a disparu.
+Le correctif fait passer chaque service à une version qu'une analyse sur le serveur montre exempte de la vulnérabilité, même si cette version est plus récente que le délai d'attente habituel (voir [Mises à jour](/fr/configuration/updates/#délai-dattente-et-barrière-de-vulnérabilités)) :
 
-Un service exclu des mises à jour automatiques évolue aussi lorsque vous confirmez, après la copie de ses données; son étiquette reste telle quelle. Le correctif ne fait jamais passer un service à une version hors de sa politique de mise à jour : lorsque seule une version plus récente est exempte de la vulnérabilité, rien ne bouge et la page nomme cette version, pour que vous puissiez élargir l'étiquette `vps.auto-update` du service (voir la [référence des étiquettes](/fr/configure-apps/#mises-à-jour)) et corriger de nouveau.
+- Une application ajoutée depuis un dépôt passe à la version la plus récente de son dépôt qui en est exempte, une version majeure d'avance au plus.
+- Tout autre service, y compris les services propres à Catena (la base de données, le mandataire, la connexion, les barrières de connexion et le tunnel), passe à la plus ancienne version que permet sa politique de mise à jour et qui en est exempte.
+
+Avant chaque passage, le correctif copie la base de données et les données du service. Il vérifie ensuite que le serveur est en aussi bonne santé qu'avant et remet tout en place sinon, comme le fait toute mise à jour. Il analyse de nouveau la nouvelle image et lance la veille : l'alerte est donc levée dès que la vulnérabilité a disparu.
+
+Un service exclu des mises à jour automatiques évolue aussi lorsque vous confirmez, après la copie de ses données; son étiquette reste telle quelle. Un correctif d'un service propre à Catena retient toute autre mise à jour et tout autre correctif jusqu'à sa fin. Le correctif ne fait jamais passer un service à une version hors de sa politique de mise à jour : lorsque seule une version plus récente est exempte de la vulnérabilité, rien ne bouge et la page nomme cette version. Pour un service d'application, vous pouvez alors élargir son étiquette `vps.auto-update` (voir la [référence des étiquettes](/fr/configure-apps/#mises-à-jour)) et corriger de nouveau. Pour un service propre à Catena, une alerte nomme cette version.
 
 Une analyse trouve ce que l'analyseur sait identifier. Du code que les auteurs d'une application y ont copié peut échapper à l'analyse, et donc à cette vérification.
 
@@ -133,7 +138,7 @@ Le correctif se poursuit sur le serveur si vous fermez la page. **Dernier correc
 | Passé de `<a>` à `<b>`, mais l'analyse après le passage trouve encore la vulnérabilité, ou n'a pas pu se faire : non vérifié. | Le service reste sur la nouvelle version et l'analyseur trouve encore la vulnérabilité. | Lisez la raison affichée, puis surveillez une version ultérieure. |
 | Le passage n'a pas tenu et a été annulé; la version n'est plus proposée. | Le contrôle de santé a échoué et le service est revenu à sa version précédente avec ses données. | Lisez la raison affichée. |
 | Le passage n'a pas pu être annulé proprement et demande une intervention. | Le retour arrière n'a pas abouti. | Consultez l'onglet **Journal** et le journal de mise à jour du serveur. |
-| Non modifié : aucune version que permet sa politique de mise à jour n'est exempte de la vulnérabilité. `<version>`, au-delà de cette politique, l'est. | Seule une version plus récente en est exempte. | Changez l'étiquette `vps.auto-update` du service, puis corrigez de nouveau. |
+| Non modifié : aucune version que permet sa politique de mise à jour n'est exempte de la vulnérabilité. `<version>`, au-delà de cette politique, l'est. | Seule une version plus récente en est exempte. | Pour un service d'application, changez son étiquette `vps.auto-update`, puis corrigez de nouveau. Pour un service propre à Catena, l'alerte nomme la version. |
 | Non modifié : aucune version publiée plus récente que `<a>` et analysée n'est encore exempte de la vulnérabilité, ou chaque version qui en est exempte en apporte une nouvelle, élevée ou critique. | L'éditeur n'a pas encore de correctif utilisable. | Attendez une nouvelle version; l'alerte demeure. |
 | Non modifié : une analyse de l'image qu'il exécute ne trouve pas la vulnérabilité. | Les résultats étaient périmés. | Appuyez sur **Vérifier maintenant**. |
 | Non modifié : son étiquette l'exclut des mises à jour automatiques. | Le correctif automatique ne fait jamais évoluer un tel service. | Corrigez-le depuis cette page. |
@@ -144,8 +149,8 @@ Le correctif se poursuit sur le serveur si vous fermez la page. **Dernier correc
 
 Dans **Sécurité** > **Vulnérabilités**, la case **Corriger automatiquement les vulnérabilités exploitées** choisit ce que le serveur fait face à une vulnérabilité exploitée. Appuyez sur **Enregistrer** après l'avoir changée :
 
-- Décochée (par défaut) : une personne confirme chaque correctif.
-- Cochée : chaque fois que la veille trouve, dans un service d'application, une vulnérabilité que la CISA signale comme exploitée, le serveur corrige ce service comme le ferait un correctif confirmé, avec la même copie, le même contrôle de santé et le même retour arrière.
+- Décochée (par défaut) : une personne confirme chaque correctif, depuis cette page, dans toutes les éditions.
+- Cochée : chaque fois que la veille trouve, dans un service d'application ou un service propre à Catena, une vulnérabilité que la CISA signale comme exploitée, le serveur corrige ce service comme le ferait un correctif confirmé, avec la même copie, le même contrôle de santé et le même retour arrière.
 
 Le correctif automatique ne fait jamais évoluer un service exclu des mises à jour automatiques, et il attend pendant que les mises à jour sont en pause. Il ne s'enquiert d'un service et d'une vulnérabilité qu'une fois par jour au plus, de sorte qu'une version publiée plus tard est tout de même prise. Il exige Catena Pro, qui automatise le correctif que vous lancez vous-même dans toutes les éditions : le réglage peut s'enregistrer sans, et rien n'est corrigé tant que l'abonnement ne l'inclut pas. **Dernier correctif** indique "Lancé par le correctif automatique" pour ses exécutions.
 
