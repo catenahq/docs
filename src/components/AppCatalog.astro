@@ -2,8 +2,8 @@
 // The app catalog as cards: logo, name and one line, in the page's language,
 // with each logo notice under the grid. The default slot is shown when the
 // catalog cannot be read or is empty.
-import { readCatalog } from "@catenahq/contracts/catalog/read.mjs";
-import { logoName, type CatalogApp } from "../catalog";
+import { readCatalog, type CatalogApp } from "@catenahq/contracts/catalog/read.mjs";
+import { logoName } from "@catenahq/contracts/catalog/logos.mjs";
 
 interface Props {
   locale: "en" | "fr";
