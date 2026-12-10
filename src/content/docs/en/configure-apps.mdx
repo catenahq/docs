@@ -3,7 +3,7 @@ title: "Configure an app for Catena"
 description: "Add an app from a repository or prepare an app's own compose file, with the label reference and the checker rules."
 ---
 
-import { Code } from "@astrojs/starlight/components";
+import { Code, Steps } from "@astrojs/starlight/components";
 import appSkeleton from "../../../examples/app-skeleton.yml?raw";
 import publishedPort from "../../../examples/published-port.yml?raw";
 import secondAddress from "../../../examples/second-address.yml?raw";
@@ -13,7 +13,11 @@ import verifyCheck from "../../../examples/verify-check.yml?raw";
 import nextcloudCompose from "../../../examples/nextcloud-compose.yml?raw";
 import nextcloudOidcProvider from "../../../examples/nextcloud-oidc-provider.sh?raw";
 
-Catena manages an app from labels written in its compose file: it publishes the address, puts the sign-in gate in front, backs up the data, updates the app and watches it on the status page. When the software is in Catena's catalog, the catalog entry is the shorter route: its labels, networks, placement and sign-in client are already in place.
+Catena manages an app from labels written in its compose file: it publishes the address, puts the sign-in gate in front, backs up the data, updates the app and watches it on the status page.
+
+:::note
+When the software is in Catena's catalog, the catalog entry is the shorter route: its labels, networks, placement and sign-in client are already in place. The [App catalog](/en/catalog/) lists the apps.
+:::
 
 ## Add an app from a repository
 
@@ -21,12 +25,20 @@ Administrators add apps in **Apps** > **Add an application**, and configure them
 
 An app comes from a git repository on the server's list; Catena's catalog is on it from the start. To add an app:
 
+<Steps>
+
 1. Open **Apps** > **Add an application**. Each repository on the list has its own group of cards, one for each of its apps. After you publish a new app or version, press **Read again** in the group to read the repository's list at once.
 2. Find the app's card. **About** on the card shows what the app is. The app is added at the newest version its repository published.
 3. When the name is already used on this server, a **Name on this server** field appears, filled with a free name: keep it or type another one, in lower-case letters, digits and hyphens.
 4. Press **Add**. The button reads **Adding**, then **Added**, beside **Open its settings**.
 
-Catena fetches the app at that version, checks its compose file (see [Check an app with the panel](#check-an-app-with-the-panel)) and leaves the app stopped; a file with an error is refused. To start from another version, choose it on the **Update** tab of the app's page before the first start.
+</Steps>
+
+Catena fetches the app at that version and leaves the app stopped. To start from another version, choose it on the **Update** tab of the app's page before the first start.
+
+:::caution
+Catena checks the app's compose file when it fetches it (see [Check an app with the panel](#check-an-app-with-the-panel)), and refuses a file with an error.
+:::
 
 Press **Open its settings**, enter the app's settings (see [Settings, deploy, stop and delete](#settings-deploy-stop-and-delete)), then press **Deploy application** on the **Overview** tab. The app reads **Starting** until it has answered its ready question (see [Declare the backup mode and update steps](#declare-the-backup-mode-and-update-steps-optional)).
 
@@ -65,6 +77,8 @@ A service that carries `vps.route.host` has a public **address**, and its port, 
 
 <Code code={appSkeleton} lang="yaml" />
 
+<Steps>
+
 1. **Choose the app's name.** One short name of lower-case letters, digits and hyphens, such as `my-app`. The proxy reaches the front-door service at `my-app_web`: the app's name, an underscore and the service's key in the file.
 2. **Make the file ready for Docker Swarm.** Swarm refuses some compose keys and ignores others (rules [S1](#s1), [S2](#s2), [S3](#s3) and [S4](#s4)), and some keys ask for control of the server ([X1](#x1), [X3](#x3) and [X5](#x5)). Also:
    - Every service that mounts a named volume or a host folder has the placement constraint `node.labels.catena.role==data`: swarm creates a volume empty on another server, without an error.
@@ -85,6 +99,8 @@ A service that carries `vps.route.host` has a public **address**, and its port, 
 
 7. **Plan the data.** Named volumes are in every backup; declare each by name, because a single-app restore cannot reach an anonymous volume. A bind mount outside the apps area makes the backup fail, unless you list the folder under **Backups** > **Destination** > **Other folders to back up** (see [Backups and S3 storage](/en/configuration/backups/) and rule [X17](#x17)). Databases are dumped before each backup, chosen by image name: `postgres` (as the user in `POSTGRES_USER`), `mariadb` and `mysql` (which needs `MARIADB_ROOT_PASSWORD` or `MYSQL_ROOT_PASSWORD`). Other engines, such as MongoDB or SQLite, get no dump: use the app's own export. A backup pauses the app only when its file declares a backup mode (see [Declare the backup mode and update steps](#declare-the-backup-mode-and-update-steps-optional)).
 8. **Publish, add and check.** Put the file in a git repository, tag the version, save the repository in **Apps** > **Repositories**, add the app in **Apps** > **Add an application**, enter its passwords and keys as settings (they stay out of the file) and press **Deploy application**. Then open the address: its tile is on **Apps** > **Applications** and its status-page card turns green (see [Troubleshooting](#troubleshooting)).
+
+</Steps>
 
 ## Sign in with Catena accounts (optional)
 
@@ -196,8 +212,11 @@ Declare the variables as settings. `NEXTCLOUD_DATA_LOCATION` is `nc-data`, the n
 - **Storage.** `nc-data` holds the user files and `nc-html` the code tree: persisted, a recreated container is upgraded, not installed again over live data.
 - **Placement.** `app`, `db` and `cron` mount volumes: all three are pinned to the data node.
 - **Database wait.** The entrypoint opens a real database connection before it hands over to the image's own entrypoint: a crash-and-restart loop is not safe for Nextcloud.
-- **Chunk size.** Cloudflare caps a request body at 100 MB on its Free and Pro plans, so Nextcloud's default 100 MiB upload chunk fails at the edge: 80 MiB (`83886080`) leaves headroom.
 - **Access.** `vps.auth.mode=public` leaves Nextcloud's own login in charge, which keeps share links working.
+
+:::note[Chunk size]
+Cloudflare caps a request body at 100 MB on its Free and Pro plans, so Nextcloud's default 100 MiB upload chunk fails at the edge: 80 MiB (`83886080`) leaves headroom.
+:::
 
 The `vps.auth.oidc` labels on `app` have Nextcloud's callback `https://nextcloud.yourdomain.com/apps/user_oidc/code` as return address. Once the tile shows **sign-in ready**, read the three values in the `.env` file of the app's folder and register the provider with `occ`, run in the `app` container, with the id and secret in place of the two placeholders. You can repeat the command.
 
