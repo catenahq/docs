@@ -21,13 +21,21 @@ The admin dashboard is one panel for status, apps, backups, restores, schedules 
 - **People.** The accounts and groups that sign in to the apps (see [Sign-in and people](/en/configuration/sign-in-and-people/)).
 - **Server settings.** **Domain**, **Mail**, **Time and language**, **Storage**, **Updates and configuration** and **Subscription and support** (see [Configuration overview](/en/configuration/)).
 
-**Safe actions.** The panel container never edits the server directly. A button dispatches a named action to the host over SSH, and unknown names are rejected. Every action a button triggers is logged in the server's system journal.
+:::note[Safe actions]
+The panel container never edits the server directly. A button dispatches a named action to the host over SSH, and unknown names are rejected. Every action a button triggers is logged in the server's system journal.
+:::
 
-**Paid panels.** A panel your subscription unlocks opens normally. One it does not unlock stays in its place, in the menu or in the tabs of its area, greyed with a lock after its name, and opens an explainer with what it does, the edition that includes it and a **Subscribe** button. The panel stays refused until a key unlocks it.
+:::tip[Paid panels]
+A panel your subscription unlocks opens normally. One it does not unlock stays in its place, in the menu or in the tabs of its area, greyed with a lock after its name, and opens an explainer with what it does, the edition that includes it and a **Subscribe** button. The panel stays refused until a key unlocks it.
+:::
 
-**Bell.** The bell in the top bar of every admin page lists what needs attention, such as a pending restart, no backup configured or locked paid features, each with its severity. An alert links to the page that fixes it when one action does; otherwise it links to the page that shows the cause, and that page links to each fix. An alert that has ended links to **Monitoring** > **Alerts**. The bell also lists the work under way (see [Configuration overview](/en/configuration/)). Applications and their data keep running in every case.
+:::note[Bell]
+The bell in the top bar of every admin page lists what needs attention, such as a pending restart, no backup configured or locked paid features, each with its severity. An alert links to the page that fixes it when one action does; otherwise it links to the page that shows the cause, and that page links to each fix. An alert that has ended links to **Monitoring** > **Alerts**. The bell also lists the work under way (see [Configuration overview](/en/configuration/)). Applications and their data keep running in every case.
+:::
 
-**Disaster-recovery keyset.** Hidden by default; the log records when you reveal it.
+:::caution[Disaster-recovery keyset]
+Hidden by default; the log records when you reveal it.
+:::
 
 ## Consoles
 
@@ -64,7 +72,9 @@ Each control shows what the server measures for it as you open the page: the lat
 
 You can add your own controls under **Add a control**, mapped to the clauses they help satisfy, and keep evidence files under **Add a file**: PDF, PNG, JPEG, text, CSV, Office or OpenDocument, up to 10 MiB each, 500 files and 200 MiB in all. If your server runs the ClamAV antivirus app from the catalog, each file is scanned before it is kept, and refused when ClamAV is not the catalog's unchanged version, when another antivirus app is installed beside it, or when it is not running and able to scan the file. If no antivirus app is installed, the list says the file was not scanned.
 
+:::note
 Nothing is edited or deleted: each change is one more record carrying the hash of the one before it, and a withdrawn file still downloads.
+:::
 
 **Review timings.** An attestation is due for review 12 months after you record it, the latest backup is out of date after 7 days, and the drills and checks after 8 days. Press **Change the timings** to change them; the change is recorded like any other.
 
@@ -72,7 +82,9 @@ Nothing is edited or deleted: each change is one more record carrying the hash o
 
 **Export.** **Download the records** saves every record and evidence file as one archive, on every edition. If your subscription ends, open **Reports and logs** > **Compliance report** to download them.
 
+:::caution
 The page documents the infrastructure side. It does not replace your organization's privacy officer.
+:::
 
 ## Limits
 

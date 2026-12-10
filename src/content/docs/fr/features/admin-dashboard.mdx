@@ -21,13 +21,21 @@ Le tableau de bord d'administration est un panneau unique pour l'état, les appl
 - **Personnes.** Les comptes et les groupes qui se connectent aux applications (voir [Connexion et personnes](/fr/configuration/sign-in-and-people/)).
 - **Paramètres du serveur.** **Domaine**, **Courriel**, **Heure et langue**, **Stockage**, **Mises à jour et configuration** et **Abonnement et soutien** (voir [Vue d'ensemble de la configuration](/fr/configuration/)).
 
-**Actions sûres.** Le conteneur du panneau ne modifie jamais le serveur directement. Un bouton envoie une action nommée à l'hôte par SSH, et les noms inconnus sont refusés. Chaque action déclenchée par un bouton est consignée au journal système du serveur.
+:::note[Actions sûres]
+Le conteneur du panneau ne modifie jamais le serveur directement. Un bouton envoie une action nommée à l'hôte par SSH, et les noms inconnus sont refusés. Chaque action déclenchée par un bouton est consignée au journal système du serveur.
+:::
 
-**Panneaux payants.** Un panneau que votre abonnement débloque s'ouvre normalement. Celui qu'il ne débloque pas reste à sa place, dans le menu ou dans les onglets de sa zone, grisé avec un cadenas après son nom, et ouvre une explication de ce qu'il fait, de l'édition qui le comprend et un bouton **S'abonner**. Le panneau reste refusé tant qu'une clé ne le débloque pas.
+:::tip[Panneaux payants]
+Un panneau que votre abonnement débloque s'ouvre normalement. Celui qu'il ne débloque pas reste à sa place, dans le menu ou dans les onglets de sa zone, grisé avec un cadenas après son nom, et ouvre une explication de ce qu'il fait, de l'édition qui le comprend et un bouton **S'abonner**. Le panneau reste refusé tant qu'une clé ne le débloque pas.
+:::
 
-**Cloche.** La cloche de la barre du haut de chaque page d'administration liste ce qui demande votre attention, comme un redémarrage en attente, aucune sauvegarde configurée ou des fonctions payantes verrouillées, chaque élément avec sa gravité. Une alerte renvoie à la page qui la corrige quand une seule action le fait; sinon elle renvoie à la page qui en montre la cause, et cette page renvoie à chaque correctif. Une alerte terminée renvoie à **Surveillance** > **Alertes**. La cloche liste aussi les travaux en cours (voir [Vue d'ensemble de la configuration](/fr/configuration/)). Les applications et leurs données continuent de fonctionner dans tous les cas.
+:::note[Cloche]
+La cloche de la barre du haut de chaque page d'administration liste ce qui demande votre attention, comme un redémarrage en attente, aucune sauvegarde configurée ou des fonctions payantes verrouillées, chaque élément avec sa gravité. Une alerte renvoie à la page qui la corrige quand une seule action le fait; sinon elle renvoie à la page qui en montre la cause, et cette page renvoie à chaque correctif. Une alerte terminée renvoie à **Surveillance** > **Alertes**. La cloche liste aussi les travaux en cours (voir [Vue d'ensemble de la configuration](/fr/configuration/)). Les applications et leurs données continuent de fonctionner dans tous les cas.
+:::
 
-**Trousse de reprise après sinistre.** Masquée par défaut; le journal consigne le moment où vous l'affichez.
+:::caution[Trousse de reprise après sinistre]
+Masquée par défaut; le journal consigne le moment où vous l'affichez.
+:::
 
 ## Consoles
 
@@ -64,7 +72,9 @@ Chaque mesure montre ce que le serveur mesure pour elle à l'ouverture de la pag
 
 Vous pouvez ajouter vos propres mesures sous **Ajouter une mesure**, mises en correspondance avec les clauses qu'elles aident à respecter, et conserver des pièces justificatives sous **Ajouter un fichier** : PDF, PNG, JPEG, texte, CSV, Office ou OpenDocument, jusqu'à 10 Mio chacune, 500 fichiers et 200 Mio au total. Si votre serveur fait tourner l'application antivirus ClamAV du catalogue, chaque fichier est analysé avant d'être conservé, et refusé lorsque ClamAV n'est pas la version inchangée du catalogue, qu'une autre application antivirus est installée à côté, ou qu'il ne tourne pas et ne peut pas analyser le fichier. Si aucune application antivirus n'est installée, la liste indique que le fichier n'a pas été analysé.
 
+:::note
 Rien n'est modifié ni supprimé : chaque changement est un enregistrement de plus qui porte l'empreinte du précédent, et un fichier retiré se télécharge toujours.
+:::
 
 **Délais de révision.** Une attestation est à réviser 12 mois après son enregistrement, la dernière sauvegarde est périmée après 7 jours, et les tests et vérifications après 8 jours. Appuyez sur **Modifier les délais** pour les changer; le changement est consigné comme tout autre.
 
@@ -72,7 +82,9 @@ Rien n'est modifié ni supprimé : chaque changement est un enregistrement de pl
 
 **Exportation.** **Télécharger les registres** enregistre tous les enregistrements et toutes les pièces en une seule archive, quelle que soit l'édition. Si votre abonnement prend fin, ouvrez **Rapports et journaux** > **Rapport de conformité** pour les télécharger.
 
+:::caution
 La page documente le volet infrastructure. Elle ne remplace pas le responsable de la protection des renseignements personnels de votre organisation.
+:::
 
 ## Limites
 
