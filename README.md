@@ -42,7 +42,10 @@ then a grid of cards that link to the main pages. The catalog page renders
 `AppCatalog.astro`, which reads the catalog document of the sibling
 `../catena-templates` (uv runs it); `ci/run site` and the build need uv and
 that sibling. Without it the build prints one warning and the page shows a
-sentence saying the list is unavailable.
+sentence saying the list is unavailable. `src/pages/catalog-logos/[file].ts`
+serves each card's logo file, because `astro:assets` cannot take a file
+outside the project.
+
 `astro.config.mjs` maps the addresses of removed pages to the page
 that covers their subject, so outside links keep resolving.
 

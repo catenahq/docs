@@ -1,7 +1,7 @@
 ---
-// The app catalog as cards: logo, name, one line and the categories, in the
-// page's language, with each logo notice under the grid. The default slot is
-// shown when the catalog cannot be read.
+// The app catalog as cards: logo, name and one line, in the page's language,
+// with each logo notice under the grid. The default slot is shown when the
+// catalog cannot be read or is empty.
 import { readCatalog } from "@catenahq/contracts/catalog/read.mjs";
 import { logoName, type CatalogApp } from "../catalog";
 
@@ -11,9 +11,10 @@ interface Props {
 const { locale } = Astro.props;
 const apps: CatalogApp[] | null = await readCatalog();
 const withNotice = (apps ?? []).filter((app) => app.logo?.notice);
+const lead = locale === "fr" ? "Logos :" : "Logos:";
 ---
 
-{apps === null ? (
+{!apps || apps.length === 0 ? (
   <slot />
 ) : (
   <>
@@ -28,19 +29,17 @@ const withNotice = (apps ?? []).filter((app) => app.logo?.notice);
           <div class="text">
             <p class="name">{app[locale].display_name}</p>
             <p class="summary">{app[locale].summary}</p>
-            <p class="tags">
-              {app.categories.map((category) => <span class="tag">{category}</span>)}
-            </p>
           </div>
         </li>
       ))}
     </ul>
     {withNotice.length > 0 && (
-      <ul class="notices not-content">
+      <p class="notices not-content">
+        {lead}{" "}
         {withNotice.map((app) => (
-          <li><strong>{app[locale].display_name}</strong>: {app.logo!.notice}</li>
+          <span><strong>{app[locale].display_name}</strong>: {app.logo!.notice}{" "}</span>
         ))}
-      </ul>
+      </p>
     )}
   </>
 )}
@@ -96,23 +95,8 @@ const withNotice = (apps ?? []).filter((app) => app.logo?.notice);
     line-height: 1.5;
     color: var(--catena-surface-fg-muted);
   }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
-    margin-top: 0.5rem;
-  }
-  .tag {
-    padding: 0.0625rem 0.5rem;
-    border-radius: 99rem;
-    font-size: var(--sl-text-xs);
-    background-color: var(--catena-accent-soft);
-    color: var(--catena-accent-ink);
-  }
   .notices {
     margin-top: 1.5rem;
-    padding: 0;
-    list-style: none;
     font-size: var(--sl-text-xs);
     color: var(--catena-surface-fg-muted);
   }

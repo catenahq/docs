@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { extname } from "node:path";
 import type { APIRoute, GetStaticPaths } from "astro";
 import { readCatalog } from "@catenahq/contracts/catalog/read.mjs";
 import { logoName, type CatalogApp } from "../../catalog";
@@ -11,4 +12,9 @@ export const getStaticPaths = (async () => {
     .map((app) => ({ params: { file: logoName(app) }, props: { path: app.logo!.file } }));
 }) satisfies GetStaticPaths;
 
-export const GET: APIRoute = async ({ props }) => new Response(await readFile(props.path));
+const types: Record<string, string> = { ".png": "image/png", ".svg": "image/svg+xml" };
+
+export const GET: APIRoute = async ({ props }) =>
+  new Response(await readFile(props.path), {
+    headers: { "Content-Type": types[extname(props.path)] ?? "application/octet-stream" },
+  });

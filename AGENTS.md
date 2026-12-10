@@ -31,15 +31,6 @@ catenahq/catena-templates into `catena-templates/` under
 catenahq/contracts and catenahq/catena-templates are public: the
 sibling-checkout steps need no token.
 
-## The catalog page
-
-`src/components/AppCatalog.astro` renders `readCatalog()` of
-`@catenahq/contracts/catalog/read.mjs`, which runs the catalog document of
-the sibling `../catena-templates` with uv. When the read fails it prints one
-warning and returns null, and the catalog page shows the sentence in its
-slot instead of the cards. `src/pages/catalog-logos/[file].ts` serves the
-logo files the cards show.
-
 ## Content rules
 
 - Client-facing. Never reference the internal operator documentation,
