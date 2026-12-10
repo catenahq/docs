@@ -9,50 +9,101 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "@catenahq/contracts/brand/theme.css";
 
-/* Map Starlight's palette onto catena brand tokens.
+/* Map Starlight's palette onto the catena tokens.
    Starlight ships its own palette (and its light-mode inversion) inside
    `@layer starlight.base`. These rules are UNLAYERED, so they win over
-   both. That means we have to supply BOTH themes here: an unlayered
-   `:root` alone would also override Starlight's layered light palette and
-   freeze the page at dark values (the theme switcher would then only
-   half-apply). `:root` = dark (Starlight's default); the higher-
-   specificity `:root[data-theme="light"]` block inverts the ramp. */
+   both. Every catena token this file reads switches with the theme
+   (brand/tokens/colors.css sets the dark values on `[data-theme="dark"]`),
+   so one `:root` block serves both themes: the page sits on the
+   `--catena-surface-bg` tint, the content and the code on
+   `--catena-surface-card`, the sidebar and inline code on
+   `--catena-surface-subtle`. */
 :root {
-  /* Neutral ramp: white (text) -> black (page bg) on a dark surface. */
-  --sl-color-white: var(--catena-neutral-0);
-  --sl-color-gray-1: var(--catena-neutral-100);
-  --sl-color-gray-2: var(--catena-neutral-200);
-  --sl-color-gray-3: var(--catena-neutral-400);
-  --sl-color-gray-4: var(--catena-neutral-500);
-  --sl-color-gray-5: var(--catena-neutral-700);
-  --sl-color-gray-6: var(--catena-neutral-800);
-  --sl-color-black: var(--catena-neutral-900);
-  /* Lighter brand blue so links/accents stay readable on dark navy. */
-  --sl-color-accent-low: var(--catena-primary-900);
-  --sl-color-accent: var(--catena-primary-400);
-  --sl-color-accent-high: var(--catena-primary-200);
-  --sl-color-text-accent: var(--catena-primary-300);
+  --sl-color-white: var(--catena-surface-fg);
+  --sl-color-gray-1: var(--catena-surface-fg);
+  --sl-color-gray-2: var(--catena-surface-fg);
+  --sl-color-gray-3: var(--catena-surface-fg-muted);
+  --sl-color-gray-4: var(--catena-control);
+  --sl-color-gray-5: var(--catena-surface-border);
+  --sl-color-gray-6: var(--catena-surface-subtle);
+  --sl-color-gray-7: var(--catena-surface-bg-muted);
+  --sl-color-black: var(--catena-surface-bg);
+
+  --sl-color-accent-low: var(--catena-accent-soft);
+  --sl-color-accent: var(--catena-focus);
+  --sl-color-accent-high: var(--catena-accent-ink);
+  --sl-color-text-accent: var(--catena-link);
+
+  --sl-color-text: var(--catena-surface-fg);
+  --sl-color-bg: var(--catena-surface-bg);
+  --sl-color-bg-nav: var(--catena-surface-card);
+  --sl-color-bg-sidebar: var(--catena-surface-subtle);
+  --sl-color-bg-inline-code: var(--catena-surface-subtle);
+  --sl-color-hairline: var(--catena-surface-border);
+  --sl-color-hairline-light: var(--catena-surface-border);
+  --sl-color-hairline-shade: var(--catena-surface-border);
+
+  /* Aside and badge colors: -low is the background, the plain and -high
+     colors are the ink that reads on it. Note is info, tip the accent
+     tint, caution warning, danger danger; green is success. */
+  --sl-color-blue-low: var(--catena-info-bg);
+  --sl-color-blue: var(--catena-info-ink);
+  --sl-color-blue-high: var(--catena-info-ink);
+  --sl-color-green-low: var(--catena-success-bg);
+  --sl-color-green: var(--catena-success-ink);
+  --sl-color-green-high: var(--catena-success-ink);
+  --sl-color-orange-low: var(--catena-warning-bg);
+  --sl-color-orange: var(--catena-warning-ink);
+  --sl-color-orange-high: var(--catena-warning-ink);
+  --sl-color-red-low: var(--catena-danger-bg);
+  --sl-color-red: var(--catena-danger-ink);
+  --sl-color-red-high: var(--catena-danger-ink);
+  --sl-color-purple-low: var(--catena-accent-soft);
+  --sl-color-purple: var(--catena-accent-ink);
+  --sl-color-purple-high: var(--catena-accent-ink);
+
+  --sl-badge-default-bg: var(--catena-accent-soft);
+  --sl-badge-default-border: var(--catena-accent-ink);
+  --sl-badge-default-text: var(--catena-accent-ink);
+  --sl-badge-note-bg: var(--catena-info-bg);
+  --sl-badge-note-border: var(--catena-info-ink);
+  --sl-badge-note-text: var(--catena-info-ink);
+  --sl-badge-success-bg: var(--catena-success-bg);
+  --sl-badge-success-border: var(--catena-success-ink);
+  --sl-badge-success-text: var(--catena-success-ink);
+  --sl-badge-caution-bg: var(--catena-warning-bg);
+  --sl-badge-caution-border: var(--catena-warning-ink);
+  --sl-badge-caution-text: var(--catena-warning-ink);
+  --sl-badge-danger-bg: var(--catena-danger-bg);
+  --sl-badge-danger-border: var(--catena-danger-ink);
+  --sl-badge-danger-text: var(--catena-danger-ink);
+  --sl-badge-tip-bg: var(--catena-accent-soft);
+  --sl-badge-tip-border: var(--catena-accent-ink);
+  --sl-badge-tip-text: var(--catena-accent-ink);
+
   --sl-font: var(--font-inter), var(--catena-font-sans);
   --sl-font-mono: var(--catena-font-mono);
 }
 
-:root[data-theme="light"] {
-  /* Invert the ramp: white (text) is now the darkest neutral, black
-     (page bg) is pure white. Mirrors Starlight's own light inversion. */
-  --sl-color-white: var(--catena-neutral-900);
-  --sl-color-gray-1: var(--catena-neutral-800);
-  --sl-color-gray-2: var(--catena-neutral-700);
-  --sl-color-gray-3: var(--catena-neutral-500);
-  --sl-color-gray-4: var(--catena-neutral-400);
-  --sl-color-gray-5: var(--catena-neutral-200);
-  --sl-color-gray-6: var(--catena-neutral-100);
-  --sl-color-gray-7: var(--catena-neutral-50);
-  --sl-color-black: var(--catena-neutral-0);
-  /* Deep brand blue for accents/links on a light surface (AA on white). */
-  --sl-color-accent-low: var(--catena-primary-100);
-  --sl-color-accent: var(--catena-accent);
-  --sl-color-accent-high: var(--catena-primary-700);
-  --sl-color-text-accent: var(--catena-primary-700);
+:focus-visible {
+  outline: 2px solid var(--catena-focus);
+  outline-offset: 2px;
+}
+
+/* The content panel is the card; the landing page lays its cards on the
+   page tint. The mobile menu takes the sidebar color. */
+.main-pane {
+  background-color: var(--catena-surface-card);
+}
+[data-has-hero] .main-pane {
+  background-color: transparent;
+}
+.sidebar-pane {
+  background-color: var(--sl-color-bg-sidebar);
+}
+.sl-link-card,
+.sl-markdown-content .card {
+  background-color: var(--catena-surface-card);
 }
 
 /* Starlight's default `.sl-markdown-content table` rule sets
