@@ -20,14 +20,25 @@ vendored tarball. `package.json` declares it as
 checkout. Edits in `contracts/` are visible immediately on the next
 `npm run dev` / `npm run build`.
 
-Local dev assumes the standard `catena/docs/` + `catena/contracts/`
-sibling layout. CI mirrors this: the `site` check runs with docs in
-`ws/docs` and catenahq/contracts in `ws/contracts`, and the deploy
-checks out docs into `docs/` and catenahq/contracts into `contracts/`
-under `$GITHUB_WORKSPACE`.
+Local dev assumes the standard `catena/docs/` + `catena/contracts/` +
+`catena/catena-templates/` sibling layout. CI mirrors this: the `site`
+check runs with docs in `ws/docs`, catenahq/contracts in `ws/contracts`
+and catenahq/catena-templates in `ws/catena-templates`, and the deploy
+checks out docs into `docs/`, catenahq/contracts into `contracts/` and
+catenahq/catena-templates into `catena-templates/` under
+`$GITHUB_WORKSPACE`, with uv set up for the catalog reader.
 
-catenahq/contracts is public: the sibling-checkout steps need no
-token.
+catenahq/contracts and catenahq/catena-templates are public: the
+sibling-checkout steps need no token.
+
+## The catalog page
+
+`src/components/AppCatalog.astro` renders `readCatalog()` of
+`@catenahq/contracts/catalog/read.mjs`, which runs the catalog document of
+the sibling `../catena-templates` with uv. When the read fails it prints one
+warning and returns null, and the catalog page shows the sentence in its
+slot instead of the cards. `src/pages/catalog-logos/[file].ts` serves the
+logo files the cards show.
 
 ## Content rules
 
@@ -69,13 +80,14 @@ Astro / Starlight feature question rather than guessing.
 
 - Client docs never reference operator paths, internal tooling or
   scenario names.
-- Every page is hand-written. Per-app documentation is NOT here: a catalog
-  app's description and setup steps are in its `app.json` in
-  catenahq/catena-templates (`blueprints/<id>/app.json`), and this site does
-  not mirror it. Nothing here is generated from the maintainers' test
-  bench, so a claim about what is tested carries no automatic anchor:
-  make it only when the gate behind it is named in catenahq/catena-ce
-  SPEC.md.
+- Every page is hand-written, except the catalog page, which lists each
+  app's card and logo from the catalog document of catenahq/catena-templates
+  (`build/catalog.py`). A catalog app's description and setup steps stay in
+  its `app.json` (`blueprints/<id>/app.json`). Nothing here is generated
+  from the maintainers' test bench, so a claim about what is tested carries
+  no automatic anchor: make it only when the gate behind it is named in
+  catenahq/catena-ce SPEC.md. Panel screenshots are images read from
+  catenahq/contracts, not page text generated from the bench.
 - No secrets in tree or history (gitleaks). Never push the
   backup-pre-reroot-* branches: they hold the history from before the
   repo was published.
