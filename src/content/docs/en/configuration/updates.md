@@ -80,13 +80,15 @@ A service that keeps data has it copied before it moves, and put back if the mov
 
 The maintenance updates every application listed in **Apps** > **Applications**, and Catena's own services as described in [Catena's own services](#catenas-own-services). It first takes a backup and verifies it, and stops before any update if that fails, unless you left the backup step out (see [Schedules](/en/configuration/schedules/#maintenance)). You can leave out any step, and Catena warns when the combination is unsafe (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)).
 
-An application is updated in two ways, and the maintenance does both: it moves an application to a newer version of itself from its repository, then moves the images inside each application file to newer tags.
+An application is updated in two ways, and the maintenance does both: it moves an application added from a repository to a newer version of itself from its repository, and it moves the images of an application that was not added from a repository to newer tags.
 
 ### Apps added from a repository
 
 You add an application from a repository on the server's list (see [Add an app from a repository](/en/configure-apps/#add-an-app-from-a-repository)). The repository publishes each version of an application as a tag, written `<app>/<version>-<revision>`, and **Apps** > **Applications** shows the one an application runs as "Version `<tag>` from `<repository>`". A newer version is a newer tag of the same application.
 
-1. **Waiting period.** A tag is taken only after Catena has seen it for the waiting period (7 days by default, the same setting as for images: see [Waiting period and vulnerability gate](#waiting-period-and-vulnerability-gate)). The count starts when Catena first sees the tag. When the newest tag has not waited long enough, the newest one that has is taken.
+Every hour, on every edition, the server reads the repository of each application added from one. It applies a new version only in the maintenance, and it never moves the images of such an application by itself: the application moves only to a newer version of its repository.
+
+1. **Waiting period.** A tag is taken only after it has waited for the waiting period (3 days by default, the same setting as for images: see [Waiting period and vulnerability gate](#waiting-period-and-vulnerability-gate)). The count starts at the release date of the newest image the version changes. A version that changes no image waits from when Catena first saw it, and a version published again does not restart the wait. When the newest tag has not waited long enough, the newest one that has is taken.
 2. **Trusted repository.** The update applies by itself. Catena's catalog is trusted. A repository you add is trusted only if you tick **Trusted: apply its updates by themselves**.
 3. **Repository that is not trusted.** The update is offered and waits for you. The tile shows "Update `<tag>` offered", and the **Update** tab of the application's page, opened with the gear on its card, reads "Update to: `<version>`". Tick "Move to version `<version>` now" and press **Update to `<version>`**. The update then runs as one by the maintenance would, without the waiting period (see [Update an app by hand](#update-an-app-by-hand)).
 4. **Version older than 12 months.** When the version an application runs dates from more than 12 months ago, an update to a newer one is only offered, even from a trusted repository.
@@ -127,18 +129,18 @@ Only images pinned to a full version tag are updated automatically: `1.2.3`, `v1
 
 An application's `vps.auto-update` label sets how far its tag may move, from `off` to `major`; its values are in the [label reference](/en/configure-apps/#updates). A catalog app's services carry `vps.auto-update=${UPDATE_LEVEL:-major}`, so the label reads the app's setting **Automatic updates: major, minor, patch or off** (`UPDATE_LEVEL`) in its settings file: `major` until you set `minor`, `patch` or `off`. The databases and caches of a catalog app keep a label of their own.
 
-An app added from a repository takes from a registry only the patch releases of its images, whatever the label. Its minor and major versions arrive as a newer tag of its repository (see [Apps added from a repository](#apps-added-from-a-repository)). An app you wrote yourself moves as its label says and defaults to `patch`, which keeps the major and minor numbers. Catena's own services follow the rule in [Catena's own services](#catenas-own-services). Services that share one image take the most restrictive label.
+An app added from a repository never has its images moved by themselves, whatever the label: it moves only to a newer tag of its repository (see [Apps added from a repository](#apps-added-from-a-repository)). An app you wrote yourself moves as its label says and defaults to `patch`, which keeps the major and minor numbers. Catena's own services follow the rule in [Catena's own services](#catenas-own-services). Services that share one image take the most restrictive label.
 
 ### Waiting period and vulnerability gate
 
-A new release is only adopted after it has waited a number of days, 7 by default. The wait counts from the date the version was first published, as the server first saw it: when a registry publishes the same version again, for example rebuilt on a newer base image, the wait does not start over. To change it, set **Days a new version waits before an update takes it** (0 to 90, where 0 means no wait) beside **Updates** on **Maintenance** > **Schedule and steps** (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)). A release no source can date is adopted only when its scan is clean.
+A new release is only adopted after it has waited a number of days, 3 by default. For an image, the wait counts from the date the version was first published, as the server first saw it: when a registry publishes the same version again, for example rebuilt on a newer base image, the wait does not start over. For an application added from a repository, it counts from the release date of the newest image the new version changes (see [Apps added from a repository](#apps-added-from-a-repository)). To change it, set **Days a new version waits before an update takes it** (0 to 90, where 0 means no wait) beside **Updates** on **Maintenance** > **Schedule and steps** (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)). A release no source can date is adopted only when its scan is clean.
 
 Before an update, the candidate releases are scanned for known vulnerabilities (Trivy, high and critical severities, up to four candidates):
 
 - A release that adds a new high or critical vulnerability is skipped in favour of a lower clean one, or the update waits.
 - A newer release that removes a high or critical vulnerability present in the running one is applied without the waiting period.
 
-Without a scanner the vulnerability check is off and the waiting period still applies. See [Vulnerabilities](/en/configuration/vulnerabilities/). A vulnerability the vulnerability watch finds can also be patched on demand on every edition, or automatically on Catena Pro when CISA lists it as exploited, without the waiting period (see [Patch a vulnerability](/en/configuration/vulnerabilities/#patch-a-vulnerability)).
+Without a scanner the vulnerability check is off and the waiting period still applies. See [Vulnerabilities](/en/configuration/vulnerabilities/). A vulnerability the vulnerability watch finds can also be patched without the waiting period: a person confirms the patch from the Vulnerabilities page on every edition, and Catena Pro or Catena Business patches the vulnerabilities CISA lists as exploited automatically, Catena's own services included (see [Patch a vulnerability](/en/configuration/vulnerabilities/#patch-a-vulnerability)).
 
 ### Rollback and quarantine
 
@@ -216,13 +218,13 @@ An update moves an app at most one major version at a time, whether the maintena
 
 ## Community: applications
 
-Without the maintenance, Catena looks for no newer version of your applications and applies none by itself: an application stays on the version you added until you update it by hand (see [Update an app by hand](#update-an-app-by-hand)). The security alerts tell you when an application carries an exploited vulnerability, or a critical or high one that an update on offer fixes (see [Security alerts](/en/configuration/vulnerabilities/#security-alerts-every-edition)). **Run the maintenance now** needs a subscription.
+Without the maintenance, Catena applies no newer version of your applications by itself, although it reads the repository of each application added from one every hour: an application stays on the version you added until you update it by hand (see [Update an app by hand](#update-an-app-by-hand)). The security alerts tell you when an application carries an exploited vulnerability, or a critical or high one that an update on offer fixes (see [Security alerts](/en/configuration/vulnerabilities/#security-alerts-every-edition)). **Run the maintenance now** needs a subscription.
 
 ## Troubleshooting
 
 | Symptom | Cause and fix |
 |---|---|
-| An application never updates | Its tag is partial or floating, its label is `off` (see [Services kept off the automatic updates](#services-kept-off-the-automatic-updates)), or its newest release is younger than 7 days or adds a vulnerability. |
+| An application never updates | Its tag is partial or floating, its label is `off` (see [Services kept off the automatic updates](#services-kept-off-the-automatic-updates)), or its newest release has not waited long enough (see [Waiting period and vulnerability gate](#waiting-period-and-vulnerability-gate)) or adds a vulnerability. |
 | "The last attempt did not finish." under **Control panel version** | The update was put back. Read the log in the section, then retry. |
 | The restart alert stays in the bell | Restart from **Maintenance** > **System packages** > **Restart this server**, or let the maintenance do it. |
 | The version list is replaced by a text box | The registry could not be reached; type the version. |
