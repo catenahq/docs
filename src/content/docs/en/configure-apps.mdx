@@ -47,7 +47,7 @@ Press **Open its settings**, enter the app's settings (see [Settings, deploy, st
 Each app has a page of its own, opened with the gear on its card in **Apps** > **Applications**, with one tab for each part:
 
 - **Overview.** The **Name** field, then **Deploy application** (**Redeploy application** while the app runs) deploys the settings file and the compose file as they are. **Stop application** removes the app's services and keeps its data, files and settings. **Delete application and data**, on while the app is down, erases the app and all its data, after the page says the date of the latest backup that holds the app (see [Restore](/en/features/backup-restore-migrate/)); when no backup holds it, the page warns that nothing can bring it back and asks you to type the app's name.
-- **Settings.** **Back up now** starts a backup, and the line above it names the latest backup that holds the app. **Open the settings** shows the app's settings file, every value as the file holds it. **Save the settings file** deploys nothing: **Redeploy application** applies it to a running app, and an app that is down takes it at its next deploy. After the app's first start, a generated value that the app keeps its own copy of asks for a confirmation tick: change the app's copy first. A value the app takes only before its first start, such as the folder it keeps its files in (see [Keep an application's files on a disk you attach](/en/configuration/backups/#keep-an-applications-files-on-a-disk-you-attach)), is locked once the app has run. A line that Catena writes itself cannot be changed.
+- **Settings.** **Back up now** starts a backup, and the line above it names the latest backup that holds the app. **Open the settings**, shown once the [Advanced switch](/en/configuration/) is on, shows the app's settings file, every value as the file holds it. **Save the settings file** deploys nothing: **Redeploy application** applies it to a running app, and an app that is down takes it at its next deploy. After the app's first start, a generated value that the app keeps its own copy of asks for a confirmation tick: change the app's copy first. A value the app takes only before its first start, such as the folder it keeps its files in (see [Keep an application's files on a disk you attach](/en/configuration/backups/#keep-an-applications-files-on-a-disk-you-attach)), is locked once the app has run. A line that Catena writes itself cannot be changed.
 - **Logs.** The newest lines of each service, in a console (see [Consoles](/en/features/admin-dashboard/#consoles)).
 - **Uptime.** Each address of the app, its state and its share of each span (see [Monitoring and alerts](/en/features/monitoring-alerts/)).
 - **Vulnerabilities.** What the vulnerability watch found (see [Vulnerabilities tab](/en/configuration/vulnerabilities/#vulnerabilities-tab)).
@@ -59,7 +59,7 @@ Changes to two apps run at the same time. A change waits for another change to t
 
 ### Repositories
 
-**Apps** > **Repositories** lists the repositories you can add apps from. Enter the **Repository address** (an `https://` address with no password, query or fragment) and, for a private repository, an **Access token**. Tick **Trusted: apply its updates by themselves** only for a repository whose author you trust, then press **Save repository**.
+**Apps** > **Repositories**, shown once the [Advanced switch](/en/configuration/) is on, lists the repositories you can add apps from. Enter the **Repository address** (an `https://` address with no password, query or fragment) and, for a private repository, an **Access token**. Tick **Trusted: apply its updates by themselves** only for a repository whose author you trust, then press **Save repository**.
 
 A repository holds `blueprints/<app>/docker-compose.yml` with the app's other files beside it, at most 500 files and 5 MiB, with no link or submodule. It publishes each version as a tag spelled `<app>/<version>-<revision>`, such as `my-app/1.2.3-1`, where the version and the revision use letters, digits and the characters `.`, `_`, `+` and `-`.
 
@@ -98,7 +98,7 @@ A service that carries `vps.route.host` has a public **address**, and its port, 
    <Code code={publishedPort} lang="yaml" />
 
 7. **Plan the data.** Named volumes are in every backup; declare each by name, because a single-app restore cannot reach an anonymous volume. A bind mount outside the apps area makes the backup fail, unless you list the folder under **Backups** > **Destination** > **Other folders to back up** (see [Backups and S3 storage](/en/configuration/backups/) and rule [X17](#x17)). Databases are dumped before each backup, chosen by image name: `postgres` (as the user in `POSTGRES_USER`), `mariadb` and `mysql` (which needs `MARIADB_ROOT_PASSWORD` or `MYSQL_ROOT_PASSWORD`). Other engines, such as MongoDB or SQLite, get no dump: use the app's own export. A backup holds an app that has files for its whole duration: it stops all its services but its database servers, and its address shows a maintenance page, unless its file declares a backup mode, which holds it instead (see [Declare the backup mode and update steps](#declare-the-backup-mode-and-update-steps-optional)).
-8. **Publish, add and check.** Put the file in a git repository, tag the version, save the repository in **Apps** > **Repositories**, add the app in **Apps** > **Add an application**, enter its passwords and keys as settings (they stay out of the file) and press **Deploy application**. Then open the address: its tile is on **Apps** > **Applications** and its status-page card turns green (see [Troubleshooting](#troubleshooting)).
+8. **Publish, add and check.** Put the file in a git repository, tag the version, turn on the [Advanced switch](/en/configuration/), save the repository in **Apps** > **Repositories**, add the app in **Apps** > **Add an application**, enter its passwords and keys as settings (they stay out of the file) and press **Deploy application**. Then open the address: its tile is on **Apps** > **Applications** and its status-page card turns green (see [Troubleshooting](#troubleshooting)).
 
 </Steps>
 
@@ -224,7 +224,7 @@ The `vps.auth.oidc` labels on `app` have Nextcloud's callback `https://nextcloud
 
 ## Check an app with the panel
 
-The **Compose checker** reads a compose file the way Docker Swarm and your server will, before you deploy it. Only administrators see it.
+The **Compose checker** reads a compose file the way Docker Swarm and your server will, before you deploy it. Only administrators see it, and only once the [Advanced switch](/en/configuration/) is on.
 
 1. Open **Apps** > **Compose checker**.
 2. Enter the **App name**, paste the compose file in **Compose file** and select **Check**.
