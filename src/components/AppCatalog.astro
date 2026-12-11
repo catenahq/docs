@@ -1,7 +1,7 @@
 ---
-// The app catalog as cards: logo, name and one line, in the page's language,
-// with each logo notice under the grid. The default slot is shown when the
-// catalog cannot be read or is empty.
+// The app catalog as cards: logo, name and one line, in the page's language.
+// Each logo links to the app project's own website. The default slot is shown
+// when the catalog cannot be read or is empty.
 import { readCatalog, type CatalogApp } from "@catenahq/contracts/catalog/read.mjs";
 import { logoName } from "@catenahq/contracts/catalog/logos.mjs";
 
@@ -10,8 +10,6 @@ interface Props {
 }
 const { locale } = Astro.props;
 const apps: CatalogApp[] | null = await readCatalog();
-const withNotice = (apps ?? []).filter((app) => app.logo?.notice);
-const lead = locale === "fr" ? "Logos :" : "Logos:";
 ---
 
 {!apps || apps.length === 0 ? (
@@ -21,11 +19,13 @@ const lead = locale === "fr" ? "Logos :" : "Logos:";
     <ul class="grid not-content">
       {apps.map((app) => (
         <li id={app.id} class="app">
-          {app.logo ? (
-            <img src={`/catalog-logos/${logoName(app)}`} width="48" height="48" alt="" loading="lazy" />
-          ) : (
-            <span class="initial" aria-hidden="true">{app[locale].display_name.charAt(0)}</span>
-          )}
+          <a class="logo" href={app.upstream_url} title={app[locale].display_name} rel="noopener">
+            {app.logo ? (
+              <img src={`/catalog-logos/${logoName(app)}`} width="48" height="48" alt={app[locale].display_name} loading="lazy" />
+            ) : (
+              <span class="initial" role="img" aria-label={app[locale].display_name}>{app[locale].display_name.charAt(0)}</span>
+            )}
+          </a>
           <div class="text">
             <p class="name">{app[locale].display_name}</p>
             <p class="summary">{app[locale].summary}</p>
@@ -33,14 +33,6 @@ const lead = locale === "fr" ? "Logos :" : "Logos:";
         </li>
       ))}
     </ul>
-    {withNotice.length > 0 && (
-      <p class="notices not-content">
-        {lead}{" "}
-        {withNotice.map((app) => (
-          <span><strong>{app[locale].display_name}</strong>: {app.logo!.notice}{" "}</span>
-        ))}
-      </p>
-    )}
   </>
 )}
 
@@ -64,9 +56,16 @@ const lead = locale === "fr" ? "Logos :" : "Logos:";
   .app:target {
     outline: 2px solid var(--catena-focus);
   }
+  .logo {
+    flex: none;
+    border-radius: 0.5rem;
+  }
+  .logo:focus-visible {
+    outline: 2px solid var(--catena-focus);
+  }
   img,
   .initial {
-    flex: none;
+    display: block;
     width: 3rem;
     height: 3rem;
     border-radius: 0.5rem;
@@ -93,11 +92,6 @@ const lead = locale === "fr" ? "Logos :" : "Logos:";
     margin-top: 0.25rem;
     font-size: var(--sl-text-sm);
     line-height: 1.5;
-    color: var(--catena-surface-fg-muted);
-  }
-  .notices {
-    margin-top: 1.5rem;
-    font-size: var(--sl-text-xs);
     color: var(--catena-surface-fg-muted);
   }
 </style>
