@@ -7,7 +7,7 @@ One account signs in to every application on the server. Accounts live in Keyclo
 
 ## Sign-in requirements
 
-In **Security** > **Sign-in**, the **Sign-in requirements** section has one checkbox, **Require an authenticator app at sign-in, in addition to the password**:
+In **Security** > **Settings**, the **Sign-in requirements** section has one checkbox, **Require an authenticator app at sign-in, in addition to the password**:
 
 | Checkbox | Effect |
 |---|---|
@@ -61,7 +61,7 @@ Password reset and invitations send email. With **No outgoing mail** selected, n
 The top-level console at `auth.yourdomain.com/admin` (the master realm) has its own admin account, separate from the people above.
 
 - At your first sign-in there, Keycloak asks you to set up a one-time code in an authenticator app. It asks for that code at every sign-in after.
-- With **Password and an authenticator app** selected in **Security** > **Sign-in**, every other account holding the admin role in that console, such as a recovery account you created, is asked to set up a one-time code at its next sign-in too. The configuration run that **Save and apply** starts asks for it; an account that already has a code is left alone. The automation account the server uses to configure Keycloak is not a person's account and is not asked.
+- With **Password and an authenticator app** selected in **Security** > **Settings**, every other account holding the admin role in that console, such as a recovery account you created, is asked to set up a one-time code at its next sign-in too. The configuration run that **Save and apply** starts asks for it; an account that already has a code is left alone. The automation account the server uses to configure Keycloak is not a person's account and is not asked.
 - After repeated wrong passwords the account locks for a pause that grows with each failure, up to 15 minutes.
 
 ## Switching off the sign-in service

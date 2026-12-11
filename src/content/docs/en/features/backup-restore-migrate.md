@@ -91,6 +91,36 @@ docker service scale <name>=1
 
 Scaling to zero is the stop, and back to one is the start. An application a restore left stopped has no service until it is started, so `docker service scale` does not start it. You rebuild a whole server from the keyset by following [Restore and migrate](/en/configuration/restore-and-migrate/), which works without the admin panel.
 
+### Remove the admin panel and keep the apps
+
+The panel is one Docker service named `catena-admin`. Your apps, their data, the backup tools and the single sign-on run as separate services and files on the server, so removing the panel leaves them as they are.
+
+1. Keep the recovery keyset outside the server (**Backups** > **Recovery keyset**), and take a last backup:
+
+   ```sh
+   sudo systemctl start catena-backup.service
+   ```
+
+2. Remove the panel:
+
+   ```sh
+   sudo docker service rm catena-admin
+   ```
+
+3. Check that the panel is gone and the apps still run. `catena-admin` is no longer listed, and each app shows all its replicas (for example `1/1`):
+
+   ```sh
+   docker service ls
+   ```
+
+4. If a restore left apps stopped, start them as shown above with `sudo catena-recovery start-apps`.
+
+5. Optional: hand the server's operating system updates back to Debian by running the uninstall from your computer, as described in [Re-run, upgrade and uninstall](/en/installation/#re-run-upgrade-and-uninstall). It does not remove the apps or the panel.
+
+Do not run the install again afterwards: it creates the panel service again.
+
+What keeps running: each app and its data, and the public addresses of your apps. What stops: the panel's address and sign-in, and everything you did from it, such as the Overview, the settings, the schedules, the update buttons, the monitoring alerts and restores from the Restore page. From then on, back up with the commands above, restore with restic or [Restore and migrate](/en/configuration/restore-and-migrate/), and update an app by editing its compose file in its folder and redeploying it with Docker.
+
 ### Restore one app on any machine
 
 You can bring one app back on any machine that has Docker and restic, without Catena. The backup keeps each app in a folder named after it, holding its compose file (`docker-compose.yml`), its settings in `.env` and a note of where the file came from. Its data lives in Docker volumes that carry its name. Before you start, set `RESTIC_REPOSITORY`, `RESTIC_PASSWORD`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` in your shell from the keyset. On the server itself, load them as shown above.

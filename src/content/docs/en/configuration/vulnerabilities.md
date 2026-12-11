@@ -50,20 +50,20 @@ Both are informational and never abort the maintenance. Only a failing backup, b
 Before an application update, the candidate releases are scanned the same way:
 
 - A release that adds a new high or critical vulnerability is never adopted. The engine falls back to a lower clean release, or the update waits.
-- A newer release that removes a high or critical vulnerability from the running one is applied without the usual 7-day waiting period.
+- A newer release that removes a high or critical vulnerability from the running one is applied without the usual waiting period.
 
 The rules for tags, labels and rollback are on the [Updates](/en/configuration/updates/) page.
 
 ## What to do about a finding
 
 1. Open the **Log** to see which side the finding is on: an application image or a host package.
-2. For an application image, a newer release usually removes it. The maintenance applies such a release by itself, without the 7-day wait, unless the application is labelled `vps.auto-update=off`, its tag is not a full version tag, or it was changed outside Catena (see [Apps changed outside Catena](/en/configuration/updates/#apps-changed-outside-catena)). For an application added from a repository, the fix is a newer version of the application, and it stops at the application's update level when you lowered it: beyond that level, the fix is offered, the Log gives the reason, and an administrator confirms it (see [Apps added from a repository](/en/configuration/updates/#apps-added-from-a-repository)). Otherwise open the application's card on **Apps** > **Applications**: "Update to fix." leads to its **Update** tab, where you update it by hand (see [Update an app by hand](/en/configuration/updates/#update-an-app-by-hand)).
+2. For an application image, a newer release usually removes it. The maintenance applies such a release by itself, without the waiting period, unless the application is labelled `vps.auto-update=off`, its tag is not a full version tag, or it was changed outside Catena (see [Apps changed outside Catena](/en/configuration/updates/#apps-changed-outside-catena)). For an application added from a repository, the fix is a newer version of the application, and it stops at the application's update level when you lowered it: beyond that level, the fix is offered, the Log gives the reason, and an administrator confirms it (see [Apps added from a repository](/en/configuration/updates/#apps-added-from-a-repository)). Otherwise open the application's card on **Apps** > **Applications**: "Update to fix." leads to its **Update** tab, where you update it by hand (see [Update an app by hand](/en/configuration/updates/#update-an-app-by-hand)).
 3. For a host package, the automatic security updates apply the fix. If a restart is pending, restart from **Maintenance** > **System packages** > **Restart this server**. **Pending updates** on the same tab lists what is waiting.
 4. If no newer release exists yet, the finding stays until the image is rebuilt upstream. The next image scan reports it as cleared in the Log once it is gone.
 
 ## Security alerts (every edition)
 
-Your server checks the software of every running application and service against a vulnerability database and CISA's list of vulnerabilities attackers are actively exploiting. The server downloads both as data and checks locally: no list of your software leaves it. The check is the **Vulnerability watch** job (see [Schedules](/en/configuration/schedules/)). It runs at most once a day without a paid subscription. A server without one that has never saved its schedules runs it at 1 AM each day.
+Your server checks the software of every running application and service against a vulnerability database and CISA's list of vulnerabilities attackers are actively exploiting. The server downloads both as data and checks locally: no list of your software leaves it. The check is the **Vulnerability watch** job (see [Schedules](/en/configuration/schedules/)). It runs every hour on every edition, and without a paid subscription it never runs more often than that. A server that has never saved its schedules runs it every hour.
 
 The watch alerts on each vulnerability that is:
 
@@ -115,13 +115,18 @@ A second alert, in the row **A scheduled job is late**, is raised when the watch
 The patch is yours to start on every edition. It takes only a vulnerability the page lists for your edition.
 
 1. On **Vulnerabilities**, press **Patch** beside the vulnerability.
-2. Read the page **Patch a vulnerability**. It lists the application services carrying it and what the patch does. A patch moves at most 20 services; the others stay listed for the next one. The server's own infrastructure services are listed apart: its updates move them, so they are not patched from here.
+2. Read the page **Patch a vulnerability**. It lists the application services carrying it and what the patch does. A patch moves at most 20 services; the others stay listed for the next one. Services the patch does not move, such as those that belong to no application deployed on this server, are listed apart.
 3. Tick "I understand that each service listed restarts on its new version, and that a service whose move does not hold goes back to the version it runs now."
 4. Press **Patch `<vulnerability>`**.
 
-The patch moves each service to the oldest version that its update policy allows and that a scan on the server shows free of the vulnerability, even when that version is newer than the usual waiting period (see [Updates](/en/configuration/updates/#waiting-period-and-vulnerability-gate)). Before the move it copies the service's database and data. It then checks that the server is as healthy as before and puts everything back if it is not, the same way every update does. It scans the new image again and starts the watch, so the alert resolves once the vulnerability is gone.
+The patch moves each service to a version that a scan on the server shows free of the vulnerability, even when that version is newer than the usual waiting period (see [Updates](/en/configuration/updates/#waiting-period-and-vulnerability-gate)):
 
-A service kept off the automatic updates is moved too when you confirm, with its data copied first; its label stays as it is. The patch never moves a service to a version outside its update policy: when only a newer version is free of the vulnerability, nothing moves and the page names that version, so you can widen the service's `vps.auto-update` label (see the [label reference](/en/configure-apps/#updates)) and patch again.
+- An application added from a repository moves to the newest version of its repository that is free of it, at most one major version ahead.
+- Any other service, including Catena's own services (the database, the proxy, sign-in, the sign-in gates and the tunnel), moves to the oldest version its update policy allows that is free of it.
+
+Before each move, the patch copies the service's database and data. It then checks that the server is as healthy as before and puts everything back if it is not, the same way every update does. It scans the new image again and starts the watch, so the alert resolves once the vulnerability is gone.
+
+A service kept off the automatic updates is moved too when you confirm, with its data copied first; its label stays as it is. A patch of one of Catena's own services holds every other update and patch until it ends. The patch never moves a service to a version outside its update policy: when only a newer version is free of the vulnerability, nothing moves and the page names that version. For an application service, you can then widen its `vps.auto-update` label (see the [label reference](/en/configure-apps/#updates)) and patch again. For one of Catena's own services, one alert names that version.
 
 A scan finds what the scanner can identify. Code that an application's authors copied into it can escape the scan, and so escapes this check.
 
@@ -133,7 +138,7 @@ The patch continues on the server if you close the page. **Last patch** on the *
 | Moved from `<a>` to `<b>`, but the scan after the move still finds the vulnerability, or could not be made: not verified. | The service stays on the new version and the scanner still finds the vulnerability. | Check the reason shown, then watch for a later release. |
 | The move did not hold and was rolled back; the version is not offered again. | The health check failed and the service is back on its previous version with its data. | Read the reason shown. |
 | The move could not be rolled back cleanly and needs attention. | The rollback did not finish. | Check the **Log** tab and the server's update log. |
-| Not moved: no version its update policy allows is free of the vulnerability. `<version>`, past that policy, is. | Only a newer version is free of it. | Change the service's `vps.auto-update` label, then patch again. |
+| Not moved: no version its update policy allows is free of the vulnerability. `<version>`, past that policy, is. | Only a newer version is free of it. | For an application service, change its `vps.auto-update` label, then patch again. For one of Catena's own services, the alert names the version. |
 | Not moved: no published version newer than `<a>` that was scanned is free of the vulnerability yet, or every version free of it brings a new high or critical one. | Upstream has no usable fix yet. | Wait for a new release; the alert stays. |
 | Not moved: a scan of the image it runs does not find the vulnerability. | The findings were out of date. | Press **Check now**. |
 | Not moved: its label keeps it off the automatic updates. | The automatic patch never moves such a service. | Patch it from this page. |
@@ -144,8 +149,8 @@ The patch continues on the server if you close the page. **Last patch** on the *
 
 On **Security** > **Vulnerabilities**, the **Patch exploited vulnerabilities automatically** checkbox chooses what the server does about an exploited vulnerability. Press **Save** after you change it:
 
-- Unticked (the default): a person confirms each patch.
-- Ticked: each time the watch finds a vulnerability CISA lists as exploited in an application service, the server patches that service as a confirmed patch would, with the same copy, health check and rollback.
+- Unticked (the default): a person confirms each patch, from this page, on every edition.
+- Ticked: each time the watch finds a vulnerability CISA lists as exploited in an application service or in one of Catena's own services, the server patches that service as a confirmed patch would, with the same copy, health check and rollback.
 
 The automatic patch never moves a service kept off the automatic updates, and it waits while updates are paused. It asks about one service and vulnerability at most once a day, so a version published later is still taken. It needs Catena Pro, which automates the patch you start yourself on every edition: the setting can be saved without it, and nothing is patched until the subscription includes it. **Last patch** says "Started by the automatic patch" for its runs.
 

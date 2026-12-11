@@ -3,6 +3,8 @@ title: "Vue d'ensemble de la configuration"
 description: "Où se trouve chaque réglage dans le panneau d'administration, comment fonctionne un enregistrement et dans quel ordre un nouveau serveur se configure."
 ---
 
+import { Steps } from "@astrojs/starlight/components";
+
 Un serveur fraîchement installé ne demande que la façon de l'atteindre. Vous réglez ensuite le domaine, Cloudflare, les sauvegardes, le courriel, le réseau privé et le reste dans le panneau d'administration, dans l'onglet qui contient chacun d'eux.
 
 ## Où se trouvent les réglages
@@ -25,7 +27,6 @@ Chaque réglage se trouve dans l'onglet de ce qu'il gouverne :
 | **Paramètres du serveur** > **Domaine** | Le jeton Cloudflare et le domaine, les sous-domaines des applications d'infrastructure, les autres domaines, le redémarrage du tunnel |
 | **Paramètres du serveur** > **Courriel** | Le courriel sortant |
 | **Paramètres du serveur** > **Heure et langue** | Le fuseau horaire et les paramètres régionaux |
-| **Paramètres du serveur** > **Partage de stockage** | Le compte du partage de stockage de masse |
 | **Paramètres du serveur** > **Mises à jour et configuration** | La version du panneau de contrôle, la configuration du serveur et leurs horaires |
 | **Paramètres du serveur** > **Abonnement et soutien** | La clé d'abonnement, les rapports d'erreurs au soutien de Catena |
 | **Sécurité** > **Connexion** | L'exigence de connexion |
@@ -55,12 +56,17 @@ Chaque réglage se trouve dans l'onglet de ce qu'il gouverne :
 - Une valeur que la section ne peut pas accepter est refusée en bloc : "Rien n'a été enregistré. Corrigez les champs signalés ci-dessous."
 - Les sections qui se terminent par **Enregistrer et appliquer** (Sous-domaines des applications d'infrastructure, Courriel sortant, Exigences de connexion, Fuseau horaire et paramètres régionaux) appliquent aussitôt les paramètres enregistrés. La note sous le bouton indique : "L'enregistrement applique ces réglages immédiatement : les services qui les utilisent redémarrent et sont brièvement indisponibles." Le déroulement s'affiche dans la section enregistrée.
 - Les autres sections ont leur propre action : **Appliquer** pour **Domaine**, la jonction pour **Tunnel d'accès administrateur**, et un simple **Enregistrer** pour le reste. Les valeurs de sauvegarde sont lues par la sauvegarde elle-même et n'exigent aucun redémarrage.
-- Si le serveur applique déjà ses paramètres, la section l'indique : "Enregistré. Le serveur applique déjà ses paramètres, et appliquera ce changement dès que cette opération sera terminée. Le déroulement s'affiche ci-dessous." Le serveur applique les valeurs enregistrées lors d'une exécution de plus, juste après celle en cours; il n'y a rien à refaire.
-- Si l'application ne peut ni démarrer ni être mise en file, la section l'indique : "Enregistré, mais l'application n'a pas démarré, sans doute parce que le serveur applique déjà ses paramètres. Appliquez les paramètres enregistrés dans Paramètres du serveur, sous Mises à jour et configuration, une fois cette opération terminée." Appuyez sur **Appliquer les paramètres enregistrés** dans **Paramètres du serveur** > **Mises à jour et configuration** une fois l'autre opération terminée pour appliquer les valeurs enregistrées. Voir [Paramètres du serveur](/fr/configuration/server/).
+:::note[Quand le serveur applique déjà ses paramètres]
+Si le serveur applique déjà ses paramètres, la section l'indique : "Enregistré. Le serveur applique déjà ses paramètres, et appliquera ce changement dès que cette opération sera terminée. Le déroulement s'affiche ci-dessous." Le serveur applique les valeurs enregistrées lors d'une exécution de plus, juste après celle en cours; il n'y a rien à refaire.
+
+Si l'application ne peut ni démarrer ni être mise en file, la section l'indique : "Enregistré, mais l'application n'a pas démarré, sans doute parce que le serveur applique déjà ses paramètres. Appliquez les paramètres enregistrés dans Paramètres du serveur, sous Mises à jour et configuration, une fois cette opération terminée." Appuyez sur **Appliquer les paramètres enregistrés** dans **Paramètres du serveur** > **Mises à jour et configuration** une fois l'autre opération terminée pour appliquer les valeurs enregistrées. Voir [Paramètres du serveur](/fr/configuration/server/).
+:::
 
 ## Ordre de la première configuration
 
 L'ordre ci-dessous évite les impasses : chaque étape s'appuie sur les précédentes. Le domaine, les sauvegardes, l'horaire des sauvegardes et la trousse de reprise après sinistre sont les étapes obligatoires.
+
+<Steps>
 
 1. [Abonnement](/fr/configuration/subscription/), si vous avez acheté une clé Catena Pro ou Catena Business. Enregistrer la clé en premier permet aux étapes suivantes d'utiliser ce qu'elle débloque, comme les horaires plus fréquents et les domaines supplémentaires.
 2. [Domaine et Cloudflare](/fr/configuration/domain/) : le jeton d'API Cloudflare, le domaine, puis **Appliquer**. Tant que vous ne l'avez pas faite, le serveur fonctionne sans adresses publiques.
@@ -71,6 +77,8 @@ L'ordre ci-dessous évite les impasses : chaque étape s'appuie sur les précéd
 7. [Alertes](/fr/configuration/alerts/) : l'adresse du signal de vie hors site et les canaux de notification.
 8. [Connexion et personnes](/fr/configuration/sign-in-and-people/) : l'exigence du deuxième facteur et les comptes.
 9. [Paramètres du serveur](/fr/configuration/server/) : fuseau horaire, paramètres régionaux et application manuelle des paramètres enregistrés.
+
+</Steps>
 
 ## Autres pages de configuration
 

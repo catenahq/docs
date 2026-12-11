@@ -29,7 +29,7 @@ The **Monitoring** card of the **Overview** counts what is up and down as the se
 
 **Other signals.** The panel shows tiles for monitoring status and exposed ports, a bell in the top bar that lists missing backups, pending restarts and the other open alerts, and an **Overview** with active alerts and jobs that have not yet reported. Antivirus watch and mail delivery canaries run as timers.
 
-**Healthchecks.** A new server does not install it. It stays in the catalog as an ordinary application that you install, update and remove like any other, with its own sign-in. A server that already runs it keeps it running as an ordinary application: Catena no longer pings it, reads it or signs in to it, so the checks Catena made in it stop receiving pings and Healthchecks emails each one once as down. Keep it, or open its page in **Apps**, choose **Take down application**, then **Delete application and data**.
+**Healthchecks.** A new server does not install it. It stays in the catalog as an ordinary application that you install, update and remove like any other, with its own sign-in. A server that already runs it keeps it running as an ordinary application: Catena no longer pings it, reads it or signs in to it, so the checks Catena made in it stop receiving pings and Healthchecks emails each one once as down. Keep it, or open its page in **Apps**, choose **Stop application**, then **Delete application and data**.
 
 ## What each edition adds
 
