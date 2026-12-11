@@ -10,7 +10,7 @@ Des copies chiffrées de toutes les données des applications et de la configura
 - **Stockage et chiffrement.** restic chiffre sur le serveur avant tout envoi. Le dépôt est une seule adresse, de la forme `s3:https://<point-d-acces>/<seau>`, que vous saisissez dans **Sauvegardes** > **Destination** avec ses deux clés S3. Le serveur y génère le mot de passe de sauvegarde, sous **Mot de passe de sauvegarde**, l'affiche une seule fois et ne le conserve nulle part ailleurs : enregistrez-le dans un gestionnaire de mots de passe. Vous pouvez le vérifier contre le dépôt ou le changer, ce qui ré-encode le dépôt.
 - **Contenu.** Les données et volumes des applications, la configuration du serveur (dont `/etc/catena/config.json`) et la piste d'audit. Vous déclarez les dossiers supplémentaires dans **Autres dossiers à sauvegarder**, comme un disque que vous attachez pour les fichiers d'une application (voir [Garder les fichiers d'une application sur un disque que vous attachez](/fr/configuration/backups/#garder-les-fichiers-dune-application-sur-un-disque-que-vous-attachez)); un conteneur qui monte un chemin hors de l'ensemble sauvegardé fait échouer l'exécution plutôt que d'être ignoré en silence.
 - **Bases de données.** Avant chaque instantané, chaque serveur de bases de données PostgreSQL, MariaDB, MySQL et MongoDB en marche est exporté, et chaque fichier de base de données qu'une application déclare est copié en entier. Chaque export et chaque copie sont vérifiés complets avant que la sauvegarde compte : un export ou une vérification qui échoue fait échouer la sauvegarde et nomme l'application dans l'alerte (voir [Ce que contient une sauvegarde](/fr/configuration/backups/#ce-que-contient-une-sauvegarde)).
-- **Applications en marche.** Pendant la sauvegarde, les applications qui ont des fichiers sont brièvement indisponibles : tous leurs services, sauf leurs serveurs de bases de données, sont arrêtés pendant toute la sauvegarde, et une application qui déclare un mode de sauvegarde est mise en pause ainsi à la place. Les applications qui n'ont qu'une base de données restent en marche. La sauvegarde échoue sans garder de copie quand quelque chose hors d'une application arrêtée écrit ses fichiers, ou quand une application démarre pendant celle-ci. La carte **Sauvegarde** de la **Vue d'ensemble** nomme les applications arrêtées ou mises en pause.
+- **Applications en marche.** Chaque application en marche qui a des fichiers est retenue pendant toute la sauvegarde : tous ses services, sauf ses serveurs de bases de données, sont arrêtés et son adresse affiche une page de maintenance, ou elle est placée dans le mode de sauvegarde que son entrée déclare. Les applications qui n'ont qu'une base de données restent en marche. La sauvegarde prend un seul instantané et échoue, sans garder de copie, quand quelque chose hors d'une application retenue écrit ses fichiers ou quand une application démarre pendant celle-ci. Les événements de maintenance de la sauvegarde nomment chaque application retenue et le temps qu'elle est restée retenue.
 - **Rétention.** Par défaut : 24 horaires, 7 quotidiens, 4 hebdomadaires et 6 mensuels, que vous pouvez modifier dans **Sauvegardes** > **Horaire et conservation**. Les sauvegardes au-delà de ces nombres sont supprimées une fois par jour, et avant chaque copie hors site. D'ici là, chaque sauvegarde reste affichée et restaurable.
 - **Cadence.** **Sauvegarder maintenant** est toujours offert dans l'en-tête des onglets de **Sauvegardes**. Un horaire de sauvegarde (le dimanche à 3 h par défaut) reste désactivé jusqu'à ce que vous l'activiez. Sans abonnement payant, il s'exécute au plus une fois par semaine, le jour et à l'heure de votre choix; Catena Pro et Catena Business ajoutent les cadences quotidiennes et personnalisées. Chaque exécution est signalée aux alertes du tableau de bord : quand une sauvegarde échoue, vous êtes averti dans la ligne **Une sauvegarde échoue**, et quand une sauvegarde ne s'exécute pas, dans la ligne **Une tâche planifiée est en retard**, une fois ces lignes cochées (voir [Alertes](/fr/configuration/alerts/)).
 - **Consultation.** Vous pouvez parcourir les sauvegardes en lecture seule et créer un fichier de la dernière depuis **Restauration** > **Sauvegardes de ce serveur**, sans restauration.
@@ -35,7 +35,7 @@ Communauté offre les sauvegardes manuelles, une sauvegarde planifiée au plus u
 
 - Il vous faut un dépôt compatible S3, et si vous perdez le mot de passe de sauvegarde, les sauvegardes deviennent illisibles.
 - Restaurer une application ne ramène pas en arrière les réglages du serveur.
-- Une sauvegarde ramène la base de données d'une application et ses fichiers au moment de cette sauvegarde, parce qu'une application qui a des fichiers est arrêtée pendant la sauvegarde.
+- Une sauvegarde ramène la base de données d'une application et ses fichiers au moment de cette sauvegarde, parce qu'une application qui a des fichiers est retenue pendant la sauvegarde.
 
 ## Configuration
 
@@ -90,6 +90,36 @@ docker service scale <nom>=1
 ```
 
 Passer à zéro, c'est l'arrêt; revenir à un, c'est le démarrage. Une application qu'une restauration a laissée à l'arrêt n'a aucun service tant qu'elle n'est pas démarrée : `docker service scale` ne la démarre donc pas. Vous reconstruisez un serveur entier à partir de la trousse en suivant [Restauration et migration](/fr/configuration/restore-and-migrate/), ce qui fonctionne sans le panneau d'administration.
+
+### Retirer le panneau d'administration et garder les applications
+
+Le panneau est un service Docker nommé `catena-admin`. Vos applications, leurs données, les outils de sauvegarde et l'authentification unique tournent comme des services et des fichiers distincts sur le serveur : retirer le panneau les laisse tels quels.
+
+1. Gardez la trousse de reprise hors du serveur (**Sauvegardes** > **Trousse de reprise**) et faites une dernière sauvegarde :
+
+   ```sh
+   sudo systemctl start catena-backup.service
+   ```
+
+2. Retirez le panneau :
+
+   ```sh
+   sudo docker service rm catena-admin
+   ```
+
+3. Vérifiez que le panneau a disparu et que les applications tournent toujours. `catena-admin` n'est plus listé, et chaque application affiche tous ses réplicas (par exemple `1/1`) :
+
+   ```sh
+   docker service ls
+   ```
+
+4. Si une restauration a laissé des applications à l'arrêt, démarrez-les comme montré plus haut avec `sudo catena-recovery start-apps`.
+
+5. Facultatif : rendez les mises à jour du système d'exploitation du serveur à Debian en lançant la désinstallation depuis votre ordinateur, comme décrit dans [Relancer, mettre à niveau et désinstaller](/fr/installation/#relancer-mettre-à-niveau-et-désinstaller). Elle ne retire ni les applications ni le panneau.
+
+Ne relancez pas l'installation ensuite : elle recrée le service du panneau.
+
+Ce qui continue de tourner : chaque application et ses données, et les adresses publiques de vos applications. Ce qui s'arrête : l'adresse et la connexion du panneau, et tout ce que vous faisiez depuis lui, comme la Vue d'ensemble, les réglages, les horaires, les boutons de mise à jour, les alertes de surveillance et les restaurations de la page Restauration. À partir de là, sauvegardez avec les commandes ci-dessus, restaurez avec restic ou avec [Restauration et migration](/fr/configuration/restore-and-migrate/), et mettez une application à jour en modifiant son fichier compose dans son dossier puis en la redéployant avec Docker.
 
 ### Restaurer une application sur n'importe quelle machine
 

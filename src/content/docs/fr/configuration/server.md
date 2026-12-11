@@ -1,6 +1,6 @@
 ---
 title: "Paramètres du serveur"
-description: "Fuseau horaire et paramètres régionaux, compte du partage de stockage de masse, application des paramètres enregistrés au serveur et emplacement de la trousse de reprise après sinistre."
+description: "Fuseau horaire et paramètres régionaux, application des paramètres enregistrés au serveur et emplacement de la trousse de reprise après sinistre."
 ---
 
 ## Fuseau horaire et paramètres régionaux
@@ -13,15 +13,6 @@ description: "Fuseau horaire et paramètres régionaux, compte du partage de sto
 | **Paramètres régionaux** | Par défaut `en_CA.UTF-8`. Options : Anglais (Canada), Français (Canada), Anglais (États-Unis), Anglais (Royaume-Uni), Français (France), Allemand (Allemagne), Espagnol (Espagne), Italien (Italie), Néerlandais (Pays-Bas), Portugais (Brésil), Neutre (C). |
 
 La section se termine par **Enregistrer et appliquer**. Un nom qui n'est pas un fuseau horaire est refusé : "Un nom de fuseau horaire, par exemple America/Toronto." Les horaires suivent le fuseau horaire du serveur : un changement ici décale l'heure à laquelle ils s'exécutent. Voir [Horaires](/fr/configuration/schedules/).
-
-## Partage de stockage de masse
-
-**Paramètres du serveur** > **Partage de stockage**, dans **Partage de stockage de masse (Windows/CIFS)**, concerne un serveur que vous configurez à l'installation pour monter un partage de stockage de masse depuis un NAS en CIFS, le protocole de partage de fichiers de Windows. Il contient le compte qui ouvre le partage :
-
-- **Nom d'utilisateur du stockage de masse (partage Windows)**
-- **Mot de passe du stockage de masse (partage Windows)**
-
-Un partage monté en NFS n'en demande aucun, et un serveur sans partage laisse les deux champs vides. Le montage lui-même fait partie de l'installation du serveur : un changement ici prend effet lorsque vous appliquez de nouveau l'installation (`uvx catena-installer install --inventory <nom>`, sans danger à relancer). La section a un simple **Enregistrer**; rien ne redémarre. Le mot de passe est stocké et jamais réaffiché.
 
 ## Configuration du serveur
 

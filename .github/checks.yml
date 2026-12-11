@@ -2,6 +2,6 @@ gates:
   duplication: true
 checks:
   site:
-    tools: {node: 26.13.1}
-    siblings: {contracts: {}}
+    tools: {node: 26.13.1, uv: 0.13.9}
+    siblings: {contracts: {}, catena-templates: {}}
 scan: {}

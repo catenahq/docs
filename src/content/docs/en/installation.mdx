@@ -3,6 +3,8 @@ title: "Installation"
 description: "How to install Catena on a fresh server from Windows, macOS or Linux, the first sign-in, and the installer messages that need attention."
 ---
 
+import { Steps, TabItem, Tabs } from "@astrojs/starlight/components";
+
 You install Catena from your admin computer with a small tool, `catena-installer`, that reaches the server over SSH. The installer asks only how to reach the server and your admin email and name. You set the domain, Cloudflare, backups, email and the private network afterwards in the panel (see [Configuration overview](/en/configuration/)).
 
 ## Requirements
@@ -38,41 +40,56 @@ None of these is needed at install time.
 
 Install uv once per admin computer. More options are in the [uv documentation](https://docs.astral.sh/uv/).
 
-Linux and macOS:
+<Tabs>
+  <TabItem label="Linux and macOS">
 
 ```sh
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-Windows (PowerShell):
+  </TabItem>
+  <TabItem label="Windows (PowerShell)">
 
 ```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
+  </TabItem>
+</Tabs>
+
 Open a new terminal window afterwards so that `uv` and `uvx` are found.
 
 ## Run the installer
 
-```sh
-uvx catena-installer
-```
+<Steps>
 
-The command serves a page on your admin computer and opens it in your browser, at `http://127.0.0.1:8765/`. The page is in English or French depending on the browser language; the console output is English only. If you close the browser tab, nothing changes; if you close the terminal window, the install and the panel forward stop.
+1. Run the installer:
 
-Each server has an inventory, a folder holding its non-secret settings. The **Inventory** tab lists the inventories and creates one (lower-case letters, digits, dashes and underscores, for example `prod`). The **Installation** tab then asks for:
+   ```sh
+   uvx catena-installer
+   ```
 
-| Field | Meaning |
-|---|---|
-| **Host public IP** | The server's public IPv4 address, as given by the provider. |
-| **Host private SSH address** | Optional. **Install over a private IP** replaces the public IP for SSH only, for example a tailnet address when port 22 is not reachable from the public IP. |
-| **Host SSH port** | The port SSH answers on, usually 22. |
-| **Host initial user** | The login the provider gave, such as `root`, `debian` or `ubuntu`. |
-| **Host initial user's password** | Optional. Needed only when the server does not accept the SSH key yet: the install uses it once to add the key. It is kept in memory only and never written to disk. |
-| **Admin email** | The panel login. |
-| **Admin first name** | Shown in the sign-in service. You can change it there later. |
-| **Admin last name** | Shown in the sign-in service. You can change it there later. |
-| **SSH key file** | The private key (its `.pub` file must sit next to it). The box **Create this SSH key pair now** creates a missing pair. |
+   The command serves a page on your admin computer and opens it in your browser, at `http://127.0.0.1:8765/`. The page is in English or French depending on the browser language; the console output is English only. If you close the browser tab, nothing changes; if you close the terminal window, the install and the panel forward stop.
+
+2. Open the **Inventory** tab and create the inventory of your server. Each server has an inventory, a folder holding its non-secret settings. The tab lists the inventories and creates one (lower-case letters, digits, dashes and underscores, for example `prod`).
+
+3. Open the **Installation** tab and fill in:
+
+   | Field | Meaning |
+   |---|---|
+   | **Host public IP** | The server's public IPv4 address, as given by the provider. |
+   | **Host private SSH address** | Optional. **Install over a private IP** replaces the public IP for SSH only, for example a tailnet address when port 22 is not reachable from the public IP. |
+   | **Host SSH port** | The port SSH answers on, usually 22. |
+   | **Host initial user** | The login the provider gave, such as `root`, `debian` or `ubuntu`. |
+   | **Host initial user's password** | Optional. Needed only when the server does not accept the SSH key yet: the install uses it once to add the key. It is kept in memory only and never written to disk. |
+   | **Admin email** | The panel login. |
+   | **Admin first name** | Shown in the sign-in service. You can change it there later. |
+   | **Admin last name** | Shown in the sign-in service. You can change it there later. |
+   | **SSH key file** | The private key (its `.pub` file must sit next to it). The box **Create this SSH key pair now** creates a missing pair. |
+
+4. Press **Verify configuration and start installation**. It first runs the checks listed under [Pre-checks](#pre-checks), then the install (see [The install](#the-install)).
+
+</Steps>
 
 The initial user can no longer sign in over SSH once Catena is installed. The installer creates a new user, `ops`, to administer the server.
 
