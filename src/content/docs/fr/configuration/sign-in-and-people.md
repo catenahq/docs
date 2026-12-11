@@ -7,7 +7,7 @@ Un seul compte ouvre toutes les applications du serveur. Les comptes vivent dans
 
 ## Exigences de connexion
 
-Dans **Sécurité** > **Connexion**, la section **Exigences de connexion** contient une case, **Exiger une application d'authentification à la connexion, en plus du mot de passe** :
+Dans **Sécurité** > **Réglages**, la section **Exigences de connexion** contient une case, **Exiger une application d'authentification à la connexion, en plus du mot de passe** :
 
 | Case | Effet |
 |---|---|
@@ -61,7 +61,7 @@ La réinitialisation de mot de passe et les invitations envoient du courriel. Av
 La console de premier niveau à `auth.yourdomain.com/admin` (le domaine de sécurité master) a son propre compte administrateur, distinct des personnes ci-dessus.
 
 - À votre première connexion, Keycloak vous demande de configurer un code à usage unique dans une application d'authentification. Il vous le demande ensuite à chaque connexion.
-- Avec **Mot de passe et application d'authentification** choisi dans **Sécurité** > **Connexion**, tout autre compte qui détient le rôle d'administrateur dans cette console, comme un compte de secours que vous avez créé, doit lui aussi configurer un code à usage unique à sa prochaine connexion. La configuration que lance **Enregistrer et appliquer** le lui demande; un compte qui a déjà un code est laissé tel quel. Le compte d'automatisation que le serveur utilise pour configurer Keycloak n'est pas le compte d'une personne et n'est pas sollicité.
+- Avec **Mot de passe et application d'authentification** choisi dans **Sécurité** > **Réglages**, tout autre compte qui détient le rôle d'administrateur dans cette console, comme un compte de secours que vous avez créé, doit lui aussi configurer un code à usage unique à sa prochaine connexion. La configuration que lance **Enregistrer et appliquer** le lui demande; un compte qui a déjà un code est laissé tel quel. Le compte d'automatisation que le serveur utilise pour configurer Keycloak n'est pas le compte d'une personne et n'est pas sollicité.
 - Après plusieurs mots de passe erronés, le compte est verrouillé pour une pause qui s'allonge à chaque échec, jusqu'à 15 minutes.
 
 ## Désactiver le service de connexion
@@ -72,11 +72,11 @@ Si vous désactivez le domaine de sécurité `vps` dans Keycloak, il reste désa
 
 Le nom de la page de connexion suit le domaine du serveur : après un [changement de domaine](/fr/configuration/domain/), il prend le nouveau domaine. Un nom que vous avez défini vous-même dans les paramètres du domaine de sécurité reste.
 
-## Personnes (Catena Pro)
+## Personnes
 
-**Personnes**, dans le menu, gère les comptes et les groupes depuis le panneau d'administration. Les éditions sont comparées sur [catena.run](https://catena.run/fr/#pricing).
+**Personnes**, dans le menu, liste les comptes et les groupes du serveur dans toutes les éditions : **Groupes**, avec les applications que chacun ouvre, et **Personnes**, avec le nom d'utilisateur, le courriel et la mention "désactivé" pour les comptes désactivés. Sans Catena Pro, la page se contente de lister, et son lien **Modifier les utilisateurs et les groupes dans Keycloak** ouvre la console du service de connexion (voir [Gérer les personnes dans Keycloak](#gérer-les-personnes-dans-keycloak-toutes-les-éditions)).
 
-Il affiche **Groupes**, avec les applications que chacun ouvre, et **Personnes**, avec le nom d'utilisateur, le courriel et la mention "désactivé" pour les comptes désactivés. Il permet d'inviter des personnes, de créer, renommer et supprimer des groupes, d'y ajouter des personnes et de désactiver des comptes.
+Avec Catena Pro ou Business, vous gérez les comptes et les groupes depuis le panneau d'administration : inviter des personnes, créer, renommer et supprimer des groupes, y ajouter des personnes et désactiver des comptes. Le lien **Configuration avancée des accès** ouvre la même console. Les éditions sont comparées sur [catena.run](https://catena.run/fr/#pricing).
 
 **Inviter une personne** demande une adresse courriel, un prénom, un nom et un groupe, et pour un client l'accès aux applications à donner. La personne reçoit un courriel du service de connexion avec un lien pour confirmer l'adresse et choisir un mot de passe; le lien fonctionne pendant 3 jours. **Envoyer un lien de mot de passe**, sur la ligne de la personne, en envoie un nouveau. Les invitations exigent un [Courriel sortant](/fr/configuration/email/).
 

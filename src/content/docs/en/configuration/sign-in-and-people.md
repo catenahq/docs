@@ -7,7 +7,7 @@ One account signs in to every application on the server. Accounts live in Keyclo
 
 ## Sign-in requirements
 
-In **Security** > **Sign-in**, the **Sign-in requirements** section has one checkbox, **Require an authenticator app at sign-in, in addition to the password**:
+In **Security** > **Settings**, the **Sign-in requirements** section has one checkbox, **Require an authenticator app at sign-in, in addition to the password**:
 
 | Checkbox | Effect |
 |---|---|
@@ -61,7 +61,7 @@ Password reset and invitations send email. With **No outgoing mail** selected, n
 The top-level console at `auth.yourdomain.com/admin` (the master realm) has its own admin account, separate from the people above.
 
 - At your first sign-in there, Keycloak asks you to set up a one-time code in an authenticator app. It asks for that code at every sign-in after.
-- With **Password and an authenticator app** selected in **Security** > **Sign-in**, every other account holding the admin role in that console, such as a recovery account you created, is asked to set up a one-time code at its next sign-in too. The configuration run that **Save and apply** starts asks for it; an account that already has a code is left alone. The automation account the server uses to configure Keycloak is not a person's account and is not asked.
+- With **Password and an authenticator app** selected in **Security** > **Settings**, every other account holding the admin role in that console, such as a recovery account you created, is asked to set up a one-time code at its next sign-in too. The configuration run that **Save and apply** starts asks for it; an account that already has a code is left alone. The automation account the server uses to configure Keycloak is not a person's account and is not asked.
 - After repeated wrong passwords the account locks for a pause that grows with each failure, up to 15 minutes.
 
 ## Switching off the sign-in service
@@ -72,11 +72,11 @@ If you switch the `vps` realm off in Keycloak, it stays off. Updates and configu
 
 The name on the sign-in page follows the server's domain: after a [domain change](/en/configuration/domain/) it takes the new domain. A name you set yourself in the realm settings stays.
 
-## People (Catena Pro)
+## People
 
-**People** in the menu manages accounts and groups from the admin panel. The editions are compared at [catena.run](https://catena.run/en/#pricing).
+**People** in the menu lists the server's accounts and groups on every edition: **Groups**, with the applications each one opens, and **People**, with username, email and a "disabled" marker for disabled accounts. Without Catena Pro the page only lists, and its link **Edit users and groups in Keycloak** opens the sign-in service's console (see [Manage people in Keycloak](#manage-people-in-keycloak-every-edition)).
 
-It shows **Groups**, with the applications each one opens, and **People**, with username, email and a "disabled" marker for disabled accounts. It can invite people, create, rename and delete groups, add people to groups and disable accounts.
+With Catena Pro or Business, you manage accounts and groups from the admin panel: invite people, create, rename and delete groups, add people to groups and disable accounts. The link **Advanced access configuration** opens the same console. The editions are compared at [catena.run](https://catena.run/en/#pricing).
 
 **Invite a person** takes an email address, a first name, a last name and a group, and for a client the app access to give. The person gets an email from the sign-in service with a link to confirm the address and choose a password; the link works for 3 days. **Email a password link**, on the person's row, sends a new one. Invitations need [Outgoing email](/en/configuration/email/).
 
