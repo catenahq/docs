@@ -7,16 +7,16 @@ Un seul compte ouvre toutes les applications du serveur. Les comptes vivent dans
 
 ## Exigences de connexion
 
-Dans **Paramètres** > **Exigences de connexion**, **Ce qu'exige la connexion** propose :
+Dans **Sécurité** > **Connexion**, la section **Exigences de connexion** contient une case, **Exiger une application d'authentification à la connexion, en plus du mot de passe** :
 
-| Option | Effet |
+| Case | Effet |
 |---|---|
-| **Mot de passe seulement** | La valeur par défaut. |
-| **Mot de passe et application d'authentification** | Chaque compte doit configurer une application d'authentification. |
+| Décochée | La valeur par défaut : le mot de passe seul ouvre une session. |
+| Cochée | Chaque compte doit configurer une application d'authentification. |
 
 Le réglage s'applique à tous les comptes, y compris ceux qui existent déjà : chaque personne doit configurer une application d'authentification à sa prochaine connexion, sans possibilité de reporter. Il couvre aussi les administrateurs de la console propre à Keycloak, décrite plus bas. La section se termine par **Enregistrer et appliquer**; le service de connexion redémarre brièvement.
 
-Tant que le réglage est sur **Mot de passe seulement**, un avis en haut de chaque page d'administration recommande l'application d'authentification. **Fermer** le masque définitivement, et choisir **Mot de passe et application d'authentification** le masque aussi.
+Tant que la case est décochée, la cloche de la barre du haut de chaque page d'administration liste une recommandation d'utiliser l'application d'authentification. Son bouton **Fermer** la masque définitivement, et cocher **Exiger une application d'authentification à la connexion, en plus du mot de passe** le masque aussi.
 
 À chaque configuration, le domaine de sécurité maintient aussi ces règles : l'inscription libre est désactivée, le courriel sert d'identifiant, les courriels en double sont refusés, les noms d'utilisateur ne sont pas modifiables et la protection contre les attaques par force brute est active. Le refus d'un compte hors des groupes d'une application n'est pas une connexion échouée pour cette protection (voir [Groupes](#groupes)).
 
@@ -61,20 +61,20 @@ La réinitialisation de mot de passe et les invitations envoient du courriel. Av
 La console de premier niveau à `auth.yourdomain.com/admin` (le domaine de sécurité master) a son propre compte administrateur, distinct des personnes ci-dessus.
 
 - À votre première connexion, Keycloak vous demande de configurer un code à usage unique dans une application d'authentification. Il vous le demande ensuite à chaque connexion.
-- Avec **Mot de passe et application d'authentification** choisi dans les Paramètres, tout autre compte qui détient le rôle d'administrateur dans cette console, comme un compte de secours que vous avez créé, doit lui aussi configurer un code à usage unique à sa prochaine connexion. La configuration que lance **Enregistrer et appliquer** le lui demande; un compte qui a déjà un code est laissé tel quel. Le compte d'automatisation que le serveur utilise pour configurer Keycloak n'est pas le compte d'une personne et n'est pas sollicité.
+- Avec **Mot de passe et application d'authentification** choisi dans **Sécurité** > **Connexion**, tout autre compte qui détient le rôle d'administrateur dans cette console, comme un compte de secours que vous avez créé, doit lui aussi configurer un code à usage unique à sa prochaine connexion. La configuration que lance **Enregistrer et appliquer** le lui demande; un compte qui a déjà un code est laissé tel quel. Le compte d'automatisation que le serveur utilise pour configurer Keycloak n'est pas le compte d'une personne et n'est pas sollicité.
 - Après plusieurs mots de passe erronés, le compte est verrouillé pour une pause qui s'allonge à chaque échec, jusqu'à 15 minutes.
 
 ## Désactiver le service de connexion
 
-Si vous désactivez le domaine de sécurité `vps` dans Keycloak, il reste désactivé. Les mises à jour et les configurations ne le réactivent jamais, et les applications qui se connectent par lui apparaissent en attente dans l'onglet **Applications** jusqu'à ce que vous le réactiviez.
+Si vous désactivez le domaine de sécurité `vps` dans Keycloak, il reste désactivé. Les mises à jour et les configurations ne le réactivent jamais, et les applications qui se connectent par lui apparaissent en attente dans **Applications** > **Applications** jusqu'à ce que vous le réactiviez.
 
 ## Le nom de la page de connexion
 
 Le nom de la page de connexion suit le domaine du serveur : après un [changement de domaine](/fr/configuration/domain/), il prend le nouveau domaine. Un nom que vous avez défini vous-même dans les paramètres du domaine de sécurité reste.
 
-## Panneau Personnes (Catena Pro)
+## Personnes (Catena Pro)
 
-Le panneau **Personnes** du menu gère les comptes et les groupes depuis le panneau d'administration. Les éditions sont comparées sur [catena.run](https://catena.run/fr/#pricing).
+**Personnes**, dans le menu, gère les comptes et les groupes depuis le panneau d'administration. Les éditions sont comparées sur [catena.run](https://catena.run/fr/#pricing).
 
 Il affiche **Groupes**, avec les applications que chacun ouvre, et **Personnes**, avec le nom d'utilisateur, le courriel et la mention "désactivé" pour les comptes désactivés. Il permet d'inviter des personnes, de créer, renommer et supprimer des groupes, d'y ajouter des personnes et de désactiver des comptes.
 
@@ -86,10 +86,10 @@ Avant qu'un groupe soit renommé ou supprimé, le panneau affiche "Ce que ce cha
 
 Chaque changement est consigné dans le journal administratif.
 
-Si le panneau indique "Ce serveur n'a pas encore d'identifiant d'annuaire, la liste des personnes ne peut donc pas être lue. Il arrive à la prochaine configuration.", appuyez sur **Appliquer les paramètres enregistrés** dans [Paramètres du serveur](/fr/configuration/server/) pour le fournir.
+Si le panneau indique "Ce serveur n'a pas encore d'identifiant d'annuaire, la liste des personnes ne peut donc pas être lue. Il arrive à la prochaine configuration.", appuyez sur **Appliquer les paramètres enregistrés** dans **Paramètres du serveur** > **Mises à jour et configuration** (voir [Paramètres du serveur](/fr/configuration/server/)) pour le fournir.
 
 ## Dépannage
 
 - Une personne accède à une application qu'elle ne devrait pas ouvrir : vérifiez ses groupes dans Keycloak, puis les groupes que l'application liste.
-- Une application n'admet que les administrateurs : son groupe a été supprimé ou renommé. L'aperçu des répercussions du panneau Personnes l'indique à l'avance.
+- Une application n'admet que les administrateurs : son groupe a été supprimé ou renommé. L'aperçu des répercussions de **Personnes** l'indique à l'avance.
 - Aucun courriel de réinitialisation : voir [Courriel sortant](/fr/configuration/email/).

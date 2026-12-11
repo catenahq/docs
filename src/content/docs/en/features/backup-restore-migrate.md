@@ -7,20 +7,21 @@ Encrypted copies of all app data and of the server's own configuration go to S3 
 
 ## How backups work
 
-- **Storage and encryption.** restic encrypts on the server before anything is uploaded. The repository is one address, written `s3:https://<endpoint>/<bucket>`, which you enter in **Settings** > **Backup repository** with its two S3 keys. The server generates the backup password in **Settings** > **Backup password**, shows it once and holds it nowhere else, so save it in a password manager. You can check it against the repository or change it, which re-keys the repository.
+- **Storage and encryption.** restic encrypts on the server before anything is uploaded. The repository is one address, written `s3:https://<endpoint>/<bucket>`, which you enter in **Backups** > **Destination** with its two S3 keys. The server generates the backup password there, under **Backup password**, shows it once and holds it nowhere else, so save it in a password manager. You can check it against the repository or change it, which re-keys the repository.
 - **What is included.** App data and volumes, the server's configuration (including `/etc/catena/config.json`) and the audit trail. You declare extra folders in **Other folders to back up**, such as a disk you attach for an app's files (see [Keep an application's files on a disk you attach](/en/configuration/backups/#keep-an-applications-files-on-a-disk-you-attach)); a container that mounts a path outside the backup set makes the run fail rather than silently skip it.
-- **Databases.** Before each snapshot, every running container whose image is a PostgreSQL one, its name holding `postgres` or starting with `postgis`, `timescale` or `pgvector`, is exported with `pg_dumpall`, and every MariaDB or MySQL container is exported too (it needs `MARIADB_ROOT_PASSWORD` or `MYSQL_ROOT_PASSWORD` in its environment). Exports are plain SQL files, one per database server, compressed by the backup storage, so each backup after the first sends only what changed. A failed export of a running database fails the backup. A backup waits up to ten minutes for each application's database to run; one still down after that is left out and the run is reported as failed, naming the application. The databases of the monitoring services (Gatus, Healthchecks and Beszel) are copied whole before each snapshot while they run, a copy that fails fails the backup, and a restore of the whole server starts each service on its copy. Other engines, such as MongoDB or an application's own SQLite file, get no automatic export.
-- **Retention.** The defaults keep 24 hourly, 7 daily, 4 weekly and 6 monthly snapshots, which you can edit on the **Schedules** page. Backups past these numbers are removed once a day, and before each offsite copy. Until then every backup stays listed and restorable.
-- **Cadence.** A backup button is always available in **Actions**. A backup schedule (Sunday at 03:00 by default) is off until you turn it on. Without a paid subscription it runs at most once a week, on the day and time you choose; Catena Pro and Catena Business add daily and custom cadences. Healthchecks receives a ping after each run.
-- **Browsing.** You can list snapshots, browse them read-only and export them to an archive from **Actions** without a restore.
+- **Databases.** Before each snapshot, every running PostgreSQL, MariaDB, MySQL and MongoDB database server is exported, and each database file an application declares is copied whole. Every export and copy is checked complete before the backup counts, and a failed export or check fails the backup and names the application in the alert (see [What a backup contains](/en/configuration/backups/#what-a-backup-contains)).
+- **Running apps.** An app whose files go with its database keeps running during the backup. When one of its files changes during it, the app is backed up again, at most twice, and then stopped for a moment for the last copy. The **Backup** card of the **Overview** names the apps backed up again or stopped.
+- **Retention.** The defaults keep 24 hourly, 7 daily, 4 weekly and 6 monthly snapshots, which you can edit in **Backups** > **Schedule and retention**. Backups past these numbers are removed once a day, and before each offsite copy. Until then every backup stays listed and restorable.
+- **Cadence.** **Back up now** is always available in the header of the **Backups** tabs. A backup schedule (Sunday at 03:00 by default) is off until you turn it on. Without a paid subscription it runs at most once a week, on the day and time you choose; Catena Pro and Catena Business add daily and custom cadences. Each run is reported to the dashboard's alerts: when a backup fails, you are alerted in the row **A backup fails**, and when a backup does not run, in the row **A scheduled job is late**, once you have ticked those rows (see [Alerts](/en/configuration/alerts/)).
+- **Browsing.** You can browse the backups read-only and make a file of the latest one from **Restore** > **This server's backups** without a restore.
 
 ## Restore
 
-The **Restore** page has a section for each source. **Restore a previous version of this server** restores everything from this server's backups. **Restore another server's backup** restores from another server's backups, or from a copy such as the offsite copy, given its address, backup password and storage keys, held in memory only. The panel, sign-in and the connection stay up while applications are replaced. You can resume an interrupted restore with the same backup. A backup newer than the running version is refused. The applications a restore brings back stay stopped until you start them from the **Restore** page, and a migration starts them with the server. After a rebuild or a migration, the previous server's audit trail is kept beside the new one, and every export carries it. See [Restore and migrate](/en/configuration/restore-and-migrate/).
+The **Restore** area has a tab for each source. **This server's backups** restores everything from this server's backups. **Another server's backups** restores from another server's backups, or from a copy such as the offsite copy, given its address, backup password and storage keys, held in memory only. The panel, sign-in and the connection stay up while applications are replaced. You can resume an interrupted restore with the same backup. A backup newer than the running version is refused. A restore loads every database export back. A database that does not start on its restored files is started empty and loaded from its export, and its restored files stay on the server, named in the restore's report. The applications a restore brings back stay stopped until you start them from **Restore** > **After a restore**, and a migration starts them with the server. After a rebuild or a migration, the previous server's audit trail is kept beside the new one, and every export carries it. See [Restore and migrate](/en/configuration/restore-and-migrate/).
 
 ## Migration
 
-A new server pulls from the old one with **Migrate a live server here**. The old server's **Migration** panel opens a 4-hour window and shows a one-time migration ticket and pairing code, and the new server reaches the old one over SSH with them. Most data is copied while the old server keeps serving. Up to the final backup check you can call off the migration and the old server puts itself back in service. Both servers must run the same version. The subscription key moves with the data.
+A new server pulls from the old one with **Migrate a live server here**, on **Restore** > **Move a server**. On the old server, the same tab opens a 4-hour window under **Allow this server to be moved** and shows a one-time migration ticket and pairing code, and the new server reaches the old one over SSH with them. Most data is copied while the old server keeps serving. Up to the final backup check you can call off the migration and the old server puts itself back in service. Both servers must run the same version. The subscription key moves with the data.
 
 ## Offsite copies
 
@@ -34,7 +35,7 @@ Community has manual backups, a scheduled backup at most once a week, snapshot b
 
 - You need an S3-compatible repository, and if you lose the backup password the backups become unreadable.
 - Restoring one app does not roll back the server's settings.
-- A backup brings an app's database and its files back to that backup's moment. An app that declares no backup mode keeps running during the backup, so its files are as they were while in use.
+- A backup brings an app's database and its files back to that backup's moment, because an app whose files change during the backup is backed up again or stopped for a moment.
 
 ## Configuration
 
@@ -53,7 +54,7 @@ What you own, and where it lives:
 - **Settings and internal credentials**: a readable file at `/etc/catena/config.json`, included in every backup.
 - **Sign-on accounts**: stored by Keycloak in its own database on the server and exportable with Keycloak's tools.
 
-Three items must live outside the server: the backup repository address, the storage access keys and the backup password (all visible in **Settings** > **Disaster-recovery keyset**). With those and any computer, you can recover the data, with or without Catena.
+Three items must live outside the server: the backup repository address, the storage access keys and the backup password (all visible in **Backups** > **Recovery keyset**). With those and any computer, you can recover the data, with or without Catena.
 
 Back up without the panel. The panel's button starts a system service, which you can also start by hand:
 
@@ -74,7 +75,7 @@ sudo bash -c 'set -a; . /etc/catena/backup.env; set +a; \
   restic restore latest --target / --include /path/to/restore'
 ```
 
-After a restore, the applications it brought back stay stopped. Start them without the panel with the command below, repeating `-app` for each application. The name is the application's name as Docker lists it, such as `catena-nextcloud`. A name the restore did not leave stopped is refused, and the refusal lists the ones it did. It runs the same start as the **Restore** page: the database check and the release from backup mode. The start ends there, without a configuration update.
+After a restore, the applications it brought back stay stopped. Start them without the panel with the command below, repeating `-app` for each application. The name is the application's name as Docker lists it, such as `catena-nextcloud`. A name the restore did not leave stopped is refused, and the refusal lists the ones it did. It runs the same start as **Restore** > **After a restore**: the database check and the release from backup mode. The start ends there, without a configuration update.
 
 ```sh
 sudo catena-recovery start-apps -app <name>
@@ -89,6 +90,36 @@ docker service scale <name>=1
 ```
 
 Scaling to zero is the stop, and back to one is the start. An application a restore left stopped has no service until it is started, so `docker service scale` does not start it. You rebuild a whole server from the keyset by following [Restore and migrate](/en/configuration/restore-and-migrate/), which works without the admin panel.
+
+### Remove the admin panel and keep the apps
+
+The panel is one Docker service named `catena-admin`. Your apps, their data, the backup tools and the single sign-on run as separate services and files on the server, so removing the panel leaves them as they are.
+
+1. Keep the recovery keyset outside the server (**Backups** > **Recovery keyset**), and take a last backup:
+
+   ```sh
+   sudo systemctl start catena-backup.service
+   ```
+
+2. Remove the panel:
+
+   ```sh
+   sudo docker service rm catena-admin
+   ```
+
+3. Check that the panel is gone and the apps still run. `catena-admin` is no longer listed, and each app shows all its replicas (for example `1/1`):
+
+   ```sh
+   docker service ls
+   ```
+
+4. If a restore left apps stopped, start them as shown above with `sudo catena-recovery start-apps`.
+
+5. Optional: hand the server's operating system updates back to Debian by running the uninstall from your computer, as described in [Re-run, upgrade and uninstall](/en/installation/#re-run-upgrade-and-uninstall). It does not remove the apps or the panel.
+
+Do not run the install again afterwards: it creates the panel service again.
+
+What keeps running: each app and its data, and the public addresses of your apps. What stops: the panel's address and sign-in, and everything you did from it, such as the Overview, the settings, the schedules, the update buttons, the monitoring alerts and restores from the Restore page. From then on, back up with the commands above, restore with restic or [Restore and migrate](/en/configuration/restore-and-migrate/), and update an app by editing its compose file in its folder and redeploying it with Docker.
 
 ### Restore one app on any machine
 

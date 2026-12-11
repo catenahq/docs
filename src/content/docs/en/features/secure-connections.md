@@ -9,9 +9,9 @@ All web traffic reaches the server through an encrypted Cloudflare tunnel, so no
 
 **App tunnel.** A tunnel service on the server connects out to Cloudflare. Requests for `yourdomain.com` addresses arrive through it, pass to Traefik, and then go to the app. Apps that are not public sit behind a per-app sign-in gate (see [Single sign-on](/en/features/single-sign-on/)).
 
-**Domain changes.** Applying a domain in **Settings** > **Domain** replaces the tunnel with a new one. The applications are unavailable for a few minutes while the saved settings are applied under the domain. Until you apply a domain, nothing is published and you reach the panel over an SSH forward.
+**Domain changes.** Applying a domain in **Server settings** > **Domain** replaces the tunnel with a new one. The applications are unavailable for a few minutes while the saved settings are applied under the domain. Until you apply a domain, nothing is published and you reach the panel over an SSH forward.
 
-**Admin path.** The tailnet is optional. **Settings** > **Admin access tunnel** takes either a hosted Tailscale OAuth client or a self-hosted Headscale server. The credentials are checked on the server before they are stored. If you choose no private network, key-only SSH on the public address stays the way in.
+**Admin path.** The tailnet is optional. **Security** > **Private network and SSH** takes either a hosted Tailscale OAuth client or a self-hosted Headscale server. The credentials are checked on the server before they are stored. If you choose no private network, key-only SSH on the public address stays the way in.
 
 **Public SSH.** SSH is always key-only: no root login and no passwords. Port 22 stays open until you tick **Close SSH on public port 22**, which is offered only while the tailnet is up. If the tailnet then stays down for more than 5 minutes, the host reopens the port, so a broken tailnet cannot lock you out.
 
@@ -21,7 +21,7 @@ All web traffic reaches the server through an encrypted Cloudflare tunnel, so no
 
 ## What each edition adds
 
-Community includes both tunnels, Cloudflare DDoS protection and one domain. Catena Pro and Catena Business add serving several separate domains from one server, each with its own sign-on, added in **Settings** > **Domain**; see [Domain and Cloudflare](/en/configuration/domain/). If a subscription ends, the extra domains stay stored but are no longer served. See the [edition comparison](https://catena.run/en/#pricing).
+Community includes both tunnels, Cloudflare DDoS protection and one domain. Catena Pro and Catena Business add serving several separate domains from one server, each with its own sign-on, added in **Server settings** > **Domain**; see [Domain and Cloudflare](/en/configuration/domain/). If a subscription ends, the extra domains stay stored but are no longer served. See the [edition comparison](https://catena.run/en/#pricing).
 
 ## Limits
 

@@ -3,7 +3,7 @@ title: "Backups and S3 storage"
 description: "Where backups are written, how they are encrypted, what they contain, and how the recovery keyset and offsite copies protect them."
 ---
 
-Backups are encrypted on the server before they leave it and are written to an S3-compatible bucket that you own. Catena holds no copy of the data. This page covers the storage settings, the backup password, the recovery keyset, offsite copies, and running a backup by hand. When backups run on their own, and how many are kept, is set on the [Schedules](/en/configuration/schedules/) page.
+Backups are encrypted on the server before they leave it and are written to an S3-compatible bucket that you own. Catena holds no copy of the data. This page covers the storage settings, the backup password, the recovery keyset, offsite copies, and running a backup by hand. When backups run on their own, and how many are kept, is set in [Schedules](/en/configuration/schedules/).
 
 ## Prerequisites
 
@@ -11,11 +11,11 @@ Backups are encrypted on the server before they leave it and are written to an S
 - A provider, or at least a region, other than the one hosting the server. A single outage or incident then cannot take out both the server and its backups.
 - Access to the panel as an administrator (see [Admin access and tailnet](/en/configuration/admin-access/)).
 
-The bucket is an ordinary bucket: backups past the retention numbers on the Schedules page are removed once a day, and before each offsite copy. Object Lock and versioning belong on the destination of an [offsite copy](#offsite-copies), not on this bucket.
+The bucket is an ordinary bucket: backups past the retention numbers of **Backups** > **Schedule and retention** are removed once a day, and before each offsite copy. Object Lock and versioning belong on the destination of an [offsite copy](#offsite-copies), not on this bucket.
 
 ## Backup repository
 
-Open **Settings** > **Backup repository**. The repository is one address that already contains the endpoint and the bucket:
+Open **Backups** > **Destination**. Its **Backup repository** section holds the keys and the address of the repository, which is one address that already contains the endpoint and the bucket:
 
 ```text
 s3:https://<endpoint>/<bucket>
@@ -46,9 +46,9 @@ After the values are stored, the panel checks the endpoint and shows one of thes
 
 Backups are encrypted with a password that the server generates. It is shown once.
 
-1. Store the repository address and both keys, as above. Until then the section reads "Enter the backup repository and both of its keys above first: the password is checked against the repository before it is kept."
-2. Under **Backup password**, press **Generate backup encryption password**.
-3. Copy the password into a password manager at once. The page confirms with "Backup encryption password generated and stored on this server." and "Save it in a password manager now. It is not shown again, and reloading this page hides it."
+1. Store the repository address and both keys, as above, and press **Save**. While the server holds no backup password, saving generates it and shows it once under **Backup password**, after the warning "Saving this destination generates the backup encryption password and shows it once, here. Have a password manager ready: backups cannot be read without that password, and Catena keeps no other copy."
+2. When the destination is stored and the password is not (the server was busy or did not answer), **Backup password** offers **Generate backup encryption password**. Press it.
+3. Copy the password into a password manager at once. The page confirms with "Backup encryption password generated and stored on this server." and "Save this password in a password manager now. Backups cannot be read without it." Press **I have saved it** when it is done.
 
 The server keeps the password to run backups, and Catena keeps no other copy. Without it, every byte in the bucket is unreadable. The password is also required to read these backups from another server (see [Restore and migrate](/en/configuration/restore-and-migrate/)).
 
@@ -61,7 +61,7 @@ Once a password exists, the section offers two tools:
 
 ## Disaster-recovery keyset
 
-The **Disaster-recovery keyset** section lists the four values that alone rebuild the server on a fresh machine:
+The **Disaster-recovery keyset** section of **Backups** > **Recovery keyset** lists the four values that alone rebuild the server on a fresh machine:
 
 - the backup repository address,
 - the S3 access key,
@@ -70,7 +70,7 @@ The **Disaster-recovery keyset** section lists the four values that alone rebuil
 
 Everything else, including every internal setting and secret the applications use, is inside the encrypted backup. The values stay hidden on the page because it is reachable from anywhere, and displaying them would put them in browser history and screenshots.
 
-**Show the values** displays them once. The viewing is recorded in the server's administrative log with the account and the time: "Shown once, and recorded: this viewing is now a row in this server's administrative log, with the account and the time. Reloading the page hides them again." Until the backup credentials are set, the section reads "The recovery keyset appears once the backup credentials above are set."
+**Show the values** displays them once. The viewing is recorded in the server's administrative log with the account and the time: "Shown once, and recorded: this viewing is now a row in this server's administrative log, with the account and the time. Reloading the page hides them again." Until the backup destination and its keys are saved, the section reads "The recovery keyset appears once the backup destination and its keys are saved on the Destination tab."
 
 Keep the four values in a password manager as separate entries, outside the server and outside the bucket. Rebuilding a server from them is described on the [Restore and migrate](/en/configuration/restore-and-migrate/) page.
 
@@ -111,7 +111,7 @@ Make one key pair per destination bucket, so a leak of one cannot reach another 
 | Key | Rights | Where it lives |
 |---|---|---|
 | Copy key | Write and read, never delete: `s3:PutObject`, `s3:GetObject`, `s3:GetObjectVersion`, `s3:ListBucket`, `s3:GetBucketLocation`, `s3:AbortMultipartUpload`, `s3:ListMultipartUploadParts`. Leave out `s3:DeleteObject`, `s3:DeleteObjectVersion`, `s3:PutObjectRetention` and `s3:BypassGovernanceRetention`. | In the **Destination S3 access key** and **Destination S3 secret key** fields of the row. |
-| Restore key | Read only: list the bucket, read objects (earlier versions too, to restore a past moment), and find the bucket's location (`s3:ListBucket`, `s3:GetObject`, `s3:GetObjectVersion`, `s3:GetBucketLocation`). | In a password manager. You type it on the **Restore** page when you need it (see [Restore another server's backup](/en/configuration/restore-and-migrate/#restore-another-servers-backup)); it is not stored on the server. |
+| Restore key | Read only: list the bucket, read objects (earlier versions too, to restore a past moment), and find the bucket's location (`s3:ListBucket`, `s3:GetObject`, `s3:GetObjectVersion`, `s3:GetBucketLocation`). | In a password manager. You type it on **Restore** > **Another server's backups** when you need it (see [Restore another server's backup](/en/configuration/restore-and-migrate/#restore-another-servers-backup)); it is not stored on the server. |
 | Prune key | The copy key's rights plus `s3:DeleteObject` and `s3:DeleteObjectVersion`. | Never on the server. In a password manager, used from your own computer only when the provider has no lifecycle rule and you must delete old versions by hand. |
 
 A copy key without delete rights means no delete request from the server can ever reach the destination, and any delete in the provider's access log is not from Catena. Some providers also need the delete right to clean up unfinished uploads; add it only if copies fail on that.
@@ -127,7 +127,7 @@ To replace a key: enter the new one in the row, wait for one scheduled run to su
 
 ### Steps
 
-1. Open **Settings** > **Offsite copies**. The section needs Catena Business. Without it the section reads "Available with a Catena Business licence." with a link to **Subscription**, and shows no form. When copies are already declared, it says how many, and they run again once the licence includes Business.
+1. Open **Backups** > **Offsite copies**. The tab needs Catena Business. Without it, the tab stays in the menu with the edition mark, reads "Offsite copies come with Catena Business." with the link **Enter or change the subscription key**, and shows no form. When copies are already declared, it says how many, and they run again once the licence includes Business.
 2. Under **Add a copy**, fill in one row:
 
 | Field | Content |
@@ -142,21 +142,21 @@ To replace a key: enter the new one in the row, wait for one scheduled run to su
 
 Enter both sets of keys in the row, even for the backup repository, whose keys are also stored under **Backup repository**: this list owns what gets copied where. Source and destination must be different buckets, and you can add at most 32 rows. Leave the secret blank on an existing row to keep the stored one. Until a row exists the section reads "No offsite copies are declared, so nothing is copied offsite."
 
-The copies run on the **Offsite copy** job of the [Schedules](/en/configuration/schedules/) page, which ships switched off: turn it on there once the row is saved. They also run as a step of the maintenance. An unreachable or unconfigured destination is recorded as skipped and does not stop backups.
+The copies run on the **Offsite copy** job, set lower on the same tab (see [Schedules](/en/configuration/schedules/)), which ships switched off: turn it on there once the row is saved. They also run as a step of the maintenance. An unreachable or unconfigured destination is recorded as skipped and does not stop backups.
 
 ### How the copy behaves
 
 - Before each copy, the backups past the retention numbers are removed from the backup repository and the repository is checked, so the write-once storage receives only the backups you keep. While an offsite copy exists, this clean-up only deletes data that no kept backup uses and never rewrites partly used storage, so the write-once storage holds each piece of data once.
 - A copy only ever adds. Nothing it has written is changed or deleted afterwards. A bucket removed from the list keeps every copy already made, and the storage cost grows with churn.
-- A locked copy is read where it is. The **Restore** page restores the server from the offsite copy of its backup repository and puts any declared bucket back from its copy (see [Restore another server's backup](/en/configuration/restore-and-migrate/#restore-another-servers-backup) and [Put a bucket back from its offsite copy](/en/configuration/restore-and-migrate/#put-a-bucket-back-from-its-offsite-copy)).
+- A locked copy is read where it is. **Restore** > **Another server's backups** restores the server from the offsite copy of its backup repository and **Restore** > **Repair a bucket** puts any declared bucket back from its copy (see [Restore another server's backup](/en/configuration/restore-and-migrate/#restore-another-servers-backup) and [Put a bucket back from its offsite copy](/en/configuration/restore-and-migrate/#put-a-bucket-back-from-its-offsite-copy)).
 - A copy of a bucket other than the backup repository is a plain scheduled copy of that bucket. No restore matches it to an application.
 
 ## What a backup contains
 
 Included:
 
-- the data of every application, including its Docker volumes and the folders kept under the server's application storage, and the history kept by the status page, the heartbeat monitor and the resource monitor;
-- an export of each database taken just before the snapshot (below);
+- the data of every application, including its Docker volumes and the folders kept under the server's application storage, and the history kept by the uptime check and the resource monitor;
+- an export of each database server and a whole copy of each database file an application declares, taken just before the snapshot (below);
 - the server's own configuration: system files, SSH and firewall settings, the settings and secrets stored by Catena, and the administrative log;
 - every folder listed under **Other folders to back up**.
 
@@ -164,11 +164,13 @@ Excluded: container image layers (they are pulled again), antivirus signature da
 
 Not included: data an application keeps outside this server, such as in a bucket you set it up to use. A bucket is copied only when you declare it under **Offsite copies**, as a plain copy (see [Offsite copies](#offsite-copies)).
 
-Database exports are automatic for every running container whose image is a PostgreSQL one, its name holding `postgres` or starting with `postgis`, `timescale` or `pgvector`, or a MariaDB or MySQL one. PostgreSQL is exported with `pg_dumpall`. MariaDB and MySQL need `MARIADB_ROOT_PASSWORD` or `MYSQL_ROOT_PASSWORD` in the container's environment. Each export is a plain SQL file, one per database server, and the backup storage compresses it, so each backup after the first sends only what changed. A failed export of a running database fails the whole backup. A database that is not running yet is another case: a backup waits up to ten minutes for every deployed application's database to run before exporting it, and a database still down after that is left out of that backup, the backup of everything else goes ahead, and the run is reported as failed, naming the application. Other engines, such as MongoDB or SQLite, get no automatic export.
+Database exports are automatic for every running container whose image is a PostgreSQL one, its name holding `postgres` or starting with `postgis`, `timescale` or `pgvector`, a MariaDB or MySQL one, or a MongoDB one. PostgreSQL is exported with `pg_dumpall` and MongoDB with `mongodump`. MariaDB and MySQL need `MARIADB_ROOT_PASSWORD` or `MYSQL_ROOT_PASSWORD` in the container's environment, and a MongoDB server that has a root account needs `MONGO_INITDB_ROOT_USERNAME` and `MONGO_INITDB_ROOT_PASSWORD`. A PostgreSQL or MariaDB export is a plain SQL file, one per database server, and the backup storage compresses it, so each backup after the first sends only what changed. A database file that an application declares for its backup, such as a SQLite file, is copied whole while the application runs. Other engines get no export.
 
-Every backup puts each application that declares a backup mode in it: a catalog application whose entry asks for it, such as Nextcloud, is put in maintenance mode while the backup runs and taken out of it right after the snapshot, even when the backup fails. This holds for the backup the maintenance takes, for the one the **Backup** job runs on its own schedule and for **Trigger backup now**. An application that declares no backup mode keeps running: its database exports are consistent, and its files on disk are as they were while in use. A restore takes the applications it puts back out of maintenance mode.
+Each export is checked complete, and each copied database file passes an integrity check, before the backup counts. A failed export or check fails the whole backup, and, when the row **A backup fails** is ticked, the alert names the application (see [Alerts](/en/configuration/alerts/)). A database that is not running yet is another case: a backup waits up to ten minutes for every deployed application's database to run before exporting it, and a database still down after that is left out of that backup, the backup of everything else goes ahead, and the run is reported as failed, naming the application.
 
-After each snapshot the server checks every running container for folders mounted from outside the backup set. A backup fails when it finds one that is not listed under **Other folders to back up**; the **Check backup coverage** action runs the same check on demand.
+An application whose files go with its database, such as uploads that its database rows name, keeps running during the backup. The server watches its files from before its export to the end of the backup's copy. When one of them changes in that time, the application's export and the backup's copy are taken again, at most twice. If it still changes, the application is stopped for a moment (or put in the backup mode its entry declares) for the last copy, and taken out of it right after, even when the backup fails. An application whose files cannot be watched, or whose entry asks for it, is stopped from the first copy. One backup keeps one snapshot: each snapshot it replaces is removed. The **Backup** card of the **Overview** names the applications taken again or stopped. This holds for the backup the maintenance takes, for the one the **Backup** job runs on its own schedule and for **Back up now**. A restore takes the applications it puts back out of maintenance mode.
+
+After each snapshot the server checks every running container for folders mounted from outside the backup set. A backup fails when it finds one that is not listed under **Other folders to back up**; the **Check backup coverage** button on **Backups** > **Destination** runs the same check on demand.
 
 ## Keep an application's files on a disk you attach
 
@@ -218,11 +220,11 @@ An application keeps its files in a Docker volume on the server's own disk unles
    mkdir /mnt/data/my-app
    ```
 
-   Never give an application the disk's top folder, `/mnt/data`. While the disk is missing, the folder inside it does not exist, so the application does not start and writes nothing onto the system disk, whereas the top folder exists with or without the disk. The application check refuses a bind of the top folder (see rule [X17](/en/configure-apps/#x17)). The application's own notes say whether the folder needs a particular owner (see [Settings, deploy, take down and delete](/en/configure-apps/#settings-deploy-take-down-and-delete)).
+   Never give an application the disk's top folder, `/mnt/data`. While the disk is missing, the folder inside it does not exist, so the application does not start and writes nothing onto the system disk, whereas the top folder exists with or without the disk. The application check refuses a bind of the top folder (see rule [X17](/en/configure-apps/#x17)). The application's own notes say whether the folder needs a particular owner (see [Settings, deploy, stop and delete](/en/configure-apps/#settings-deploy-stop-and-delete)).
 
 ### Tell Catena and the application
 
-1. Open **Settings** > **Backup repository**, add the mount point, `/mnt/data`, to **Other folders to back up (separated by commas)** and save. Everything under it goes in every backup. A bind outside the application's own folder is accepted only under a folder listed here, so do this first.
+1. Open **Backups** > **Destination**, add the mount point, `/mnt/data`, to **Other folders to back up (separated by commas)** and save. Everything under it goes in every backup. A bind outside the application's own folder is accepted only under a folder listed here, so do this first.
 2. Add the application, and open its page. Set the setting that says where it keeps its files to the folder you made, `/mnt/data/my-app`. The application's setup steps name the setting. It is read at the first start and locked after it (see [Declare the settings](/en/configure-apps/#declare-the-settings-optional)), so set it before the first deploy.
 3. Press **Deploy application**.
 
@@ -230,9 +232,9 @@ An application keeps its files in a Docker volume on the server's own disk unles
 
 Each backup records which listed folders lie on a mounted disk, and Catena watches those disks while it works:
 
-- **Backup.** When a disk that was mounted at the last backup is not mounted now, the backup stops before it saves anything, so it never records an empty folder in place of the disk's files. The **Log** page reads "The backup did not run: `<folder>` was a mounted disk at the last backup and is not mounted now." Mount the disk at the same path and run the backup again. If you took the disk out on purpose, remove the folder from **Other folders to back up**, which ends the check. A different disk mounted at the same path does not stop the backup: the backup log says the disk changed. A listed folder that lies inside a disk mounted elsewhere is checked through that disk.
+- **Backup.** When a disk that was mounted at the last backup is not mounted now, the backup stops before it saves anything, so it never records an empty folder in place of the disk's files. The **Log** (**Reports and logs** > **Log**) reads "The backup did not run: `<folder>` was a mounted disk at the last backup and is not mounted now." Mount the disk at the same path and run the backup again. If you took the disk out on purpose, remove the folder from **Other folders to back up**, which ends the check. A different disk mounted at the same path does not stop the backup: the backup log says the disk changed. A listed folder that lies inside a disk mounted elsewhere is checked through that disk.
 - **Deploy, start and update.** An application whose files are on a disk that is not mounted is not deployed, started or updated. The page names the folder to mount.
-- **Server start-up.** An application whose disk is missing cannot start, because its folder does not exist, and Catena stops it at start-up. The **Log** page reads "`<app>` was stopped at start-up: it keeps its files in `<folder>`, a disk that is not mounted." Mount the disk. The application comes back by itself at the next start-up of the server, or at once when you deploy it from the **Apps** page. An application you stopped yourself stays stopped.
+- **Server start-up.** An application whose disk is missing cannot start, because its folder does not exist, and Catena stops it at start-up. The **Log** reads "`<app>` was stopped at start-up: it keeps its files in `<folder>`, a disk that is not mounted." Mount the disk. The application comes back by itself at the next start-up of the server, or at once when you deploy it from the **Apps** page. An application you stopped yourself stays stopped.
 - **Restore.** A restore refuses before it touches anything when a disk it writes to is not mounted or lacks room (see [Disks a restore writes to](/en/configuration/restore-and-migrate/#disks-a-restore-writes-to)).
 
 ### Backup and restore
@@ -246,42 +248,41 @@ Each backup records which listed folders lie on a mounted disk, and Catena watch
 Catena sets up no encryption of an application's files. Two separate options exist:
 
 - **The provider's volume encryption**, where your provider offers it, is turned on when you create or attach the volume. The server sees the disk decrypted while it is attached, and Catena neither manages nor shows the provider's key. It protects the volume's content at the provider, not against someone who reaches the running server.
-- **An application's own encryption of its files at rest**, where the application offers it, is a setting of the application. The application's notes on its page, under **More about this application** (see [Settings, deploy, take down and delete](/en/configure-apps/#settings-deploy-take-down-and-delete)), say how to turn it on, what it covers, where its keys live and what is lost without them. It works the same on a volume and on an attached disk.
+- **An application's own encryption of its files at rest**, where the application offers it, is a setting of the application. The application's notes on its page, under **More about this application** (see [Settings, deploy, stop and delete](/en/configure-apps/#settings-deploy-stop-and-delete)), say how to turn it on, what it covers, where its keys live and what is lost without them. It works the same on a volume and on an attached disk.
 
 Catena encrypts the backups itself, before they leave the server, with the backup password, whichever option you choose.
 
 ## Run a backup by hand
 
-Manual backups are available in every edition. Open **Actions**; the **Backups** category appears once the repository address and both keys are stored (until then the page reads "Set up the backup repository" with a link to the settings). Press **Run** on:
+Manual backups are available in every edition. Press **Back up now** in the header of any **Backups** tab; the answer shows under the button. The button is greyed, with the reason and a link to **Destination**, while a backup would take nothing: no destination is saved, the destination has no backup encryption password yet, or the backups wait after a restore.
 
-| Action | Effect |
-|---|---|
-| **Trigger backup now** | Starts a backup in the background. |
-| **Tail last backup log** | Shows the last lines of the backup log. |
-| **List restic snapshots** | Lists the latest snapshots. |
-| **Check backup coverage** | Warns about folders outside the backup set. |
-| **Browse past snapshots (read-only)** | Mounts the snapshots read-only on the server, for copying single files out. The mount is released after one hour. |
-| **Snapshot browser -- status** | Shows where the browser is mounted and what it holds. |
-| **Unmount snapshot browser** | Releases the mount. |
-| **Export latest snapshot (tar.gz)** | In the **Recovery** category: writes the latest snapshot to a downloadable archive without a restore. |
+Other checks sit on the tab of what they check:
 
-The exported archive is listed under **Available downloads** on the **Restore** page. Backup size and snapshot count show on the **System** page once a backup has run.
+| Button | Where | Effect |
+|---|---|---|
+| **Check backup coverage** | **Backups** > **Destination** | Lists the server folders the applications use that the backup leaves out. |
+| **Show the last backup log** | **Backups** > **Schedule and retention** | Shows the last 100 lines the backup wrote on this server. |
+| **Open**, **Close** and **Check again**, under **Browse files** | **Restore** > **This server's backups** | Opens the backups as read-only folders, for copying single files out; they close by themselves after an hour. |
+| **Make the file**, under **Downloads** | **Restore** > **This server's backups** | Writes a copy of the data of the latest backup to one file to download, without a restore. |
+
+The file is listed under **Downloads** on that tab. Backup size and snapshot count show on the **Overview** once a backup has run.
 
 ## When no backup is configured
 
-Every admin page shows the banner "No backup is configured: updates run with nothing to return to. Configure one in Settings." The maintenance still applies updates in that state, and records a Log event saying so. When the maintenance changes nothing (it is off, or [Updates and Docker engine upgrade](/en/configuration/schedules/#choosing-the-steps) are both left out), the banner is shortened to "No backup is configured. Configure one in Settings." The banner stays until a repository is configured.
+The bell in the top bar of every admin page lists the warning "No backup is configured: updates run with nothing to return to. Configure one on the Destination tab, under Backups." The maintenance still applies updates in that state, and records a Log event saying so. When the maintenance changes nothing (it is off, or [Updates and Docker engine upgrade](/en/configuration/schedules/#choosing-the-steps) are both left out), the alert is shortened to "No backup is configured. Configure one on the Destination tab, under Backups." The alert stays until a repository is configured.
 
 ## Troubleshooting
 
 | Symptom | Cause and fix |
 |---|---|
-| Backup actions are missing from **Actions** | You have not stored the repository address or a key yet. |
+| **Back up now** is greyed | No destination is saved, it has no backup encryption password yet, or the backups wait after a restore. The reason shows beside the button. |
 | "Endpoint valid, but its contents could not be read." | Wrong key pair, no list right on the bucket, or a wrong bucket name in the address. Correct it and save again. |
 | **Generate backup encryption password** is refused | A password already exists, or the bucket holds backups under another password. Use an empty bucket. |
 | A backup fails on coverage | A container mounts a folder outside the backup set. List it under **Other folders to back up**. |
-| A backup fails on a database export | A MariaDB or MySQL container without `MARIADB_ROOT_PASSWORD` or `MYSQL_ROOT_PASSWORD`, a database that could not be exported, or an application whose database was still down after ten minutes. The run names the application, and the backup log gives the reason. |
-| A backup does not run, and the **Log** page reads "The backup did not run: ... is not mounted now." | A listed folder was on a mounted disk at the last backup, and the disk is not mounted. Mount it at the same path, or remove the folder from **Other folders to back up** if you took the disk out (see [Keep an application's files on a disk you attach](#keep-an-applications-files-on-a-disk-you-attach)). |
-| An application is stopped, and the **Log** page reads "... was stopped at start-up: ..." | Its disk is not mounted. Mount it, then deploy the application from the **Apps** page, or restart the server. |
-| You have lost the saved password | While the server runs, **Show the values** in **Disaster-recovery keyset** displays it again. With the server gone too, the backups cannot be read by any means. |
+| A backup fails on a database export or its check | A MariaDB or MySQL container without `MARIADB_ROOT_PASSWORD` or `MYSQL_ROOT_PASSWORD`, a database that could not be exported, an export or a copied database file that failed its check, or an application whose database was still down after ten minutes. The run names the application, and the backup log gives the reason. |
+| A backup fails on an application stopped for the last copy | Something outside the application wrote its files while it was stopped, or it could not be stopped or started again. The run names the application: run the backup again. |
+| A backup does not run, and the **Log** reads "The backup did not run: ... is not mounted now." | A listed folder was on a mounted disk at the last backup, and the disk is not mounted. Mount it at the same path, or remove the folder from **Other folders to back up** if you took the disk out (see [Keep an application's files on a disk you attach](#keep-an-applications-files-on-a-disk-you-attach)). |
+| An application is stopped, and the **Log** reads "... was stopped at start-up: ..." | Its disk is not mounted. Mount it, then deploy the application from **Apps** > **Applications**, or restart the server. |
+| You have lost the saved password | While the server runs, **Show the values** on **Backups** > **Recovery keyset** displays it again. With the server gone too, the backups cannot be read by any means. |
 
-The **Log** page records each completed backup with its size; the [Updates](/en/configuration/updates/) page describes the other events recorded there.
+The **Log** records each completed backup with its size; the [Updates](/en/configuration/updates/) page describes the other events recorded there.

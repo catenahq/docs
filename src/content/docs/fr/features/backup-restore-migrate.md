@@ -7,20 +7,21 @@ Des copies chiffrées de toutes les données des applications et de la configura
 
 ## Fonctionnement des sauvegardes
 
-- **Stockage et chiffrement.** restic chiffre sur le serveur avant tout envoi. Le dépôt est une seule adresse, de la forme `s3:https://<point-d-acces>/<seau>`, que vous saisissez dans **Paramètres** > **Dépôt de sauvegarde** avec ses deux clés S3. Le serveur génère le mot de passe de sauvegarde dans **Paramètres** > **Mot de passe de sauvegarde**, l'affiche une seule fois et ne le conserve nulle part ailleurs : enregistrez-le dans un gestionnaire de mots de passe. Vous pouvez le vérifier contre le dépôt ou le changer, ce qui ré-encode le dépôt.
+- **Stockage et chiffrement.** restic chiffre sur le serveur avant tout envoi. Le dépôt est une seule adresse, de la forme `s3:https://<point-d-acces>/<seau>`, que vous saisissez dans **Sauvegardes** > **Destination** avec ses deux clés S3. Le serveur y génère le mot de passe de sauvegarde, sous **Mot de passe de sauvegarde**, l'affiche une seule fois et ne le conserve nulle part ailleurs : enregistrez-le dans un gestionnaire de mots de passe. Vous pouvez le vérifier contre le dépôt ou le changer, ce qui ré-encode le dépôt.
 - **Contenu.** Les données et volumes des applications, la configuration du serveur (dont `/etc/catena/config.json`) et la piste d'audit. Vous déclarez les dossiers supplémentaires dans **Autres dossiers à sauvegarder**, comme un disque que vous attachez pour les fichiers d'une application (voir [Garder les fichiers d'une application sur un disque que vous attachez](/fr/configuration/backups/#garder-les-fichiers-dune-application-sur-un-disque-que-vous-attachez)); un conteneur qui monte un chemin hors de l'ensemble sauvegardé fait échouer l'exécution plutôt que d'être ignoré en silence.
-- **Bases de données.** Avant chaque instantané, chaque conteneur en marche dont l'image est une image PostgreSQL, son nom contenant `postgres` ou commençant par `postgis`, `timescale` ou `pgvector`, est exporté avec `pg_dumpall`, de même que chaque conteneur MariaDB ou MySQL (qui exige `MARIADB_ROOT_PASSWORD` ou `MYSQL_ROOT_PASSWORD` dans son environnement). Les exports sont des fichiers SQL en clair, un par serveur de bases de données, compressés par le stockage des sauvegardes : chaque sauvegarde après la première n'envoie donc que ce qui a changé. Un export qui échoue pour une base en marche fait échouer la sauvegarde. Une sauvegarde attend jusqu'à dix minutes que la base de chaque application soit en marche; une base encore arrêtée après ce délai est laissée de côté et l'exécution est signalée comme échouée, avec le nom de l'application. Les bases des services de surveillance (Gatus, Healthchecks et Beszel) sont copiées entières avant chaque instantané, pendant qu'ils fonctionnent ; une copie qui échoue fait échouer la sauvegarde, et une restauration du serveur complet redémarre chaque service sur sa copie. Les autres moteurs, comme MongoDB ou le fichier SQLite propre à une application, n'ont aucun export automatique.
-- **Rétention.** Par défaut : 24 horaires, 7 quotidiens, 4 hebdomadaires et 6 mensuels, que vous pouvez modifier dans la page **Horaires**. Les sauvegardes au-delà de ces nombres sont supprimées une fois par jour, et avant chaque copie hors site. D'ici là, chaque sauvegarde reste affichée et restaurable.
-- **Cadence.** Un bouton de sauvegarde est toujours offert dans **Actions**. Un horaire de sauvegarde (le dimanche à 3 h par défaut) reste désactivé jusqu'à ce que vous l'activiez. Sans abonnement payant, il s'exécute au plus une fois par semaine, le jour et à l'heure de votre choix; Catena Pro et Catena Business ajoutent les cadences quotidiennes et personnalisées. Healthchecks reçoit un signal après chaque exécution.
-- **Consultation.** Vous pouvez lister les instantanés, les parcourir en lecture seule et les exporter vers une archive depuis **Actions**, sans restauration.
+- **Bases de données.** Avant chaque instantané, chaque serveur de bases de données PostgreSQL, MariaDB, MySQL et MongoDB en marche est exporté, et chaque fichier de base de données qu'une application déclare est copié en entier. Chaque export et chaque copie sont vérifiés complets avant que la sauvegarde compte : un export ou une vérification qui échoue fait échouer la sauvegarde et nomme l'application dans l'alerte (voir [Ce que contient une sauvegarde](/fr/configuration/backups/#ce-que-contient-une-sauvegarde)).
+- **Applications en marche.** Une application dont les fichiers vont avec sa base de données reste en marche pendant la sauvegarde. Quand l'un de ses fichiers change pendant celle-ci, l'application est sauvegardée de nouveau, deux fois au plus, puis arrêtée un moment pour la dernière copie. La carte **Sauvegarde** de la **Vue d'ensemble** nomme les applications sauvegardées de nouveau ou arrêtées.
+- **Rétention.** Par défaut : 24 horaires, 7 quotidiens, 4 hebdomadaires et 6 mensuels, que vous pouvez modifier dans **Sauvegardes** > **Horaire et conservation**. Les sauvegardes au-delà de ces nombres sont supprimées une fois par jour, et avant chaque copie hors site. D'ici là, chaque sauvegarde reste affichée et restaurable.
+- **Cadence.** **Sauvegarder maintenant** est toujours offert dans l'en-tête des onglets de **Sauvegardes**. Un horaire de sauvegarde (le dimanche à 3 h par défaut) reste désactivé jusqu'à ce que vous l'activiez. Sans abonnement payant, il s'exécute au plus une fois par semaine, le jour et à l'heure de votre choix; Catena Pro et Catena Business ajoutent les cadences quotidiennes et personnalisées. Chaque exécution est signalée aux alertes du tableau de bord : quand une sauvegarde échoue, vous êtes averti dans la ligne **Une sauvegarde échoue**, et quand une sauvegarde ne s'exécute pas, dans la ligne **Une tâche planifiée est en retard**, une fois ces lignes cochées (voir [Alertes](/fr/configuration/alerts/)).
+- **Consultation.** Vous pouvez parcourir les sauvegardes en lecture seule et créer un fichier de la dernière depuis **Restauration** > **Sauvegardes de ce serveur**, sans restauration.
 
 ## Restauration
 
-La page **Restauration** a une section pour chaque source. **Restaurer une version précédente de ce serveur** restaure tout à partir des sauvegardes de ce serveur. **Restaurer la sauvegarde d'un autre serveur** restaure à partir des sauvegardes d'un autre serveur, ou d'une copie comme la copie hors site, à partir de son adresse, du mot de passe de sauvegarde et des clés de stockage, conservés en mémoire seulement. Le panneau, la connexion et l'authentification restent accessibles pendant le remplacement des applications. Vous pouvez reprendre une restauration interrompue avec la même sauvegarde. Une sauvegarde plus récente que la version en marche est refusée. Les applications qu'une restauration ramène restent à l'arrêt jusqu'à ce que vous les démarriez depuis la page **Restauration**, et une migration les démarre avec le serveur. Après une reconstruction ou une migration, la piste d'audit du serveur précédent est conservée à côté de celle du nouveau, et chaque exportation la contient. Voir [Restauration et migration](/fr/configuration/restore-and-migrate/).
+La zone **Restauration** a un onglet pour chaque source. **Sauvegardes de ce serveur** restaure tout à partir des sauvegardes de ce serveur. **Sauvegardes d'un autre serveur** restaure à partir des sauvegardes d'un autre serveur, ou d'une copie comme la copie hors site, à partir de son adresse, du mot de passe de sauvegarde et des clés de stockage, conservés en mémoire seulement. Le panneau, la connexion et l'authentification restent accessibles pendant le remplacement des applications. Vous pouvez reprendre une restauration interrompue avec la même sauvegarde. Une sauvegarde plus récente que la version en marche est refusée. Une restauration recharge chaque export de base de données. Une base qui ne démarre pas sur ses fichiers restaurés est démarrée vide et chargée depuis son export, et ses fichiers restaurés restent sur le serveur, nommés dans le rapport de la restauration. Les applications qu'une restauration ramène restent à l'arrêt jusqu'à ce que vous les démarriez depuis **Restauration** > **Après une restauration**, et une migration les démarre avec le serveur. Après une reconstruction ou une migration, la piste d'audit du serveur précédent est conservée à côté de celle du nouveau, et chaque exportation la contient. Voir [Restauration et migration](/fr/configuration/restore-and-migrate/).
 
 ## Migration
 
-Un nouveau serveur tire depuis l'ancien avec **Migrer ici un serveur en service**. Le panneau **Migration** de l'ancien serveur ouvre une fenêtre de 4 heures et affiche un billet de migration et un code d'appairage à usage unique, avec lesquels le nouveau serveur joint l'ancien par SSH. L'essentiel des données est copié pendant que l'ancien serveur continue de servir. Jusqu'à la vérification de la sauvegarde finale, vous pouvez annuler la migration et l'ancien serveur se remet en service de lui-même. Les deux serveurs doivent exécuter la même version. La clé d'abonnement suit les données.
+Un nouveau serveur tire depuis l'ancien avec **Migrer ici un serveur en service**, dans **Restauration** > **Déplacer un serveur**. Sur l'ancien serveur, le même onglet ouvre une fenêtre de 4 heures, sous **Permettre le déplacement de ce serveur**, et affiche un billet de migration et un code d'appairage à usage unique, avec lesquels le nouveau serveur joint l'ancien par SSH. L'essentiel des données est copié pendant que l'ancien serveur continue de servir. Jusqu'à la vérification de la sauvegarde finale, vous pouvez annuler la migration et l'ancien serveur se remet en service de lui-même. Les deux serveurs doivent exécuter la même version. La clé d'abonnement suit les données.
 
 ## Copies hors site
 
@@ -34,7 +35,7 @@ Communauté offre les sauvegardes manuelles, une sauvegarde planifiée au plus u
 
 - Il vous faut un dépôt compatible S3, et si vous perdez le mot de passe de sauvegarde, les sauvegardes deviennent illisibles.
 - Restaurer une application ne ramène pas en arrière les réglages du serveur.
-- Une sauvegarde ramène la base de données d'une application et ses fichiers au moment de cette sauvegarde. Une application qui ne déclare aucun mode sauvegarde reste en marche pendant la sauvegarde : ses fichiers sont donc tels qu'ils étaient pendant l'utilisation.
+- Une sauvegarde ramène la base de données d'une application et ses fichiers au moment de cette sauvegarde, parce qu'une application dont les fichiers changent pendant la sauvegarde est sauvegardée de nouveau ou arrêtée un moment.
 
 ## Configuration
 
@@ -53,7 +54,7 @@ Ce qui vous appartient, et où cela vit :
 - **Réglages et identifiants internes** : un fichier lisible à `/etc/catena/config.json`, inclus dans chaque sauvegarde.
 - **Comptes de connexion** : conservés par Keycloak dans sa propre base de données sur le serveur, exportables avec les outils de Keycloak.
 
-Trois éléments doivent vivre hors du serveur : l'adresse du dépôt de sauvegarde, les clés d'accès au stockage et le mot de passe de sauvegarde (visibles dans **Paramètres** > **Trousse de reprise après sinistre**). Avec ces éléments et n'importe quel ordinateur, vous pouvez récupérer les données, avec ou sans Catena.
+Trois éléments doivent vivre hors du serveur : l'adresse du dépôt de sauvegarde, les clés d'accès au stockage et le mot de passe de sauvegarde (visibles dans **Sauvegardes** > **Trousse de reprise**). Avec ces éléments et n'importe quel ordinateur, vous pouvez récupérer les données, avec ou sans Catena.
 
 Sauvegarder sans le panneau. Le bouton du panneau démarre un service système, que vous pouvez aussi démarrer à la main :
 
@@ -74,7 +75,7 @@ sudo bash -c 'set -a; . /etc/catena/backup.env; set +a; \
   restic restore latest --target / --include /chemin/a/restaurer'
 ```
 
-Après une restauration, les applications qu'elle a ramenées restent à l'arrêt. Démarrez-les sans le panneau avec la commande ci-dessous, en répétant `-app` pour chaque application. Le nom est celui que Docker donne à l'application, comme `catena-nextcloud`. Un nom que la restauration n'a pas laissé à l'arrêt est refusé, et le refus liste ceux qu'elle a laissés. La commande exécute le même démarrage que la page **Restauration** : la vérification des bases de données et la sortie du mode sauvegarde. Le démarrage s'arrête là, sans mise à jour de la configuration.
+Après une restauration, les applications qu'elle a ramenées restent à l'arrêt. Démarrez-les sans le panneau avec la commande ci-dessous, en répétant `-app` pour chaque application. Le nom est celui que Docker donne à l'application, comme `catena-nextcloud`. Un nom que la restauration n'a pas laissé à l'arrêt est refusé, et le refus liste ceux qu'elle a laissés. La commande exécute le même démarrage que **Restauration** > **Après une restauration** : la vérification des bases de données et la sortie du mode sauvegarde. Le démarrage s'arrête là, sans mise à jour de la configuration.
 
 ```sh
 sudo catena-recovery start-apps -app <nom>
@@ -89,6 +90,36 @@ docker service scale <nom>=1
 ```
 
 Passer à zéro, c'est l'arrêt; revenir à un, c'est le démarrage. Une application qu'une restauration a laissée à l'arrêt n'a aucun service tant qu'elle n'est pas démarrée : `docker service scale` ne la démarre donc pas. Vous reconstruisez un serveur entier à partir de la trousse en suivant [Restauration et migration](/fr/configuration/restore-and-migrate/), ce qui fonctionne sans le panneau d'administration.
+
+### Retirer le panneau d'administration et garder les applications
+
+Le panneau est un service Docker nommé `catena-admin`. Vos applications, leurs données, les outils de sauvegarde et l'authentification unique tournent comme des services et des fichiers distincts sur le serveur : retirer le panneau les laisse tels quels.
+
+1. Gardez la trousse de reprise hors du serveur (**Sauvegardes** > **Trousse de reprise**) et faites une dernière sauvegarde :
+
+   ```sh
+   sudo systemctl start catena-backup.service
+   ```
+
+2. Retirez le panneau :
+
+   ```sh
+   sudo docker service rm catena-admin
+   ```
+
+3. Vérifiez que le panneau a disparu et que les applications tournent toujours. `catena-admin` n'est plus listé, et chaque application affiche tous ses réplicas (par exemple `1/1`) :
+
+   ```sh
+   docker service ls
+   ```
+
+4. Si une restauration a laissé des applications à l'arrêt, démarrez-les comme montré plus haut avec `sudo catena-recovery start-apps`.
+
+5. Facultatif : rendez les mises à jour du système d'exploitation du serveur à Debian en lançant la désinstallation depuis votre ordinateur, comme décrit dans [Relancer, mettre à niveau et désinstaller](/fr/installation/#relancer-mettre-à-niveau-et-désinstaller). Elle ne retire ni les applications ni le panneau.
+
+Ne relancez pas l'installation ensuite : elle recrée le service du panneau.
+
+Ce qui continue de tourner : chaque application et ses données, et les adresses publiques de vos applications. Ce qui s'arrête : l'adresse et la connexion du panneau, et tout ce que vous faisiez depuis lui, comme la Vue d'ensemble, les réglages, les horaires, les boutons de mise à jour, les alertes de surveillance et les restaurations de la page Restauration. À partir de là, sauvegardez avec les commandes ci-dessus, restaurez avec restic ou avec [Restauration et migration](/fr/configuration/restore-and-migrate/), et mettez une application à jour en modifiant son fichier compose dans son dossier puis en la redéployant avec Docker.
 
 ### Restaurer une application sur n'importe quelle machine
 
