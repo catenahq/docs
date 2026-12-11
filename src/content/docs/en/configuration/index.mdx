@@ -3,6 +3,8 @@ title: "Configuration overview"
 description: "Where each setting lives in the admin panel, how a save works, and the order in which a new server is configured."
 ---
 
+import { Steps } from "@astrojs/starlight/components";
+
 An installed server asks for nothing beyond how to reach it. You set the domain, Cloudflare, backups, email, the private network and the rest afterwards in the admin panel, in the tab that holds each of them.
 
 ## Where the settings live
@@ -25,7 +27,6 @@ Each setting sits in the tab of what it governs:
 | **Server settings** > **Domain** | The Cloudflare token and the domain, the infrastructure app subdomains, the other domains, the restart of the tunnel |
 | **Server settings** > **Mail** | Outgoing mail |
 | **Server settings** > **Time and language** | Time zone and locale |
-| **Server settings** > **Storage share** | The bulk storage share account |
 | **Server settings** > **Updates and configuration** | The control panel version, the server configuration, and their schedules |
 | **Server settings** > **Subscription and support** | The subscription key, the error reports to Catena support |
 | **Security** > **Sign-in** | The sign-in requirement |
@@ -39,7 +40,7 @@ Each setting sits in the tab of what it governs:
 | **Monitoring** > **Alert settings** | The alerts, the webhook addresses, the off-site heartbeat and its schedule |
 | **Monitoring** > **Uptime** | The other addresses the uptime check watches |
 
-The top bar holds an **Advanced** switch, off by default, beside the language and theme buttons. Turn it on to show the tools for packaging and diagnosing applications: **Repositories** and **Compose checker** in **Apps**, **Logs** on the page of each application, the button that opens an application's settings file, and the sign-in console card in **Apps** > **Applications**. The switch is kept in that browser only, and each of those pages still opens from its address while the switch is off.
+The top bar holds an **Advanced** switch for administrators, off by default, beside the language and theme buttons. Turn it on to show the tools for packaging and diagnosing applications: **Repositories** and **Compose checker** in **Apps**, **Logs** on the page of each application, the button that opens an application's settings file, and the sign-in console card in **Apps** > **Applications**. The switch is kept in that browser only, and each of those pages still opens from its address while the switch is off.
 
 ## How a save works
 
@@ -57,12 +58,17 @@ The top bar holds an **Advanced** switch, off by default, beside the language an
 - A value the section cannot accept is refused as a whole: "Nothing was saved. Correct the fields marked below."
 - Sections that end with **Save and apply** (Infrastructure app subdomains, Outgoing mail, Sign-in requirements, Time zone and locale) apply the saved settings right away. The note under the button reads: "Saving applies these settings right away: the services that use them restart and are briefly unavailable." Progress shows in the section you saved.
 - Other sections have their own action: **Apply** for **Domain**, the join for **Admin access tunnel**, and a plain **Save** for the rest. Backup values are read by the backup itself and need no restart.
-- If the server is already applying its settings, the section reports: "Saved. The server is already applying its settings, and will apply this change as soon as that finishes. The progress shows below." The server applies the saved values in one more run right after the running one; there is nothing to repeat.
-- If applying can neither start nor be queued, the section reports: "Saved, but applying it did not start, most likely because the server is already applying its settings. Apply the saved settings in Server settings, under Updates and configuration, once that finishes." Press **Apply the saved settings** in **Server settings** > **Updates and configuration** once the other work finishes to apply the saved values. See [Server settings](/en/configuration/server/).
+:::note[When the server is already applying its settings]
+If the server is already applying its settings, the section reports: "Saved. The server is already applying its settings, and will apply this change as soon as that finishes. The progress shows below." The server applies the saved values in one more run right after the running one; there is nothing to repeat.
+
+If applying can neither start nor be queued, the section reports: "Saved, but applying it did not start, most likely because the server is already applying its settings. Apply the saved settings in Server settings, under Updates and configuration, once that finishes." Press **Apply the saved settings** in **Server settings** > **Updates and configuration** once the other work finishes to apply the saved values. See [Server settings](/en/configuration/server/).
+:::
 
 ## First-time setup order
 
 The order below avoids dead ends: later steps rely on earlier ones. The domain, the backups, the backup schedule and the disaster-recovery keyset are the required steps.
+
+<Steps>
 
 1. [Subscription](/en/configuration/subscription/), if you bought a Catena Pro or Catena Business key. Saving the key first lets the later steps use the features it unlocks, such as faster schedules and extra domains.
 2. [Domain and Cloudflare](/en/configuration/domain/): the Cloudflare API token, the domain, then **Apply**. Until you do this, the server runs without public addresses.
@@ -73,6 +79,8 @@ The order below avoids dead ends: later steps rely on earlier ones. The domain, 
 7. [Alerts](/en/configuration/alerts/): the off-site heartbeat address and notification channels.
 8. [Sign-in and people](/en/configuration/sign-in-and-people/): second-factor requirement and accounts.
 9. [Server settings](/en/configuration/server/): time zone, locale and the manual configuration run.
+
+</Steps>
 
 ## Other configuration pages
 

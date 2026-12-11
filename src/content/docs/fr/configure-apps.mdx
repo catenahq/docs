@@ -3,7 +3,7 @@ title: "Configurer une application pour Catena"
 description: "Ajoutez une application depuis un dépôt ou préparez le fichier compose d'une application, avec la référence des étiquettes et les règles du vérificateur."
 ---
 
-import { Code } from "@astrojs/starlight/components";
+import { Code, Steps } from "@astrojs/starlight/components";
 import appSkeleton from "../../../examples/app-skeleton.yml?raw";
 import publishedPort from "../../../examples/published-port.yml?raw";
 import secondAddress from "../../../examples/second-address.yml?raw";
@@ -13,7 +13,11 @@ import verifyCheck from "../../../examples/verify-check.yml?raw";
 import nextcloudCompose from "../../../examples/nextcloud-compose.yml?raw";
 import nextcloudOidcProvider from "../../../examples/nextcloud-oidc-provider.sh?raw";
 
-Catena gère une application à partir d'étiquettes (labels) écrites dans son fichier compose : il publie l'adresse, place la barrière de connexion devant, sauvegarde les données, met l'application à jour et la surveille sur la page d'état. Quand le logiciel figure au catalogue de Catena, l'entrée du catalogue est le chemin le plus court : ses étiquettes, ses réseaux, son placement et son client de connexion sont déjà en place.
+Catena gère une application à partir d'étiquettes (labels) écrites dans son fichier compose : il publie l'adresse, place la barrière de connexion devant, sauvegarde les données, met l'application à jour et la surveille sur la page d'état.
+
+:::note
+Quand le logiciel figure au catalogue de Catena, l'entrée du catalogue est le chemin le plus court : ses étiquettes, ses réseaux, son placement et son client de connexion sont déjà en place. Le [catalogue d'applications](/fr/catalog/) liste les applications.
+:::
 
 ## Ajouter une application depuis un dépôt
 
@@ -21,20 +25,28 @@ Les administrateurs ajoutent les applications dans **Applications** > **Ajouter 
 
 Une application vient d'un dépôt git de la liste du serveur; le catalogue de Catena y figure d'emblée. Pour ajouter une application :
 
+<Steps>
+
 1. Ouvrez **Applications** > **Ajouter une application**. Chaque dépôt de la liste a son propre groupe de cartes, une pour chacune de ses applications. Après avoir publié une nouvelle application ou version, appuyez sur **Lire de nouveau** dans le groupe pour relire tout de suite la liste du dépôt.
 2. Trouvez la carte de l'application. **À propos**, sur la carte, montre ce qu'est l'application. L'application est ajoutée à la version la plus récente que son dépôt a publiée.
 3. Quand le nom est déjà utilisé sur ce serveur, un champ **Nom sur ce serveur** apparaît, rempli d'un nom libre : gardez-le ou saisissez-en un autre, en lettres minuscules, chiffres et traits d'union.
 4. Appuyez sur **Ajouter**. Le bouton indique **Ajout en cours**, puis **Ajoutée**, à côté de **Ouvrir ses réglages**.
 
-Catena récupère l'application à cette version, vérifie son fichier compose (voir [Vérifier une application avec le panneau](#vérifier-une-application-avec-le-panneau)) et laisse l'application arrêtée; un fichier qui comporte une erreur est refusé. Pour partir d'une autre version, choisissez-la dans l'onglet **Mise à jour** de la page de l'application avant le premier démarrage.
+</Steps>
 
-Appuyez sur **Ouvrir ses réglages**, saisissez les réglages de l'application (voir [Réglages, déploiement, retrait et suppression](#réglages-déploiement-retrait-et-suppression)), puis appuyez sur **Déployer l'application** dans l'onglet **Aperçu**. L'application indique **En démarrage** tant qu'elle n'a pas répondu à sa question de disponibilité (voir [Déclarer le mode de sauvegarde et les étapes de mise à jour](#déclarer-le-mode-de-sauvegarde-et-les-étapes-de-mise-à-jour-facultatif)).
+Catena récupère l'application à cette version et laisse l'application arrêtée. Pour partir d'une autre version, choisissez-la dans l'onglet **Mise à jour** de la page de l'application avant le premier démarrage.
 
-### Réglages, déploiement, retrait et suppression
+:::caution
+Catena vérifie le fichier compose de l'application quand il le récupère (voir [Vérifier une application avec le panneau](#vérifier-une-application-avec-le-panneau)), et refuse un fichier qui comporte une erreur.
+:::
+
+Appuyez sur **Ouvrir ses réglages**, saisissez les réglages de l'application (voir [Réglages, déploiement, arrêt et suppression](#réglages-déploiement-arrêt-et-suppression)), puis appuyez sur **Déployer l'application** dans l'onglet **Aperçu**. L'application indique **En démarrage** tant qu'elle n'a pas répondu à sa question de disponibilité (voir [Déclarer le mode de sauvegarde et les étapes de mise à jour](#déclarer-le-mode-de-sauvegarde-et-les-étapes-de-mise-à-jour-facultatif)).
+
+### Réglages, déploiement, arrêt et suppression
 
 Chaque application a une page propre, qu'ouvre l'engrenage de sa carte dans **Applications** > **Applications**, avec un onglet pour chaque partie :
 
-- **Aperçu.** Le champ **Nom**, puis **Déployer l'application** (**Redéployer l'application** tant que l'application tourne) déploie le fichier de réglages et le fichier compose tels qu'ils sont. **Retirer l'application** retire les services de l'application et garde ses données, ses fichiers et ses réglages. **Supprimer l'application et ses données**, actif tant que l'application est arrêtée, efface l'application et toutes ses données, après que la page a indiqué la date de la dernière sauvegarde qui la contient (voir [Restauration](/fr/features/backup-restore-migrate/)); quand aucune sauvegarde ne la contient, la page avertit que rien ne pourra la ramener et vous demande de saisir le nom de l'application.
+- **Aperçu.** Le champ **Nom**, puis **Déployer l'application** (**Redéployer l'application** tant que l'application tourne) déploie le fichier de réglages et le fichier compose tels qu'ils sont. **Arrêter l'application** arrête les services de l'application et garde ses données, ses fichiers et ses réglages. **Supprimer l'application et ses données**, actif tant que l'application est arrêtée, efface l'application et toutes ses données, après que la page a indiqué la date de la dernière sauvegarde qui la contient (voir [Restauration](/fr/features/backup-restore-migrate/)); quand aucune sauvegarde ne la contient, la page avertit que rien ne pourra la ramener et vous demande de saisir le nom de l'application.
 - **Réglages.** **Sauvegarder maintenant** lance une sauvegarde, et la ligne au-dessus nomme la dernière sauvegarde qui contient l'application. **Ouvrir les paramètres**, affiché quand l'[interrupteur Avancé](/fr/configuration/) est activé, montre le fichier de réglages de l'application, chaque valeur telle que le fichier la contient. **Enregistrer le fichier de réglages** ne déploie rien : **Redéployer l'application** l'applique à une application qui tourne, et une application arrêtée le prend à son prochain déploiement. Après le premier démarrage de l'application, une valeur générée dont l'application garde sa propre copie demande de cocher une confirmation : changez d'abord la copie de l'application. Une valeur que l'application ne prend qu'avant son premier démarrage, comme le dossier où elle garde ses fichiers (voir [Garder les fichiers d'une application sur un disque que vous attachez](/fr/configuration/backups/#garder-les-fichiers-dune-application-sur-un-disque-que-vous-attachez)), est verrouillée une fois l'application démarrée. Une ligne que Catena écrit elle-même ne peut pas être changée.
 - **Journaux.** Les lignes les plus récentes de chaque service, dans une console (voir [Consoles](/fr/features/admin-dashboard/#consoles)).
 - **Disponibilité.** Chaque adresse de l'application, son état et sa part de chaque période (voir [Supervision et alertes](/fr/features/monitoring-alerts/)).
@@ -65,10 +77,12 @@ Un service qui porte `vps.route.host` a une **adresse** publique, et son port, q
 
 <Code code={appSkeleton} lang="yaml" />
 
+<Steps>
+
 1. **Choisir le nom de l'application.** Un nom court fait de lettres minuscules, de chiffres et de traits d'union, comme `my-app`. Le mandataire joint le service d'entrée à `my-app_web` : le nom de l'application, un trait de soulignement et la clé du service dans le fichier.
 2. **Préparer le fichier pour Docker Swarm.** Swarm refuse certaines clés compose et en ignore d'autres (règles [S1](#s1), [S2](#s2), [S3](#s3) et [S4](#s4)), et certaines clés demandent le contrôle du serveur ([X1](#x1), [X3](#x3) et [X5](#x5)). Aussi :
    - Chaque service qui monte un volume nommé ou un dossier de l'hôte porte la contrainte de placement `node.labels.catena.role==data` : swarm crée un volume vide sur un autre serveur, sans erreur.
-   - N'écrivez pas de `depends_on` : swarm n'ordonne pas les démarrages. Quand un plantage suivi d'un redémarrage fait des dégâts, l'entrypoint attend lui-même la base de données.
+   - N'écrivez pas de `depends_on` : swarm n'ordonne pas les démarrages. L'installation ou le démarrage de l'app démarre d'abord ses services de base de données et de cache, puis les autres une fois ceux-ci en bonne santé ; un redémarrage du serveur les démarre tous en même temps. Donnez au service de base de données un contrôle de santé pour que les autres attendent qu'il réponde. Quand un plantage suivi d'un redémarrage fait des dégâts, l'entrypoint attend quand même lui-même la base de données.
    - N'écrivez `deploy.restart_policy` que pour un service qui ne doit pas être relancé (`condition: none`) ou seulement après un échec (`condition: on-failure`).
    - Écrivez `tmpfs` en forme longue (`type: tmpfs`). Un montage tmpfs est `noexec` : un chemin qui doit exécuter du code est un volume.
    - Chaque service qui rejoint `catena-network` porte `cap_drop: [NET_RAW]`, pour qu'il ne puisse pas forger du trafic vers les services propres de Catena; une application qui a besoin des paquets bruts ajoute plutôt `cap_add: [NET_RAW]` ([X11](#x11)).
@@ -86,6 +100,8 @@ Un service qui porte `vps.route.host` a une **adresse** publique, et son port, q
 7. **Prévoir les données.** Les volumes nommés figurent dans chaque sauvegarde; déclarez chacun par son nom, car une restauration d'une seule application n'atteint pas un volume anonyme. Un montage lié hors de la zone des applications fait échouer la sauvegarde, sauf si vous inscrivez le dossier sous **Sauvegardes** > **Destination** > **Autres dossiers à sauvegarder** (voir [Sauvegardes et stockage S3](/fr/configuration/backups/) et la règle [X17](#x17)). Les bases de données sont copiées avant chaque sauvegarde, selon le nom de l'image : `postgres` (sous l'utilisateur de `POSTGRES_USER`), `mariadb` et `mysql` (qui exige `MARIADB_ROOT_PASSWORD` ou `MYSQL_ROOT_PASSWORD`). Les autres moteurs, comme MongoDB ou SQLite, n'ont aucune copie : servez-vous de l'exportation propre à l'application. Une sauvegarde ne met l'application en pause que si son fichier déclare un mode de sauvegarde (voir [Déclarer le mode de sauvegarde et les étapes de mise à jour](#déclarer-le-mode-de-sauvegarde-et-les-étapes-de-mise-à-jour-facultatif)).
 8. **Publier, ajouter et vérifier.** Placez le fichier dans un dépôt git, étiquetez la version, activez l'[interrupteur Avancé](/fr/configuration/), enregistrez le dépôt dans **Applications** > **Dépôts**, ajoutez l'application dans **Applications** > **Ajouter une application**, saisissez ses mots de passe et ses clés comme réglages (ils restent hors du fichier) et appuyez sur **Déployer l'application**. Ouvrez ensuite l'adresse : sa tuile figure dans **Applications** > **Applications** et sa carte sur la page d'état passe au vert (voir [Dépannage](#dépannage)).
 
+</Steps>
+
 ## Connexion avec les comptes Catena (facultatif)
 
 Une application qui prend en charge OpenID Connect peut laisser les gens se connecter avec leur compte Catena. Sur le service d'entrée, ajoutez les étiquettes `vps.auth.oidc` (voir la [référence des étiquettes](#sur-le-service-dentrée-une-seule-fois)) avec l'adresse de rappel de l'application, comme `https://my-app.yourdomain.com/auth/callback` : elle est en `https://` sur un domaine que ce serveur sert, ou le schéma propre d'une application de téléphone. Un `*`, un `http://` simple ou un `#` est refusé, et quand une étiquette est erronée, Catena ne crée ni ne modifie rien pour cette application.
@@ -98,7 +114,7 @@ Déclarez chaque valeur que le fichier lit sous la forme `${VARIABLE}` dans le b
 
 <Code code={appSettings} lang="yaml" />
 
-`first_start_only: true` sur un réglage le verrouille une fois l'application déployée; sur une clé générée, il dit que l'application lit la valeur à son premier démarrage seulement. `applied_on_deploy: true` dit que l'application reprend une valeur générée à chaque déploiement; n'en posez qu'un des deux au plus. Sans l'un ni l'autre sur une clé générée, l'application est supposée garder sa propre copie de la valeur, et un changement après le premier démarrage demande la confirmation décrite dans [Réglages, déploiement, retrait et suppression](#réglages-déploiement-retrait-et-suppression). `note` est une phrase en anglais qui devient le commentaire au-dessus de la clé dans le fichier de réglages.
+`first_start_only: true` sur un réglage le verrouille une fois l'application déployée; sur une clé générée, il dit que l'application lit la valeur à son premier démarrage seulement. `applied_on_deploy: true` dit que l'application reprend une valeur générée à chaque déploiement; n'en posez qu'un des deux au plus. Sans l'un ni l'autre sur une clé générée, l'application est supposée garder sa propre copie de la valeur, et un changement après le premier démarrage demande la confirmation décrite dans [Réglages, déploiement, arrêt et suppression](#réglages-déploiement-arrêt-et-suppression). `note` est une phrase en anglais qui devient le commentaire au-dessus de la clé dans le fichier de réglages.
 
 ## Déclarer le mode de sauvegarde et les étapes de mise à jour (facultatif)
 
@@ -196,8 +212,11 @@ Déclarez les variables comme réglages. `NEXTCLOUD_DATA_LOCATION` vaut `nc-data
 - **Stockage.** `nc-data` contient les fichiers des utilisateurs et `nc-html` l'arborescence du code : persistée, elle fait mettre à niveau un conteneur recréé, plutôt que le réinstaller par-dessus des données vivantes.
 - **Placement.** `app`, `db` et `cron` montent des volumes : les trois sont épinglés au nœud de données.
 - **Attente de la base.** L'entrypoint ouvre une vraie connexion à la base avant de passer la main à l'entrypoint de l'image : une boucle de plantages et de redémarrages n'est pas sûre pour Nextcloud.
-- **Taille des morceaux.** Cloudflare plafonne le corps d'une requête à 100 Mo sur ses forfaits Free et Pro, si bien que le morceau de téléversement par défaut de Nextcloud, de 100 Mio, échoue en périphérie : 80 Mio (`83886080`) laisse de la marge.
 - **Accès.** `vps.auth.mode=public` laisse la connexion propre à Nextcloud aux commandes, ce qui garde fonctionnels les liens de partage.
+
+:::note[Taille des morceaux]
+Cloudflare plafonne le corps d'une requête à 100 Mo sur ses forfaits Free et Pro, si bien que le morceau de téléversement par défaut de Nextcloud, de 100 Mio, échoue en périphérie : 80 Mio (`83886080`) laisse de la marge.
+:::
 
 Les étiquettes `vps.auth.oidc` sur `app` ont pour adresse de retour l'adresse de rappel de Nextcloud, `https://nextcloud.yourdomain.com/apps/user_oidc/code`. Quand la tuile affiche **connexion prête**, lisez les trois valeurs dans le fichier `.env` du dossier de l'application et enregistrez le fournisseur avec `occ`, exécuté dans le conteneur `app`, l'identifiant et le secret remplaçant les deux valeurs fictives. Vous pouvez répéter la commande.
 
@@ -220,7 +239,7 @@ Un constat est une **erreur** quand le déploiement échoue, que des données so
 |---|---|---|
 | <a id="s0"></a>S0 | erreur | Le fichier n'est pas un YAML valide, n'est pas un fichier compose, n'a aucun service, ou a un service qui n'est pas une suite de clés. |
 | <a id="s1"></a>S1 | erreur | Une clé qui fait refuser tout le fichier par Swarm : `mem_limit`, `memswap_limit`, `cpus`, `cpu_shares`, `volumes_from`, `profiles`, `scale`. Les limites vont dans `deploy.resources.limits`, le nombre de répliques dans `deploy.replicas`. |
-| <a id="s2"></a>S2 | avertissement | Une clé que Swarm ignore, comme `depends_on`, `restart`, `container_name`, `expose`, `links`, `build`, `network_mode`, la forme courte de `tmpfs`. |
+| <a id="s2"></a>S2 | avertissement | Une clé que Swarm ignore, comme `depends_on`, `restart`, `container_name`, `expose`, `links`, `build`, `network_mode`, la forme courte de `tmpfs`. Catena démarre d'abord les services de base de données et de cache : `depends_on` n'est pas nécessaire. |
 | <a id="s3"></a>S3 | erreur | Un port publié par le maillage de routage, qui remplace l'adresse de chaque visiteur. Utilisez `mode: host`. |
 | <a id="s4"></a>S4 | erreur | Une entrée `configs` dont le contenu vient d'un fichier ou d'un texte en ligne. Seuls les `configs` `external: true` sont acceptés. Il en va de même d'une entrée `secrets` dont le contenu vient d'un fichier et d'un `env_file` : le serveur les lit avec les droits d'administrateur. |
 | <a id="s5"></a>S5 | erreur | Le script d'un `entrypoint` ou d'un `command` en ligne (`python -c`, `sh -c`, `bash -c`) n'est pas valide dans son langage. |

@@ -60,6 +60,18 @@ export default defineConfig({
         baseUrl: "https://github.com/catenahq/docs/edit/HEAD/",
       },
       plugins: [starlightLinksValidator()],
+      expressiveCode: {
+        // Code blocks sit on the card surface, like the content around them.
+        styleOverrides: {
+          codeBackground: "var(--catena-surface-card)",
+          borderColor: "var(--catena-surface-border)",
+          frames: {
+            editorBackground: "var(--catena-surface-card)",
+            terminalBackground: "var(--catena-surface-card)",
+            editorActiveTabBackground: "var(--catena-surface-card)",
+          },
+        },
+      },
       lastUpdated: true,
       defaultLocale: "en",
       locales: {
@@ -126,6 +138,7 @@ export default defineConfig({
           label: "Apps",
           translations: { fr: "Applications" },
           items: [
+            { slug: "catalog" },
             { slug: "configure-apps" },
           ],
         },
