@@ -39,13 +39,13 @@ jobs:
           path: docs
           persist-credentials: false
       - name: Check out sibling contracts
-        uses: catenahq/contracts/.github/actions/checkout-sibling@ede5b1277e10a673fd5ff7791e4abfd20dbd3738 # main
+        uses: catenahq/contracts/.github/actions/checkout-sibling@72f4c9aa20e29cae356fe78f412f9861ea6d7ad5 # main
         with:
           repository: catenahq/contracts
           path: contracts
           lock: docs/.github/catenahq.lock
       - name: Check out sibling catena-templates
-        uses: catenahq/contracts/.github/actions/checkout-sibling@ede5b1277e10a673fd5ff7791e4abfd20dbd3738 # main
+        uses: catenahq/contracts/.github/actions/checkout-sibling@72f4c9aa20e29cae356fe78f412f9861ea6d7ad5 # main
         with:
           repository: catenahq/catena-templates
           path: catena-templates
