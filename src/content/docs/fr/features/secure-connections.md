@@ -11,7 +11,7 @@ Tout le trafic web atteint le serveur par un tunnel Cloudflare chiffré : aucun 
 
 **Changement de domaine.** Appliquer un domaine dans **Paramètres du serveur** > **Domaine** remplace le tunnel par un nouveau. Les applications sont indisponibles quelques minutes pendant que les paramètres enregistrés sont appliqués sous le domaine. Tant que vous n'avez appliqué aucun domaine, rien n'est publié et vous atteignez le panneau par un transfert de port SSH.
 
-**Voie d'administration.** Le tailnet est facultatif. **Sécurité** > **Réseau privé et SSH** accepte un client OAuth Tailscale hébergé ou un serveur Headscale auto-hébergé. Les identifiants sont vérifiés sur le serveur avant d'être enregistrés. Si vous ne choisissez aucun réseau privé, le SSH par clé sur l'adresse publique reste la voie d'accès.
+**Voie d'administration.** Le tailnet est facultatif. Ouvrez **Sécurité** > **Réglages** pour configurer un client OAuth Tailscale hébergé ou un serveur Headscale auto-hébergé. Les identifiants sont vérifiés sur le serveur avant d'être enregistrés. Si vous ne choisissez aucun réseau privé, le SSH par clé sur l'adresse publique reste la voie d'accès.
 
 **SSH public.** Le SSH est toujours par clé seulement : pas de connexion root, pas de mots de passe. Le port 22 reste ouvert jusqu'à ce que vous cochiez **Fermer le SSH sur le port public 22**, option offerte seulement quand le tailnet est actif. Si le tailnet reste ensuite inactif plus de 5 minutes, l'hôte rouvre le port : un tailnet défaillant ne peut donc pas verrouiller votre accès.
 
