@@ -51,7 +51,7 @@ The maintenance runs its steps in a fixed order. It resumes by itself if a resta
 4. **Restore test.** Restores the latest snapshot into a scratch area and checks it. Off by default, because the restore test has its own schedule (see [The jobs](#the-jobs)).
 5. **Backup repository check.** Verifies the repository's metadata.
 6. **Offsite copy.**
-7. **Offsite copy check.**
+7. **Offsite copy check.** Reads back a few small files of the offsite copy to check that it opens and holds a backup. It always runs, and is skipped while no offsite copy is declared or the subscription does not include the offsite copy.
 8. **Health check before the updates.** Reads the uptime check. A service of Catena or an address of an application that is down stops the maintenance; an address you added under [Uptime check](/en/configuration/alerts/#uptime-check) never does. When the uptime check has not run lately, the step logs it and the maintenance goes on.
 9. **Server package scan.** Lists security advisories flagged in the server's own packages (informational).
 10. **Updates.** Updates the server's containers and the deployed applications (see [Updates](/en/configuration/updates/)).
@@ -67,32 +67,31 @@ A configured backup that fails, or fails its repository check (or its restore te
 
 ### Choosing the steps
 
-Open **Maintenance** > **Schedule and steps**: the **Maintenance** section comes first. Under **Steps**, at the end of that section, each step is a box with a one-line summary, in the order it runs:
+Open **Maintenance** > **Schedule and steps**: the **Maintenance** section comes first. Each step is a box in the **Maintenance** column, in the order it runs; the help beside its name gives its summary:
 
 1. **Backup**
 2. **Restore test**
 3. **Backup repository check**
 4. **Offsite copy**
-5. **Offsite copy check**
-6. **Health check before the updates**
-7. **Server package scan**
-8. **Updates**
-9. **Image scan**
-10. **Vulnerability watch**
-11. **Docker engine upgrade**
-12. **Restart**
+5. **Health check before the updates**
+6. **Server package scan**
+7. **Updates**
+8. **Image scan**
+9. **Vulnerability watch**
+10. **Docker engine upgrade**
+11. **Restart**
 
-Every step is on except **Restore test** and **Vulnerability watch**. The disk space check at the start and the cleanup of old image layers at the end always run and have no box. To leave a step out, untick its box and press **Save schedules**: the maintenance skips it at every run. To put it back, tick the box and save again.
+Every step is on except **Restore test** and **Vulnerability watch**. The disk space check at the start, the offsite copy check and the cleanup of old image layers at the end always run and have no box. To leave a step out, untick its box and press **Save schedules**: the maintenance skips it at every run. To put it back, tick the box and save again.
 
 Some choices are held or refused:
 
 - While the offsite copy is on and an offsite copy is declared (see [Offsite copies](/en/configuration/backups/#offsite-copies)), **Backup repository check** stays ticked and greyed, with the reason "This step stays on while the offsite copy is on: the copy goes to storage nothing can delete from, so it runs only after the backup repository has passed its check." Once saved, it stays ticked after the offsite copy is off, until you untick it and save again.
 - The restore test runs either as a step or on its own schedule, never both. Ticking **Restore test** while its own schedule is on, or turning that schedule on while the step is ticked, is refused with "The restore test runs either in the maintenance or on its own schedule, not both. Turn one of them off." Turn one of the two off and save again.
-- On Catena Pro, **Offsite copy** and **Offsite copy check** are greyed, because the offsite copy needs Catena Business.
-- With no offsite copy declared, **Offsite copy** shows the hint "No offsite copy is declared on the Offsite copies tab, so this step copies nothing."
+- On Catena Pro, **Offsite copy** is greyed, because the offsite copy needs Catena Business.
+- With no offsite copy declared, **Offsite copy** shows a red **Nothing to copy** badge while its box is ticked. Its help reads "No offsite copy is declared on the Offsite copies tab, so this step copies nothing."
 - The vulnerability watch runs either as a step or on its own schedule, never both. Ticking **Vulnerability watch** while its own schedule is on, or turning that schedule on while the step is ticked, is refused with "The vulnerability watch runs either in the maintenance or on its own schedule, not both. Turn one of them off." and the page reads "Nothing was saved. The steps of the maintenance below say why." Turn one of the two off and save again.
 
-Five combinations save, with a warning under the list:
+Four combinations save, with a warning under the list:
 
 | Combination | Warning |
 |---|---|
@@ -100,7 +99,6 @@ Five combinations save, with a warning under the list:
 | **Backup** on, and no restore test scheduled (the step is off and the **Restore test** job is off) | "No restore test is scheduled. A backup that cannot be restored is found only when it is needed. Turn on the restore test, on its own schedule or as a step here." |
 | **Backup** on, **Backup repository check** off | "The backup repository is not checked after the backup. Damage in the backup storage is found only when a backup is restored." |
 | **Updates** or **Docker engine upgrade** on, **Health check before the updates** off | "The health check before the updates is off. An update can land on a service that is already down, and the comparison that decides whether to put the previous version back then cannot tell that the update broke it." |
-| **Offsite copy** on, **Offsite copy check** off | "The offsite copy check is off. Nothing proves the offsite copy can be read back, so a copy that cannot be restored is found only when it is needed, and the updates do not wait for that proof." |
 
 While the maintenance is on and runs **Updates** or **Docker engine upgrade** with **Backup** left out, the bell in the top bar of every admin page lists an error: "The maintenance updates this server with its backup step left out. A failed update or database migration could cause permanent data loss. Turn the backup step back on in Maintenance, under Schedule and steps." The alert links to the list of steps.
 
@@ -118,17 +116,14 @@ The **Log** (**Reports and logs** > **Log**) records the result of each run, and
 | The maintenance takes its backup with no restore test scheduled on the Schedule and retention tab, under Backups. A backup that cannot be restored is found only when it is needed. |
 | The maintenance takes its backup with the backup repository check left out of its steps. Damage in the backup storage is found only when a backup is restored. |
 | The maintenance runs its updates with the health check before the updates left out of its steps. An update can land on a service that is already down, and the check after it then cannot tell whether the update broke it. |
-| The maintenance makes its offsite copy with the offsite copy check left out of its steps. Nothing proves the copy can be read back, and the updates do not wait for that proof. |
 
 The step named in a failed run is the one that stopped it, or else the first that failed.
 
 The maintenance reports each run to the dashboard's alerts, so when a run fails or does not run, the server raises an alert in the row **A scheduled job is late** (see [Alerts](/en/configuration/alerts/)). It reports to the backup only while **Backup** is a step, and to the offsite copy only while **Offsite copy** is.
 
-### Offsite copy and the restore test
+### Before the offsite copy
 
 Before every copy of this server's backup repository, the offsite copy removes the backups past the retention numbers and checks the repository. When the check fails, nothing is copied: the copy goes to storage nothing can delete from, so a damaged repository must not land there. The skipped copy raises an alert (see [Alerts](/en/configuration/alerts/)). To put a damaged repository back, see [Put a bucket back from its offsite copy](/en/configuration/restore-and-migrate/#put-a-bucket-back-from-its-offsite-copy).
-
-Under the **Offsite copy** section, the box **Copy only a backup that passed a restore test** makes the copy wait for a restore test of the newest backup. When the newest backup has not passed one, the offsite copy runs a restore test first and copies nothing if it fails. The box is off by default: a backup that was never restore-tested is not thereby damaged.
 
 ## Schedule syntax
 
@@ -146,12 +141,12 @@ On Catena Pro and Catena Business, there is no limit on how often a job runs. Wi
 
 ### Check tool
 
-On **Maintenance** > **Schedule and steps**, under **Check a schedule**, type an expression and press **Check**. The panel replies "Read as: `<normalized form>`" and the next three run times, before anything is saved. Each job also has its own **Check** button and a read-only **Next runs** line. A value you check stays on the page, marked "Not saved", until you save it. An invalid expression is refused.
+On **Maintenance** > **Schedule and steps**, under **Check a schedule**, type an expression and press **Check**. The panel replies "Read as: `<normalized form>`" and the next three run times, before anything is saved. Each job's **Schedule** field is also checked when you leave it: an expression that is refused shows the reason in red under the field. A value you check stays on the page, marked "Not saved", until you save it. An invalid expression is refused.
 
 ## Turning a job on
 
 1. Open the tab of the job (see the list at the top of this page).
-2. In the job's section, edit **Schedule** if the default does not suit, and tick **Run on this schedule**.
+2. In the job's section, edit **Schedule** if the default does not suit, and tick its box in the **Own schedule** column.
 3. Press **Save schedules**. The page confirms with "Schedules saved and applied to this server." A refusal reads "This server did not accept the schedule." followed by the reason.
 
 Saving also sets when the dashboard expects each job to report: a job is late when it reports no run by its new schedule plus a margin (see [Alerts](/en/configuration/alerts/)). A job that is turned off, or that your edition does not run, is never late.

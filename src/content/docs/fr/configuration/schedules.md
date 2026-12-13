@@ -51,7 +51,7 @@ La maintenance exécute ses étapes dans un ordre fixe. Elle reprend d'elle-mêm
 4. **Test de restauration.** Restaure le dernier instantané dans une zone temporaire et le contrôle. Désactivée par défaut, parce que le test de restauration a son propre horaire (voir [Les tâches](#les-tâches)).
 5. **Vérification du dépôt de sauvegarde.** Vérifie les métadonnées du dépôt.
 6. **Copie hors site.**
-7. **Vérification de la copie hors site.**
+7. **Vérification de la copie hors site.** Relit quelques petits fichiers de la copie hors site pour vérifier qu'elle s'ouvre et contient une sauvegarde. Elle s'exécute toujours, et elle est sautée tant qu'aucune copie hors site n'est déclarée ou que l'abonnement n'inclut pas la copie hors site.
 8. **Contrôle de santé avant les mises à jour.** Lit la vérification de disponibilité. Un service de Catena ou une adresse d'application en panne arrête la maintenance; une adresse que vous avez ajoutée sous [Vérification de disponibilité](/fr/configuration/alerts/#vérification-de-disponibilité) ne l'arrête jamais. Quand la vérification de disponibilité ne s'est pas exécutée récemment, l'étape le consigne et la maintenance se poursuit.
 9. **Analyse des paquets du serveur.** Liste les avis de sécurité signalés dans les paquets du serveur (à titre informatif).
 10. **Mises à jour.** Met à jour les conteneurs du serveur et les applications déployées (voir [Mises à jour](/fr/configuration/updates/)).
@@ -67,32 +67,31 @@ Une sauvegarde configurée qui échoue, ou dont la vérification du dépôt (ou 
 
 ### Choisir les étapes
 
-Ouvrez **Maintenance** > **Horaire et étapes** : la section **Maintenance** vient en premier. Sous **Étapes**, à la fin de cette section, chaque étape est une case accompagnée d'un résumé d'une ligne, dans l'ordre où elle s'exécute :
+Ouvrez **Maintenance** > **Horaire et étapes** : la section **Maintenance** vient en premier. Chaque étape est une case de la colonne **Maintenance**, dans l'ordre où elle s'exécute; l'aide à côté de son nom en donne le résumé :
 
 1. **Sauvegarde**
 2. **Test de restauration**
 3. **Vérification du dépôt de sauvegarde**
 4. **Copie hors site**
-5. **Vérification de la copie hors site**
-6. **Contrôle de santé avant les mises à jour**
-7. **Analyse des paquets du serveur**
-8. **Mises à jour**
-9. **Analyse des images**
-10. **Veille des vulnérabilités**
-11. **Mise à niveau du moteur Docker**
-12. **Redémarrage**
+5. **Contrôle de santé avant les mises à jour**
+6. **Analyse des paquets du serveur**
+7. **Mises à jour**
+8. **Analyse des images**
+9. **Veille des vulnérabilités**
+10. **Mise à niveau du moteur Docker**
+11. **Redémarrage**
 
-Toutes les étapes sont activées, sauf **Test de restauration** et **Veille des vulnérabilités**. La vérification de l'espace disque au début et le nettoyage des anciennes couches d'images à la fin s'exécutent toujours et n'ont pas de case. Pour retirer une étape, décochez sa case et appuyez sur **Enregistrer les horaires** : la maintenance la saute à chaque exécution. Pour la remettre, cochez la case et enregistrez de nouveau.
+Toutes les étapes sont activées, sauf **Test de restauration** et **Veille des vulnérabilités**. La vérification de l'espace disque au début, la vérification de la copie hors site et le nettoyage des anciennes couches d'images à la fin s'exécutent toujours et n'ont pas de case. Pour retirer une étape, décochez sa case et appuyez sur **Enregistrer les horaires** : la maintenance la saute à chaque exécution. Pour la remettre, cochez la case et enregistrez de nouveau.
 
 Certains choix sont imposés ou refusés :
 
 - Tant que la copie hors site est activée et qu'une copie hors site est déclarée (voir [Copies hors site](/fr/configuration/backups/#copies-hors-site)), **Vérification du dépôt de sauvegarde** reste cochée et grisée, avec la raison "Cette étape reste active tant que la copie hors site l'est : la copie va vers un stockage dont rien ne peut être supprimé, elle ne s'exécute donc qu'après la réussite de la vérification du dépôt de sauvegarde." Une fois enregistrée, elle reste cochée après la désactivation de la copie hors site, jusqu'à ce que vous la décochiez et enregistriez de nouveau.
 - Le test de restauration s'exécute soit comme étape, soit selon son propre horaire, jamais les deux. Cocher **Test de restauration** alors que son propre horaire est activé, ou activer cet horaire alors que l'étape est cochée, est refusé avec "Le test de restauration s'exécute soit dans la maintenance, soit selon son propre horaire, pas les deux. Désactiver l'un des deux." Désactivez l'un des deux et enregistrez de nouveau.
-- Avec Catena Pro, **Copie hors site** et **Vérification de la copie hors site** sont grisées, parce que la copie hors site demande Catena Business.
-- Sans copie hors site déclarée, **Copie hors site** affiche l'indication "Aucune copie hors site n'est déclarée dans l'onglet Copies hors site : cette étape ne copie donc rien."
+- Avec Catena Pro, **Copie hors site** est grisée, parce que la copie hors site demande Catena Business.
+- Sans copie hors site déclarée, **Copie hors site** affiche une pastille rouge **Rien à copier** tant que sa case est cochée. Son aide indique "Aucune copie hors site n'est déclarée dans l'onglet Copies hors site : cette étape ne copie donc rien."
 - La veille des vulnérabilités s'exécute soit comme étape, soit selon son propre horaire, jamais les deux. Cocher **Veille des vulnérabilités** alors que son propre horaire est activé, ou activer cet horaire alors que l'étape est cochée, est refusé avec "La veille des vulnérabilités s'exécute soit dans la maintenance, soit selon son propre horaire, pas les deux. Désactiver l'un des deux." et la page indique "Rien n'a été enregistré. Les étapes de la maintenance, plus bas, en donnent la raison." Désactivez l'un des deux et enregistrez de nouveau.
 
-Cinq combinaisons s'enregistrent, avec un avertissement sous la liste :
+Quatre combinaisons s'enregistrent, avec un avertissement sous la liste :
 
 | Combinaison | Avertissement |
 |---|---|
@@ -100,7 +99,6 @@ Cinq combinaisons s'enregistrent, avec un avertissement sous la liste :
 | **Sauvegarde** activée, et aucun test de restauration planifié (l'étape est désactivée et la tâche **Test de restauration** l'est aussi) | "Aucun test de restauration n'est planifié. Une sauvegarde impossible à restaurer n'est découverte qu'au moment où on en a besoin. Activez le test de restauration, selon son propre horaire ou comme étape ici." |
 | **Sauvegarde** activée, **Vérification du dépôt de sauvegarde** désactivée | "Le dépôt de sauvegarde n'est pas vérifié après la sauvegarde. Un dommage dans le stockage des sauvegardes n'est découvert qu'au moment d'une restauration." |
 | **Mises à jour** ou **Mise à niveau du moteur Docker** activées, **Contrôle de santé avant les mises à jour** désactivé | "Le contrôle de santé avant les mises à jour est désactivé. Une mise à jour peut s'appliquer à un service déjà en panne, et la comparaison qui décide de remettre la version précédente ne peut alors pas savoir que la mise à jour l'a cassé." |
-| **Copie hors site** activée, **Vérification de la copie hors site** désactivée | "La vérification de la copie hors site est désactivée. Rien ne prouve que la copie hors site peut être relue : une copie impossible à restaurer n'est découverte qu'au moment où on en a besoin, et les mises à jour n'attendent pas cette preuve." |
 
 Tant que la maintenance est activée et exécute **Mises à jour** ou **Mise à niveau du moteur Docker** avec **Sauvegarde** retirée, la cloche de la barre du haut de chaque page d'administration liste une erreur : "La maintenance met ce serveur à jour sans son étape de sauvegarde. Une mise à jour ou une migration de base de données ratée pourrait entraîner une perte de données définitive. Réactiver l'étape de sauvegarde dans Maintenance, sous Horaire et étapes." L'alerte mène à la liste des étapes.
 
@@ -118,17 +116,14 @@ Le **Journal** (**Rapports et journaux** > **Journal**) consigne le résultat de
 | La maintenance fait sa sauvegarde sans qu'aucun test de restauration soit planifié dans l'onglet Horaire et conservation, sous Sauvegardes. Une sauvegarde impossible à restaurer n'est découverte qu'au moment où on en a besoin. |
 | La maintenance fait sa sauvegarde sans la vérification du dépôt de sauvegarde, retirée de ses étapes. Un dommage dans le stockage des sauvegardes n'est découvert qu'au moment d'une restauration. |
 | La maintenance applique ses mises à jour sans le contrôle de santé avant les mises à jour, retiré de ses étapes. Une mise à jour peut s'appliquer à un service déjà en panne, et le contrôle qui la suit ne peut alors pas savoir si elle l'a cassé. |
-| La maintenance fait sa copie hors site sans la vérification de la copie hors site, retirée de ses étapes. Rien ne prouve que la copie peut être relue, et les mises à jour n'attendent pas cette preuve. |
 
 L'étape nommée pour une exécution en échec est celle qui l'a arrêtée, sinon la première qui a échoué.
 
 La maintenance signale chaque exécution aux alertes du tableau de bord : quand une exécution échoue ou n'a pas lieu, le serveur déclenche donc une alerte dans la ligne **Une tâche planifiée est en retard** (voir [Alertes](/fr/configuration/alerts/)). Elle ne se signale à la sauvegarde que tant que **Sauvegarde** est une étape, et à la copie hors site que tant que **Copie hors site** en est une.
 
-### Copie hors site et test de restauration
+### Avant la copie hors site
 
 Avant chaque copie du dépôt de sauvegarde de ce serveur, la copie hors site supprime les sauvegardes au-delà des nombres de conservation et vérifie le dépôt. Quand la vérification échoue, rien n'est copié : la copie va vers un stockage dont rien ne peut être supprimé, et un dépôt endommagé ne doit pas s'y retrouver. La copie sautée déclenche une alerte (voir [Alertes](/fr/configuration/alerts/)). Pour remettre en place un dépôt endommagé, voir [Remettre un seau en place depuis sa copie hors site](/fr/configuration/restore-and-migrate/#remettre-un-seau-en-place-depuis-sa-copie-hors-site).
-
-Dans la section **Copie hors site**, la case **Ne copier qu'une sauvegarde qui a réussi un test de restauration** fait attendre à la copie un test de restauration de la plus récente sauvegarde. Quand la plus récente sauvegarde n'en a pas réussi, la copie hors site exécute d'abord un test de restauration et ne copie rien s'il échoue. La case est désactivée par défaut : une sauvegarde jamais testée par une restauration n'est pas pour autant endommagée.
 
 ## Syntaxe des horaires
 
@@ -146,12 +141,12 @@ Avec Catena Pro et Catena Business, la fréquence d'exécution d'une tâche n'a 
 
 ### Outil de vérification
 
-Dans **Maintenance** > **Horaire et étapes**, sous **Vérifier un horaire**, saisissez une expression et appuyez sur **Vérifier**. Le panneau répond "Interprété comme : `<forme normalisée>`" et donne les trois prochaines exécutions, avant tout enregistrement. Chaque tâche a aussi son propre bouton **Vérifier** et une ligne **Prochaines exécutions** en lecture seule. Une valeur vérifiée reste sur la page, marquée "Non enregistré", jusqu'à ce que vous l'enregistriez. Une expression invalide est refusée.
+Dans **Maintenance** > **Horaire et étapes**, sous **Vérifier un horaire**, saisissez une expression et appuyez sur **Vérifier**. Le panneau répond "Interprété comme : `<forme normalisée>`" et donne les trois prochaines exécutions, avant tout enregistrement. Le champ **Horaire** de chaque tâche est aussi vérifié quand vous le quittez : une expression refusée affiche la raison en rouge sous le champ. Une valeur vérifiée reste sur la page, marquée "Non enregistré", jusqu'à ce que vous l'enregistriez. Une expression invalide est refusée.
 
 ## Activer une tâche
 
 1. Ouvrez l'onglet de la tâche (voir la liste en haut de cette page).
-2. Dans la section de la tâche, modifiez **Horaire** si la valeur par défaut ne convient pas, et cochez **Exécuter selon cet horaire**.
+2. Dans la section de la tâche, modifiez **Horaire** si la valeur par défaut ne convient pas, et cochez sa case dans la colonne **Horaire propre**.
 3. Appuyez sur **Enregistrer les horaires**. La page confirme par "Horaires enregistrés et appliqués à ce serveur." Un refus affiche "Ce serveur n'a pas accepté l'horaire.", suivi de la raison.
 
 L'enregistrement règle aussi le moment où le tableau de bord attend le signalement de chaque tâche : une tâche est en retard quand elle ne signale aucune exécution à son nouvel horaire plus une marge (voir [Alertes](/fr/configuration/alerts/)). Une tâche désactivée, ou que votre édition n'exécute pas, n'est jamais en retard.
