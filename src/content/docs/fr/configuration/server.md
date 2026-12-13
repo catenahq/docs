@@ -3,6 +3,12 @@ title: "Paramètres du serveur"
 description: "Fuseau horaire et paramètres régionaux, application des paramètres enregistrés au serveur et emplacement de la trousse de reprise après sinistre."
 ---
 
+## Domaine, réseau et connexion
+
+- Dans **Paramètres du serveur** > **Domaine**, saisissez d'abord le jeton d'API Cloudflare. Le panneau le vérifie auprès de Cloudflare et propose les domaines auxquels il donne accès. Tant que vous n'avez pas appliqué de domaine, accédez au panneau par le transfert SSH. Dans **Sous-domaines des applications d'infrastructure**, saisissez seulement le nom qui précède le domaine, comme `auth`. Voir [Domaine et Cloudflare](/fr/configuration/domain/).
+- Dans **Sécurité** > **Réglages**, choisissez le réseau privé que le serveur doit joindre. Le panneau vérifie les réglages auprès du fournisseur avant de les enregistrer. Si vous ne choisissez aucun réseau privé, conservez l'accès SSH par clé sur l'adresse publique. Voir [Accès administrateur et réseau privé](/fr/configuration/admin-access/).
+- Dans le même onglet **Réglages**, exigez une application d'authentification à la connexion si vous voulez un deuxième facteur. Cette exigence s'applique aux comptes nouveaux et existants, y compris ceux qui administrent le service de connexion. Chaque personne configure l'application à sa prochaine connexion. Voir [Connexion et personnes](/fr/configuration/sign-in-and-people/).
+
 ## Fuseau horaire et paramètres régionaux
 
 **Paramètres du serveur** > **Heure et langue**, dans **Fuseau horaire et paramètres régionaux**, fixe le fuseau horaire du serveur et les paramètres régionaux de ses sessions en ligne de commande. Ils déterminent l'horodatage des journaux et des tâches planifiées. Ils ne changent pas la langue du panneau, que chaque visiteur choisit.
@@ -21,7 +27,6 @@ La section se termine par **Enregistrer et appliquer**. Un nom qui n'est pas un 
 ### Ce qui s'affiche
 
 - **Dernière application** : un horodatage, ou "pas encore".
-- **Automatique** : "Oui, selon l'horaire réglé dans les Paramètres du serveur, sous Mises à jour et configuration." ou "Non. Se déclenche uniquement depuis cette page."
 - En cours : "Application des paramètres enregistrés au serveur." Certains services redémarrent pendant l'opération, donc des parties du serveur peuvent être brièvement indisponibles. L'opération se poursuit même si vous fermez la page.
 - Pendant que Catena applique les paramètres enregistrés, la cloche de la barre du haut de chaque page d'administration liste la tâche "Application des réglages" sous **Travaux en cours**. Les sections de paramètres dont l'enregistrement attend la fin de l'opération, et les actions qui attendraient derrière elle, comme **Redémarrer ce serveur**, sont grisées et indiquent "Indisponible pendant que Catena applique les paramètres enregistrés". Les autres sections restent modifiables, et leur enregistrement attend la fin de l'opération avant de s'appliquer.
 - Pendant que le serveur se vérifie après l'application : "Les paramètres sont appliqués. Le serveur se vérifie lui-même; les autres changements attendent la fin."
@@ -47,8 +52,6 @@ Le formulaire est masqué pendant une exécution ou quand le serveur ne peut pas
 ### Fichiers gérés par Catena
 
 Les fichiers que Catena gère sur le serveur sont remis à leur contenu prévu à chaque exécution : les modifications faites à la main dans ces fichiers ne survivent donc pas. Changez plutôt dans le panneau les réglages destinés à être modifiés, où la valeur est stockée et survit à l'exécution. Les lignes que vous ajoutez à la main aux clés SSH autorisées du compte `ops` font exception : elles restent. Voir [Accès administrateur et réseau privé](/fr/configuration/admin-access/).
-
-La même configuration peut aussi s'exécuter selon un horaire, réglé dans la tâche **Configuration du serveur** du même onglet. Voir [Horaires](/fr/configuration/schedules/).
 
 ## Trousse de reprise après sinistre
 

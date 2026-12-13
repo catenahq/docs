@@ -11,7 +11,7 @@ Debian's unattended upgrades is the only thing that applies OS packages: securit
 
 ## Maintenance
 
-On Catena Pro and Catena Business, **Maintenance** > **Schedule and steps** (off by default, 03:00 when turned on) runs its steps in order: a free-disk check, a backup, a restore check, a check of the backup repository, the offsite copy, an uptime health gate, container updates, a vulnerability scan, the Docker engine upgrade and the restart if due. The maintenance stops before any update when the disk floor, the backup, its verification or the health gate fails, and it resumes after a reboot. Without a configured backup, updates still run and the bell lists a warning that there is nothing to return to. You choose which steps run, and a warning appears when a combination is unsafe (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)).
+On Catena Pro and Catena Business, open **Maintenance** > **Schedules** to choose the steps of the maintenance. The maintenance stops before any update when the free disk check, the backup, its verification or the health check fails, and it resumes after a reboot. Without a configured backup, updates still run and the bell warns that there is nothing to return to. See [Choosing the steps](/en/configuration/schedules/#choosing-the-steps).
 
 ## App updates
 
@@ -24,7 +24,7 @@ On Catena Pro and Catena Business, **Maintenance** > **Schedule and steps** (off
 - **CVE remediation (Catena Pro).** Before an update, the candidate versions are scanned. A version that adds a new high or critical CVE is skipped in favour of a lower clean version, or the update waits. A newer version that removes a CVE from the running one is applied without the waiting period.
 - **Emergency patch.** A person confirms a patch from the Vulnerabilities page on every edition, and Catena Pro or Catena Business patches the exploited vulnerabilities by itself, Catena's own services included (see [Patch a vulnerability](/en/configuration/vulnerabilities/#patch-a-vulnerability)).
 - **Rollback.** After each change, the server's health is compared with its state before. On a regression the previous version is restored and the failed version is set aside, so the next run tries the next version up. An app with a database gets a dump before the update that is replayed on rollback. An app whose new version upgrades its code, configuration and add-ons in place (Nextcloud) also gets a copy of them, put back on rollback; its users' files stay as they are.
-- **Log.** The **Log** (**Reports and logs** > **Log**) records backups, updates, rollbacks, vulnerability changes and restarts.
+- **Progress and history.** Follow the run in the top-bar bell. Find its result in **Reports and logs** > **History**. To see operating-system packages waiting to be installed, open [Maintenance > System packages](/en/configuration/updates/#operating-system).
 
 ## Panel and Docker engine
 

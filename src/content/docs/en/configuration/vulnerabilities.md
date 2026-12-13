@@ -13,15 +13,15 @@ A server reports known vulnerabilities (published CVEs) in two places: the softw
 
 ## Where findings show
 
-### Known vulnerabilities card
+### Known vulnerabilities
 
-On the **Overview**, the **Known vulnerabilities** card reads what the vulnerability watch found (see [Security alerts](#security-alerts-every-edition)), on every edition. Its big number is the count of applications to update: those with an update on offer that moves an image carrying a vulnerability the watch alerts on and that has a fixed version. An application has an update on offer when its card shows one: "Update available", or the update the maintenance offers an app added from a repository, which moves every image of the app, where "Update available" moves the image of the app's main address. An app whose folder or settings cannot be read has none. The dot beside it is red while attackers exploit any vulnerability the watch found, amber while the watch alerts on one, and green otherwise. When the big number is above 0, the card reads "Check the Applications tab to find which app needs an update." and offers **Open Applications**. It adds "A fix exists for the package, with no update on offer yet, in `<count>`." for alerting findings fixed in their package that no update on offer moves, and "No fix yet in `<count>`." for those with no fixed version; each alerting vulnerability is in exactly one of the three counts. When the big number and the first of these two are both 0, it reads "No application needs an update for a known vulnerability." Under "Checked `<time>`.", the link **All vulnerabilities**. Before the watch has run, the card reads "Not measured yet", and when the watch has not checked for a while, it says since when. When no email can be sent, it warns you to set outgoing mail in **Server settings**, under **Mail**.
+Open [Security > Vulnerabilities](#vulnerabilities-tab) to see what the watch found. To find out whether you can apply a fix, open the application's **Vulnerabilities** tab or check its card in **Apps** > **Applications**.
 
 The counts of critical and high vulnerabilities with a published fix, from a Trivy scan of every image of a running container, show in the Compliance report and the Monthly report (Catena Business). A finding there means a fixed version exists upstream, even if the application's image does not carry it yet. Each report lists at most 200 findings. On the first of each month it is archived, and the last three monthly archives are kept on the server.
 
-### Log events
+### Events in History
 
-The **Log** (**Reports and logs** > **Log**) records changes in the advisories, from both scans:
+**Reports and logs** > **History** records changes in the advisories from both scans:
 
 | Event | Source |
 |---|---|
@@ -56,7 +56,7 @@ The rules for tags, labels and rollback are on the [Updates](/en/configuration/u
 
 ## What to do about a finding
 
-1. Open the **Log** to see which side the finding is on: an application image or a host package.
+1. Open **Reports and logs** > **History** to see whether the finding affects an application image or a host package.
 2. For an application image, a newer release usually removes it. The maintenance applies such a release by itself, without the waiting period, unless the application is labelled `vps.auto-update=off`, its tag is not a full version tag, or it was changed outside Catena (see [Apps changed outside Catena](/en/configuration/updates/#apps-changed-outside-catena)). For an application added from a repository, the fix is a newer version of the application, and it stops at the application's update level when you lowered it: beyond that level, the fix is offered, the Log gives the reason, and an administrator confirms it (see [Apps added from a repository](/en/configuration/updates/#apps-added-from-a-repository)). Otherwise open the application's card on **Apps** > **Applications**: "Update to fix." leads to its **Update** tab, where you update it by hand (see [Update an app by hand](/en/configuration/updates/#update-an-app-by-hand)).
 3. For a host package, the automatic security updates apply the fix. If a restart is pending, restart from **Maintenance** > **System packages** > **Restart this server**. **Pending updates** on the same tab lists what is waiting.
 4. If no newer release exists yet, the finding stays until the image is rebuilt upstream. The next image scan reports it as cleared in the Log once it is gone.
@@ -68,17 +68,15 @@ Your server checks the software of every running application and service against
 The watch alerts on each vulnerability that is:
 
 - listed by CISA as exploited, with or without a fixed version; or
-- critical or high, and fixed by an update on offer on this server: it has a fixed version in an image that the update on offer of an application moves (see [Known vulnerabilities card](#known-vulnerabilities-card)).
+- critical or high, and fixed by an update on offer: the update moves an image that contains the affected software to a version with a fix.
 
-A vulnerability that is not exploited stays silent when it is medium or low, when no fix is published, and when the fix exists only in the package with no update on offer to apply it. An alert lasts, whatever the age of the vulnerability, while anything on the server carries it and the rule above holds, and ends when nothing does. The alert is kept for each application, and its message lists that application's vulnerabilities, at most 20. A vulnerability that stops matching the rule, because the update that fixed it is no longer on offer, ends too: the **Log** records that the watch no longer alerts on it.
+A vulnerability that is not exploited stays silent when it is medium or low, when no fix is published, and when the fix exists only in the package with no update on offer to apply it. An alert lasts while anything on the server carries the vulnerability and the rule above holds. The alert is kept for each application, and its message lists at most 20 vulnerabilities. If the fixing update is no longer on offer and the rule no longer holds, the alert ends and **History** records it.
 
 Every vulnerability the watch alerts on is on the [Vulnerabilities tab](#vulnerabilities-tab) in every edition.
 
 The message names each application that carries vulnerabilities and, for each vulnerability, its identifier, its severity ("exploited" when CISA lists it), the package and installed version, and the version that fixes it, "or later", or "no fix published yet". When an update on offer fixes them, it says so. An update that comes on offer after the message raises **Update fixes a vulnerability**, when that alert is on. Update the application to the fixed version (see [Updates](/en/configuration/updates/)): the alert ends once the watch no longer finds the vulnerability.
 
-The message goes to the destinations of **Monitoring** > **Alert settings**: the alert email addresses, or the admin email when the list is empty, through the outgoing mail you set in **Server settings** > **Mail** (see [Outgoing email](/en/configuration/email/)), and the webhook addresses you saved. It is off until you turn on **Vulnerability in an application**, and **Lowest vulnerability level named in alerts** sets the threshold: exploited vulnerabilities only (the default), exploited plus critical ones fixed by an update on offer, or those plus high ones (see [Alerts](/en/configuration/alerts/)). With no outgoing mail and no webhook address, nothing is sent: the findings show on the **Known vulnerabilities** card of the **Overview** and on the [Vulnerabilities tab](#vulnerabilities-tab) only, and when outgoing mail is off the card reads "No email can be sent: set outgoing mail in Server settings, under Mail."
-
-Once the watch has run, the **Known vulnerabilities** card of the **Overview** shows what it found, on every edition: the number of applications to update, when the watch last checked and a link to the [Vulnerabilities tab](#vulnerabilities-tab) (see [Known vulnerabilities card](#known-vulnerabilities-card)).
+Turn on **Vulnerability in an application** in [Alert settings](/en/configuration/alerts/) to get messages by email or webhook. Choose **Lowest vulnerability level named in alerts** to include only exploited vulnerabilities (the default), critical ones fixed by an update on offer as well, or critical and high ones fixed by an update on offer. If you have no delivery channel, check the findings on the [Vulnerabilities tab](#vulnerabilities-tab).
 
 On every edition, you also start a check on request and the one-step patch yourself. Catena Pro adds the automatic patch, and Catena Business the full list and the software inventory, described below.
 
@@ -90,15 +88,15 @@ Open **Security** > **Vulnerabilities**. The tab opens with the **Summary**: whe
 
 The watch records every critical, high and medium vulnerability it finds, and a lower one only when attackers exploit it.
 
-Inside an application, **Can be fixed now** lists the findings with a fixed version that sit in an image the update on offer moves (see [Known vulnerabilities card](#known-vulnerabilities-card)), each with the update: "Update `<tag>` waits on the application's page." links to the application's page, where **Update** moves it (see [Update an app by hand](/en/configuration/updates/#update-an-app-by-hand)), and any other offer reads "Update `<tag>` is available." The other findings with a fixed version stand under "A fix exists for the package; no update of this application is on offer yet.", or, for a service of this server's own infrastructure, "A fix exists for the package; this server's updates move it."; when the last patch found no newer version free of the finding, it also reads "No release of this application fixes it yet." **No fix yet** lists the findings with no fixed version, update on offer or not. Without Catena Business, these two groups list only the findings attackers exploit and those the watch alerts on; under them, a line reads "Critical: `<count>`, High: `<count>`, Medium: `<count>`" for the others, each vulnerability counted once at its highest severity, then "Upgrade to Business to see `<count>` vulnerabilities fixed in their package." or "Upgrade to Business to see `<count>` vulnerabilities without a fix.", a link to what Catena Business adds. With Catena Business, every finding is listed. Each finding shows its package, installed and fixed version, and when it was first seen. A vulnerability CISA lists carries an "exploited" badge with the dates CISA gives and, when it applies, a "ransomware" badge. A vulnerability with no fixed version reads "no fix published yet".
+**Can be fixed now** lists findings fixed by an update on offer. Follow the link to [update the application by hand](/en/configuration/updates/#update-an-app-by-hand) when it is available. The page distinguishes a fix published for the package with no application update on offer from **No fix yet**, when no fixed version is known. Each finding shows the package, installed and fixed versions, and when it was first seen. A vulnerability CISA lists carries an **Exploited** badge and, where applicable, a **Ransomware** badge.
 
-To open the tab, follow **All vulnerabilities** on the **Known vulnerabilities** card of the **Overview**, or on the **Vulnerabilities** tab of an application's own page. It needs an administrator account and no paid subscription; each application's own page shows the same lists on its **Vulnerabilities** tab. The application's card on **Apps** > **Applications** shows administrators a line: an **Exploited** badge when attackers exploit one of its vulnerabilities, then "Vulnerability in this version." (or "Vulnerabilities in this version."), then "Update to fix." while an update on offer clears an alert, a link to the **Update** tab of the application's page; "No update offered yet." when a fix exists in the package and no update moves it; or "No fix published yet." The line itself opens the application's page at its **Vulnerabilities** tab, or this tab for an application not added from a repository.
+On Catena Community and Catena Pro, the server-wide list and each application's own list show exploited vulnerabilities and vulnerabilities an offered update fixes, and count the others. Catena Business adds the full list, the [Software inventory](#software-inventory-catena-business) and each image's software bill of materials.
 
 The Summary shows when the findings were made, the age of the vulnerability database and the version of CISA's list in use. It warns when the watch cannot do its job: no scanner installed, no database yet, a database over 48 hours old, CISA's list not read for over 7 days, or the list of running images unreadable. Findings not renewed for over 32 hours are marked "out of date" and offer no patch. Running services whose image has no software list yet appear under **Not checked**.
 
 ### Turn the watch on
 
-The watch is the scheduled job **Vulnerability watch**, set on **Security** > **Vulnerabilities** (see [Schedules](/en/configuration/schedules/)). It runs in one of two places, never both: on its own schedule, or, on Catena Pro or Catena Business, as a step of the maintenance, after its updates, so that it alerts only on what the updates did not fix (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)). While it runs in neither, the page says so and its findings are renewed only when a check is started.
+Set up the **Vulnerability watch** in [Schedules](/en/configuration/schedules/#vulnerability-watch). It can run on its own or, on Catena Pro or Catena Business, after the updates during the maintenance. Enable both if you want regular checks as well as a check after updates.
 
 ### Check now
 
@@ -137,7 +135,7 @@ The patch continues on the server if you close the page. **Last patch** on the *
 | Moved from `<a>` to `<b>`. The scan after the move no longer finds the vulnerability. | The patch worked. | Nothing. |
 | Moved from `<a>` to `<b>`, but the scan after the move still finds the vulnerability, or could not be made: not verified. | The service stays on the new version and the scanner still finds the vulnerability. | Check the reason shown, then watch for a later release. |
 | The move did not hold and was rolled back; the version is not offered again. | The health check failed and the service is back on its previous version with its data. | Read the reason shown. |
-| The move could not be rolled back cleanly and needs attention. | The rollback did not finish. | Check the **Log** tab and the server's update log. |
+| The move could not be rolled back cleanly and needs attention. | The rollback did not finish. | Check **History** and the server's update log. |
 | Not moved: no version its update policy allows is free of the vulnerability. `<version>`, past that policy, is. | Only a newer version is free of it. | For an application service, change its `vps.auto-update` label, then patch again. For one of Catena's own services, the alert names the version. |
 | Not moved: no published version newer than `<a>` that was scanned is free of the vulnerability yet, or every version free of it brings a new high or critical one. | Upstream has no usable fix yet. | Wait for a new release; the alert stays. |
 | Not moved: a scan of the image it runs does not find the vulnerability. | The findings were out of date. | Press **Check now**. |
@@ -149,8 +147,8 @@ The patch continues on the server if you close the page. **Last patch** on the *
 
 On **Security** > **Vulnerabilities**, the **Patch exploited vulnerabilities automatically** checkbox chooses what the server does about an exploited vulnerability. Press **Save** after you change it:
 
-- Unticked (the default): a person confirms each patch, from this page, on every edition.
-- Ticked: each time the watch finds a vulnerability CISA lists as exploited in an application service or in one of Catena's own services, the server patches that service as a confirmed patch would, with the same copy, health check and rollback.
+- Unticked (the default): the watch raises an alert and you confirm each patch from this page.
+- Ticked: when the watch finds a service affected by a vulnerability CISA lists as exploited, it applies a patch if a scan finds a suitable version free of that vulnerability. For services governed by an update policy, it takes the oldest clean version that policy allows. As with a patch you confirm, the server copies the data, checks health after the change and rolls back if the check fails.
 
 The automatic patch never moves a service kept off the automatic updates, and it waits while updates are paused. It asks about one service and vulnerability at most once a day, so a version published later is still taken. It needs Catena Pro, which automates the patch you start yourself on every edition: the setting can be saved without it, and nothing is patched until the subscription includes it. **Last patch** says "Started by the automatic patch" for its runs.
 

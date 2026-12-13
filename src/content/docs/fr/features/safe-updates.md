@@ -11,7 +11,7 @@ Les mises à niveau automatiques de Debian sont seules à appliquer les paquets 
 
 ## Maintenance
 
-Sur Catena Pro et Catena Business, **Maintenance** > **Horaire et étapes** (désactivée par défaut, 3 h une fois activée) exécute ses étapes dans l'ordre : vérification de l'espace disque libre, sauvegarde, test de restauration, contrôle du dépôt de sauvegarde, copie hors site, barrière de santé de la disponibilité, mises à jour des conteneurs, analyse des vulnérabilités, mise à niveau du moteur Docker et redémarrage si dû. La maintenance s'arrête avant toute mise à jour si le plancher d'espace disque, la sauvegarde, sa vérification ou la barrière de santé échoue, et elle reprend après un redémarrage. Sans sauvegarde configurée, les mises à jour s'exécutent quand même et la cloche liste un avertissement : il n'y a rien vers quoi revenir. Vous choisissez les étapes qui s'exécutent, et un avertissement s'affiche lorsqu'une combinaison est risquée (voir [Choisir les étapes](/fr/configuration/schedules/#choisir-les-étapes)).
+Sur Catena Pro et Catena Business, ouvrez **Maintenance** > **Horaires** pour choisir les étapes de la maintenance. La maintenance s'arrête avant toute mise à jour si la vérification de l'espace disque, la sauvegarde, sa vérification ou le contrôle de santé échoue, et elle reprend après un redémarrage. Sans sauvegarde configurée, les mises à jour s'exécutent quand même et la cloche vous avertit qu'il n'y a rien vers quoi revenir. Voir [Choisir les étapes](/fr/configuration/schedules/#choisir-les-étapes).
 
 ## Mises à jour des applications
 
@@ -24,7 +24,7 @@ Sur Catena Pro et Catena Business, **Maintenance** > **Horaire et étapes** (dé
 - **Correction des CVE (Catena Pro).** Avant une mise à jour, les versions candidates sont analysées. Une version qui ajoute une nouvelle CVE élevée ou critique est écartée au profit d'une version inférieure saine, ou la mise à jour attend. Une version plus récente qui retire une CVE de la version en marche s'applique sans le délai d'attente.
 - **Correctif d'urgence.** Une personne confirme un correctif depuis la page Vulnérabilités dans toutes les éditions, et Catena Pro ou Catena Business corrige de lui-même les vulnérabilités exploitées, services propres à Catena compris (voir [Corriger une vulnérabilité](/fr/configuration/vulnerabilities/#corriger-une-vulnérabilité)).
 - **Retour en arrière.** Après chaque changement, la santé du serveur est comparée à son état d'avant. En cas de régression, la version précédente est remise en place et la version fautive est mise de côté : la prochaine exécution essaie la version suivante. Une application avec base de données reçoit avant la mise à jour un vidage rejoué lors du retour en arrière. Une application dont la nouvelle version met à niveau sur place son code, sa configuration et ses modules complémentaires (Nextcloud) en reçoit aussi une copie, remise en place lors du retour en arrière; les fichiers de ses utilisateurs restent tels quels.
-- **Journal.** Le **Journal** (**Rapports et journaux** > **Journal**) consigne les sauvegardes, mises à jour, retours en arrière, changements de vulnérabilités et redémarrages.
+- **Déroulement et historique.** Suivez l'exécution dans la cloche de la barre du haut. Consultez son résultat dans **Rapports et journaux** > **Historique**. Pour voir les paquets du système d'exploitation en attente, ouvrez [Maintenance > Paquets du système](/fr/configuration/updates/#système-dexploitation).
 
 ## Panneau et moteur Docker
 

@@ -16,7 +16,7 @@ You handle three situations from the **Restore** area of the panel: your server 
 The restore replaces data and nothing else. Applications are stopped while their data is put back, and they come back stopped: you start them yourself once you have checked them (see [Start the applications after a restore](#start-the-applications-after-a-restore)). The restore of a single application leaves that application stopped too. A [migration](#migrate-to-another-server) is the exception: its applications start with the server. The panel, the sign-in and the connection carrying the page stay up throughout, so you can follow the restore from start to finish. There is no rebuild and nothing for you to reconfigure afterwards.
 
 1. Open **Restore**.
-2. The area opens on **This server's backups**, which lists this server's backups.
+2. The area opens on **This server's backups**, with 20 backups per page by default. Use **Previous** and **Next**, change **Backups per page**, or use **Go to date** to find the most recent backups as of that date.
 3. Under **Choose a backup**, select one row. Columns are **Taken**, **Server**, **Size** and **Labels**. Each row is a complete restore point; pick the most recent one taken before the problem started. When the repository holds backups from more than one server, the page warns that selecting by timestamp alone can restore another server's data over this one: the **Server** column says which server wrote each snapshot. A backup taken since the last passing repository check, while that check fails, is labelled "Taken while a backup health check was failing": it is kept, never deleted, and the label goes away for later backups once the check passes.
 4. Under **What to put back**, choose the scope:
    - **Everything on this server** returns every application to the selected backup.
@@ -144,9 +144,9 @@ With **Carry on the same backups**, saving first opens the offsite copy and chec
 
 ## Turn the updates back on after a restore
 
-For the same reason, a whole-server restore switches the maintenance's **Updates** and **Docker engine upgrade** steps off, and the other steps keep the choice you made. Nothing changes on the server until you decide. The bell in the top bar of every admin page then lists a warning: "No automatic updates are configured on this server since the restore of {date}. Turn them back on in Maintenance, under Schedule and steps." The **Restore status** section reads "The updates stay off until they are turned back on in Maintenance, under Schedule and steps."
+A whole-server restore switches **Updates** and **Docker engine upgrade** off and leaves the other maintenance steps as you set them. The bell and the restore status tell you when to turn updates back on.
 
-1. Open **Maintenance** > **Schedule and steps**, under **Steps**.
+1. Open **Maintenance** > **Schedules** and look in the **Maintenance** column.
 2. Tick **Updates**, **Docker engine upgrade**, or both (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)).
 3. Press **Save schedules**.
 
@@ -156,12 +156,12 @@ The warning goes once either step is on. Updates need Catena Pro or Catena Busin
 
 This copies a bucket's offsite copy back into the bucket it was copied from. It works for the backup repository and for any other bucket declared under **Offsite copies**, in every edition. The repair only adds: whatever is missing or different is copied back, and nothing is deleted on either side. The offsite copy is only read.
 
-1. Open **Restore** > **Repair a bucket**, the **Put a bucket back from its offsite copy** section. The tab is shown once the server's installed components support it (see Troubleshooting). Without a declared copy it reads "No offsite copy is declared on this server. Offsite copies are declared on the Offsite copies tab, under Backups."
-2. Under **Offsite copy to put back**, choose the copy. Each entry shows its name and the address of the bucket it puts back.
-3. Enter **Access key that reads the offsite copy** and **Secret key that reads the offsite copy**. They are used for this run only and kept nowhere.
-4. Optional: under **Into another bucket (optional)**, the fields start with the bucket the chosen copy is made from (**Address of the new bucket**) and its access key (**Access key that writes the new bucket**), so the files go back where they were. Leave **Secret key that writes the new bucket** blank to keep the secret the server holds. For the backup repository's copy the fields start empty, because the backup repository is never put back into its own bucket. To put the copy into another, empty bucket instead, replace the address, the access key and the secret key with that bucket's: a changed bucket or access key needs its secret. A bucket that holds anything is refused before the copy.
-5. Optional: under **As it was at (UTC, optional)**, enter a date and time to put back the files as the offsite copy held them at that moment, such as before they were encrypted or overwritten. The access key then needs the right to read earlier versions. Left blank, the latest versions are put back.
-6. Tick "I understand the bucket is written to while it is put back." and press **Put the bucket back**.
+1. Open **Restore** > **Copy back from offsite**. If the list is empty, set up [Offsite copies](/en/configuration/backups/#offsite-copies) first.
+2. Under **Offsite copy**, choose the copy. Each entry shows its name and the address of the source bucket.
+3. Enter **Access key that reads it** and **Secret key that reads it**. The panel uses them for this run only.
+4. Under **Into a new bucket (optional)**, use the source bucket for an application copy unless you want to recover into a new empty bucket. For a backup repository copy, enter a new empty bucket and its write credentials, then save it as the backup destination after the copy. Enter the secret key if you change the bucket or access key.
+5. Under **Copy as it was at (UTC, optional)**, enter a date and time to recover the objects as the copy held them then, such as before they were encrypted or overwritten. The access key needs permission to read earlier versions. Leave the field blank to copy the latest versions.
+6. Confirm that the bucket is written to during the copy and press **Start the copy**.
 
 The section follows the repair step by step: Waiting for the backup, the offsite copy or an update to finish, Reaching both buckets, Checking the bucket can take the copy back, Copying the files back, Pointing the offsite copy at the new bucket, and Finished. At the pointing step, the offsite copy of another bucket is declared to copy the new bucket from then on. The backup repository's copy moves when you save the new bucket as the backup destination. When you named no new bucket, the pointing step passes without doing anything.
 
@@ -230,7 +230,7 @@ A migration copies almost everything while the old server keeps serving. Only th
 
 ### On the old server
 
-1. Open **Restore** > **Move a server** and go to **Allow this server to be moved**.
+1. Open **Restore** > **Migrate a server** and go to **Allow this server to be migrated**.
 2. Press **Allow this server to be migrated**. Three fields appear below the button, once: the **Migration ticket**, with a **Copy** button, the **Pairing code**, and **Migration window closes at**, the time the window closes in the server's time zone. Neither the ticket nor the code is stored, and neither is shown again.
 3. Pass both to whoever runs the migration by two different channels: copy the ticket with **Copy**, and read the code aloud.
 
@@ -238,7 +238,7 @@ The window closes on its own after 4 hours, five wrong codes close it too, and *
 
 ### On the new server
 
-1. Open **Restore** > **Move a server**, the **Migrate a live server here** section.
+1. Open **Restore** > **Migrate a server**, the **Migrate a live server here** section.
 2. Paste the **Migration ticket**.
 3. Enter the **Pairing code**.
 4. Leave **The other server's address (optional)** empty to use the address in the ticket, or enter another IP address, for example the old server's private-network address once its public SSH is closed. Never use its web address: that is what moves at the end, so it cannot reach the old server during the migration.
@@ -263,7 +263,7 @@ After the final checks the old server frees its activation of the subscription k
 
 - Up to and including "Checking that backup", stopping the migration puts the old server back into service by itself. Nothing has started on the new server and the web address still points at the old one.
 - After "Taking the other server out of service", that no longer happens on its own, because the new server may already hold part of the data and starting both would have two servers writing to the same storage. The page reports that the old server is out of service and offers two ways: fix what failed and start the migration again (it continues without copying everything a second time), or put the old server back.
-- To put the old server back, use **Put it back into service** under **Put the other server back into service** on the new server's **Move a server** tab (enter the ticket, the pairing code and, if needed, the address again), or **Put this server back into service** under **Allow this server to be moved** on the old server's own **Move a server** tab. Its web address still points there, so it serves again as soon as it comes up.
+- To resume the old server, open **Migrate a server** on the new server and select **Resume it** under **Resume the other server**. Enter the ticket, pairing code and, if needed, address again. You can also resume the server from its own **Migrate a server** tab. Its web address still points there, so it serves again as soon as it comes up.
 - **Forget this migration** clears the record of an unfinished migration and changes nothing on either server.
 
 After a completed migration the old server is stopped, not erased. Its data and backups are untouched, so you can keep it until the new server has proven itself. Retiring it is a separate step that nothing in the migration performs.
