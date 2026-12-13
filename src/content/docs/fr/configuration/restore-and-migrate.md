@@ -16,7 +16,7 @@ Vous traitez trois situations depuis la zone **Restauration** du panneau : votre
 La restauration remplace les données et rien d'autre. Les applications sont arrêtées pendant que leurs données sont remises en place, et elles reviennent à l'arrêt : vous les démarrez vous-même une fois qu'elles sont vérifiées (voir [Démarrer les applications après une restauration](#démarrer-les-applications-après-une-restauration)). La restauration d'une seule application laisse aussi cette application à l'arrêt. Une [migration vers un autre serveur](#migrer-vers-un-autre-serveur) fait exception : ses applications démarrent avec le serveur. Le panneau, l'authentification et la connexion qui sert la page restent accessibles tout du long : vous pouvez donc suivre la restauration du début à la fin. Il n'y a ni reconstruction ni reconfiguration à faire ensuite.
 
 1. Ouvrez **Restauration**.
-2. La zone s'ouvre sur **Sauvegardes de ce serveur**, qui liste les sauvegardes de ce serveur.
+2. La zone s'ouvre sur **Sauvegardes de ce serveur**, avec 20 sauvegardes par page par défaut. Utilisez **Précédente** et **Suivante**, changez **Sauvegardes par page**, ou utilisez **Aller à la date** pour trouver les sauvegardes les plus récentes à cette date.
 3. Sous **Choisir une sauvegarde**, sélectionnez une ligne. Les colonnes sont **Effectuée le**, **Serveur**, **Taille** et **Étiquettes**. Chaque ligne est un point de restauration complet; choisissez la plus récente prise avant le début du problème. Lorsque le dépôt contient les sauvegardes de plus d'un serveur, la page avertit que choisir par horodatage seul peut restaurer les données d'un autre serveur par-dessus celles-ci : la colonne **Serveur** indique lequel a écrit chaque instantané. Une sauvegarde effectuée depuis la dernière vérification réussie du dépôt, pendant que cette vérification échoue, porte l'étiquette "Effectuée pendant qu'un contrôle de santé des sauvegardes échouait" : elle est conservée, jamais supprimée, et l'étiquette disparaît pour les sauvegardes suivantes une fois la vérification réussie.
 4. Sous **Ce qu'il faut remettre**, choisissez la portée :
    - **Tout ce que contient ce serveur** ramène toutes les applications à la sauvegarde choisie.
@@ -144,9 +144,9 @@ Avec la continuité, l'enregistrement ouvre d'abord la copie hors site et vérif
 
 ## Réactiver les mises à jour après une restauration
 
-Pour la même raison, une restauration du serveur entier désactive les étapes **Mises à jour** et **Mise à niveau du moteur Docker** de la maintenance, et les autres étapes gardent le choix que vous avez fait. Rien ne change sur le serveur tant que vous n'avez pas décidé. La cloche de la barre du haut de chaque page d'administration liste alors un avertissement : "Aucune mise à jour automatique n'est configurée sur ce serveur depuis la restauration du {date}. Les réactiver dans Maintenance, sous Horaire et étapes." La section **État de la restauration** indique "Les mises à jour restent désactivées jusqu'à ce qu'elles soient réactivées dans Maintenance, sous Horaire et étapes."
+Une restauration du serveur entier désactive **Mises à jour** et **Mise à niveau du moteur Docker** et garde les autres étapes de la maintenance telles que vous les avez réglées. La cloche et l'état de la restauration vous indiquent quand réactiver les mises à jour.
 
-1. Ouvrez **Maintenance** > **Horaire et étapes**, sous **Étapes**.
+1. Ouvrez **Maintenance** > **Horaires** et repérez la colonne **Maintenance**.
 2. Cochez **Mises à jour**, **Mise à niveau du moteur Docker**, ou les deux (voir [Choisir les étapes](/fr/configuration/schedules/#choisir-les-étapes)).
 3. Appuyez sur **Enregistrer les horaires**.
 
@@ -156,12 +156,12 @@ L'avertissement disparaît dès que l'une des deux étapes est activée. Les mis
 
 Cette opération recopie la copie hors site d'un seau dans le seau dont elle provient. Elle vaut pour le dépôt de sauvegarde et pour tout autre seau déclaré sous **Copies hors site**, dans toutes les éditions. L'opération ne fait qu'ajouter : ce qui manque ou diffère est recopié, et rien n'est supprimé, d'un côté comme de l'autre. La copie hors site n'est que lue.
 
-1. Ouvrez **Restauration** > **Réparer un seau**, la section **Remettre un seau en place depuis sa copie hors site**. L'onglet est affiché lorsque les composants installés du serveur la prennent en charge (voir Dépannage). Sans copie déclarée, elle indique "Aucune copie hors site n'est déclarée sur ce serveur. Les copies hors site se déclarent dans l'onglet Copies hors site, sous Sauvegardes."
-2. Sous **Copie hors site à remettre en place**, choisissez la copie. Chaque entrée indique son nom et l'adresse du seau qu'elle remet en place.
-3. Saisissez **Clé d'accès qui lit la copie hors site** et **Clé secrète qui lit la copie hors site**. Elles servent à cette opération seulement et ne sont conservées nulle part.
-4. Facultatif : sous **Dans un autre seau (facultatif)**, les champs commencent par le seau dont provient la copie choisie (**Adresse du nouveau seau**) et sa clé d'accès (**Clé d'accès qui écrit dans le nouveau seau**), de sorte que les fichiers retournent là où ils étaient. Laissez **Clé secrète qui écrit dans le nouveau seau** vide pour garder celle que le serveur détient. Pour la copie du dépôt de sauvegarde, les champs commencent vides, car le dépôt de sauvegarde n'est jamais remis dans son propre seau. Pour mettre plutôt la copie dans un autre seau vide, remplacez l'adresse, la clé d'accès et la clé secrète par celles de ce seau : un seau ou une clé d'accès modifié exige sa clé secrète. Un seau qui contient quoi que ce soit est refusé avant la copie.
-5. Facultatif : sous **Tel qu'il était le (UTC, facultatif)**, saisissez une date et une heure pour remettre les fichiers tels que la copie hors site les contenait à ce moment, par exemple avant qu'ils soient chiffrés ou écrasés. La clé d'accès doit alors avoir le droit de lire les versions antérieures. Laissé vide, les versions les plus récentes sont remises en place.
-6. Cochez "Je comprends que le seau est modifié pendant sa remise en place." et appuyez sur **Remettre le seau en place**.
+1. Ouvrez **Restauration** > **Recopier depuis le hors site**. Si la liste est vide, configurez d'abord les [copies hors site](/fr/configuration/backups/#copies-hors-site).
+2. Sous **Copie hors site**, choisissez la copie. Chaque entrée indique son nom et l'adresse du seau source.
+3. Saisissez **Clé d'accès qui la lit** et **Clé secrète qui la lit**. Le panneau les utilise pour cette opération seulement.
+4. Sous **Dans un nouveau seau (facultatif)**, utilisez le seau source d'une copie d'application, sauf si vous souhaitez récupérer les objets dans un nouveau seau vide. Pour une copie du dépôt de sauvegarde, indiquez un nouveau seau vide et ses clés d'écriture, puis enregistrez-le comme destination de sauvegarde après la copie. Saisissez la clé secrète si vous changez le seau ou la clé d'accès.
+5. Sous **Recopier tel qu'à (UTC, facultatif)**, saisissez une date et une heure pour récupérer les objets tels que la copie les contenait alors, par exemple avant leur chiffrement ou leur écrasement. La clé d'accès doit permettre la lecture des versions antérieures. Laissez le champ vide pour recopier les versions les plus récentes.
+6. Confirmez que le seau est modifié pendant la copie et appuyez sur **Lancer la copie**.
 
 La section suit l'opération étape par étape : Attente de la fin de la sauvegarde, de la copie hors site ou d'une mise à jour, Prise de contact avec les deux seaux, Vérification que le seau peut reprendre la copie, Recopie des fichiers, Réglage de la copie hors site sur le nouveau seau, et Terminé. À l'étape de réglage, la copie hors site d'un autre seau est déclarée pour copier désormais le nouveau seau. La copie du dépôt de sauvegarde se déplace lorsque vous enregistrez le nouveau seau comme destination de sauvegarde. Lorsque vous n'avez nommé aucun nouveau seau, l'étape de réglage passe sans rien faire.
 
@@ -230,7 +230,7 @@ Une migration copie presque tout pendant que l'ancien serveur continue de servir
 
 ### Sur l'ancien serveur
 
-1. Ouvrez **Restauration** > **Déplacer un serveur** et allez à **Permettre le déplacement de ce serveur**.
+1. Ouvrez **Restauration** > **Migrer un serveur** et allez à **Autoriser la migration de ce serveur**.
 2. Appuyez sur **Autoriser la migration de ce serveur**. Trois champs apparaissent sous le bouton, une seule fois : le **Billet de migration**, avec un bouton **Copier**, le **Code d'appairage**, et **Fermeture de la fenêtre de migration**, l'heure de fermeture dans le fuseau horaire du serveur. Ni le billet ni le code n'est conservé, et ni l'un ni l'autre n'est réaffiché.
 3. Transmettez les deux à la personne qui effectue la migration par deux moyens différents : copiez-lui le billet avec **Copier**, et lisez-lui le code à voix haute.
 
@@ -238,7 +238,7 @@ La fenêtre se referme d'elle-même après 4 heures; cinq codes erronés la ferm
 
 ### Sur le nouveau serveur
 
-1. Ouvrez **Restauration** > **Déplacer un serveur**, la section **Migrer ici un serveur en service**.
+1. Ouvrez **Restauration** > **Migrer un serveur**, la section **Migrer ici un serveur en service**.
 2. Collez le **Billet de migration**.
 3. Saisissez le **Code d'appairage**.
 4. Laissez **Adresse de l'autre serveur (facultative)** vide pour utiliser l'adresse du billet, ou saisissez une autre adresse IP, par exemple l'adresse de l'ancien serveur sur le réseau privé une fois son SSH public fermé. N'utilisez jamais son adresse web : elle migre à la fin, elle ne peut donc pas servir à joindre l'ancien serveur pendant la migration.
@@ -263,7 +263,7 @@ Après les vérifications finales, l'ancien serveur libère son activation de la
 
 - Jusqu'à "Vérification de cette sauvegarde" inclusivement, l'arrêt de la migration remet l'ancien serveur en service de lui-même. Rien n'a démarré sur le nouveau serveur et l'adresse web pointe toujours vers l'ancien.
 - Après "Retrait de l'autre serveur du service", ce n'est plus automatique, parce que le nouveau serveur peut déjà détenir une partie des données et que démarrer les deux ferait écrire deux serveurs dans le même stockage. La page indique que l'ancien serveur est retiré du service et propose deux voies : corriger ce qui a échoué et relancer la migration (elle reprend sans tout recopier), ou remettre l'ancien serveur en service.
-- Pour remettre l'ancien serveur en service, utilisez **Le remettre en service** sous **Remettre l'autre serveur en service** dans l'onglet **Déplacer un serveur** du nouveau serveur (saisissez de nouveau le billet, le code d'appairage et, au besoin, l'adresse), ou **Remettre ce serveur en service** sous **Permettre le déplacement de ce serveur**, dans l'onglet **Déplacer un serveur** de l'ancien serveur. Son adresse web pointe toujours vers lui, il sert donc de nouveau dès qu'il redémarre.
+- Pour reprendre l'ancien serveur, ouvrez **Migrer un serveur** dans le nouveau serveur et sélectionnez **Le reprendre** sous **Reprendre l'autre serveur**. Saisissez de nouveau le billet, le code d'appairage et, au besoin, l'adresse. Vous pouvez aussi reprendre l'ancien serveur depuis son propre onglet **Migrer un serveur**. Son adresse web pointe toujours vers lui, il sert donc de nouveau dès qu'il redémarre.
 - **Oublier cette migration** efface la trace d'une migration inachevée et ne modifie rien sur l'un ou l'autre serveur.
 
 Après une migration terminée, l'ancien serveur est arrêté, pas effacé. Ses données et ses sauvegardes sont intactes : vous pouvez le garder jusqu'à ce que le nouveau serveur ait fait ses preuves. Le retirer est une étape distincte que rien dans la migration n'exécute.

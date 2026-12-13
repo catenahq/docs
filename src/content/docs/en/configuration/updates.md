@@ -29,7 +29,7 @@ To restart:
 
 When the maintenance and its **Restart** step are on, its last step restarts the server when one is due and then checks that every service came back. The **Restart** card reports "Last restart by the maintenance" and its outcome, and the Log records it. Restarting is otherwise left to you because the downtime is a decision.
 
-On **Maintenance** > **System packages**, **Pending updates** lists what is waiting and **Automatic upgrade log** shows what the automatic updates did.
+Open **Maintenance** > **System packages** to see the packages waiting to be installed. If none are waiting, the list reads "Up to date". Press **Check for updates** to refresh it. The page keeps the last result and its time. Expand **Installed updates** to see what the operating system installed.
 
 ## Control panel version
 
@@ -44,7 +44,7 @@ The section follows the update through Downloading, Installing, Restarting, Chec
 
 An update brings the newer versions of Catena's own services that were tested together with it (see [Catena's own services](#catenas-own-services)). It checks the server's health again after applying its configuration, and one that makes the server less healthy than before is put back automatically, along with the data copied for it (see [Rollback and quarantine](#rollback-and-quarantine)). The section then reads "The last attempt did not finish. This server put the previous version back and is running normally on it, one version behind." with the server's log of the attempt folded below.
 
-The button works in every edition. The **Control panel updates** job, set on the same tab (see [Schedules](/en/configuration/schedules/); Catena Pro or Catena Business), does the same on a schedule, through the same checks.
+The button works in every edition. On Catena Pro or Catena Business, enable **Control panel updates** in [Schedules](/en/configuration/schedules/) to apply the same checks and update on a schedule.
 
 ### When the panel cannot update itself
 
@@ -72,7 +72,7 @@ Catena's own services are the sign-in service, the reverse proxy, the monitoring
 - **Newer minor and major versions, with a control panel update.** They arrive only with a control panel update (see [Control panel version](#control-panel-version)), after they were tested together before release. The control panel's own update takes any newer version.
 - **The tunnel connector.** It is the one exception: after the waiting period and the vulnerability check, it takes any newer release by itself. The move stands only once the new connector reconnects to Cloudflare; otherwise the server puts the previous one back by itself.
 
-The **Monitoring** card of the **Overview** names each of them that stops answering (see [Monitoring and alerts](/en/features/monitoring-alerts/)).
+Open **Monitoring** > **Uptime** to see which services are not answering (see [Monitoring and alerts](/en/features/monitoring-alerts/)).
 
 A service that keeps data has it copied before it moves, and put back if the move rolls back (see [Rollback and quarantine](#rollback-and-quarantine)).
 
@@ -133,7 +133,7 @@ An app added from a repository never has its images moved by themselves, whateve
 
 ### Waiting period and vulnerability gate
 
-A new release is only adopted after it has waited a number of days, 3 by default. For an image, the wait counts from the date the version was first published, as the server first saw it: when a registry publishes the same version again, for example rebuilt on a newer base image, the wait does not start over. For an application added from a repository, it counts from the release date of the newest image the new version changes (see [Apps added from a repository](#apps-added-from-a-repository)). To change it, set **Days a new version waits before an update takes it** (0 to 90, where 0 means no wait) beside **Updates** on **Maintenance** > **Schedule and steps** (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)). A release no source can date is adopted only when its scan is clean.
+A new release waits 3 days by default. For an image, the wait counts from the first publication date seen by the server and does not restart if the registry publishes the same version again. For an [application added from a repository](#apps-added-from-a-repository), it counts from the release date of the newest changed image. In [Maintenance > Schedules](/en/configuration/schedules/#choosing-the-steps), set **Days a new version waits before an update takes it** (0 to 90, where 0 means no wait). A release with no known date is adopted only when its scan is clean.
 
 Before an update, the candidate releases are scanned for known vulnerabilities (Trivy, high and critical severities, up to four candidates):
 
@@ -177,13 +177,13 @@ The service stays off the automatic updates afterwards, and its next version is 
 
 The tile and the page report where the update got to: "Updating `<service>` to `<new>`.", "`<service>` was updated to `<new>`.", or, when it did not hold, "The update of `<service>` to `<new>` did not hold and was rolled back" with the reason. A rollback that could not finish cleanly needs your attention; the **Log** tab and the server's update log say how far it got.
 
-### Managed updates tab
+### Follow a maintenance run
 
-**Maintenance** > **Managed updates** (Catena Pro) shows "Current state" (IDLE when nothing runs) and a table of the last 14 runs with **Time**, **Terminal state** and **Result**. It reads "No managed-update runs recorded yet." until one has run. **Run the maintenance now**, in the header of every **Maintenance** tab, runs the whole maintenance immediately, backup first.
+On Catena Pro or Catena Business, press **Run the maintenance now** in the header of either **Maintenance** tab to run the steps selected in [Schedules](/en/configuration/schedules/#choosing-the-steps). Follow progress in the top-bar bell and find the result in **Reports and logs** > **History**.
 
 ## Log events
 
-The **Log** (**Reports and logs** > **Log**) records every update decision, among them:
+Open **Reports and logs** > **History** to see update events such as:
 
 | Event |
 |---|
@@ -195,7 +195,7 @@ The **Log** (**Reports and logs** > **Log**) records every update decision, amon
 | Security advisories flagged in host packages or application images, and cleared. |
 | No backup is configured; the updates run without one. |
 | The maintenance completed, or did not complete cleanly and the step that failed. |
-| A combination of steps chosen on the Schedule and steps tab is unsafe (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)). |
+| A combination of steps chosen on the Schedules tab is unsafe (see [Choosing the steps](/en/configuration/schedules/#choosing-the-steps)). |
 | `<app>` was updated to `<version>` but the update could not be recorded, so applying the saved settings puts the previous version back. |
 | The update of `<app>` to `<version>` was rolled back but its record could not be cleared, so applying the saved settings may install `<version>` again. |
 | The update leaves `<app>` alone: a service of it is not running. Its updates resume once the service runs. |

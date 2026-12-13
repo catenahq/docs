@@ -29,7 +29,7 @@ Pour redémarrer :
 
 Lorsque la maintenance et son étape **Redémarrage** sont actifs, sa dernière étape redémarre le serveur si un redémarrage est dû, puis vérifie que chaque service est revenu. La carte **Redémarrage** indique "Dernier redémarrage par la maintenance" et son issue, et le Journal le consigne. Le redémarrage vous est sinon laissé, parce que l'interruption est une décision.
 
-Dans **Maintenance** > **Paquets du système**, **Mises à jour en attente** liste ce qui attend et **Journal des mises à jour automatiques** montre ce que les mises à jour automatiques ont fait.
+Ouvrez **Maintenance** > **Paquets du système** pour voir les paquets en attente d'installation. S'il n'y en a aucun, la liste indique "À jour". Appuyez sur **Vérifier les mises à jour** pour l'actualiser. La page conserve le dernier résultat et son heure. Dépliez **Mises à jour installées** pour voir ce que le système d'exploitation a installé.
 
 ## Version du panneau de contrôle
 
@@ -44,7 +44,7 @@ La section suit la mise à jour à travers Téléchargement, Installation, Redé
 
 Une mise à jour apporte les versions plus récentes des services propres à Catena qui ont été testées avec elle (voir [Services propres à Catena](#services-propres-à-catena)). Elle vérifie de nouveau la santé du serveur après avoir appliqué sa configuration, et une mise à jour qui rend le serveur moins sain qu'avant est remise en arrière automatiquement, avec les données copiées pour elle (voir [Retour arrière et quarantaine](#retour-arrière-et-quarantaine)). La section indique alors "La dernière tentative n'a pas abouti. Ce serveur a remis la version précédente et fonctionne normalement avec celle-ci, avec une version de retard.", avec le journal de la tentative replié en dessous.
 
-Le bouton fonctionne dans toutes les éditions. La tâche **Mises à jour du panneau de contrôle**, réglée dans le même onglet (voir [Horaires](/fr/configuration/schedules/); Catena Pro ou Catena Business), fait la même chose selon un horaire, avec les mêmes vérifications.
+Le bouton fonctionne dans toutes les éditions. Sur Catena Pro ou Catena Business, activez **Mises à jour du panneau de contrôle** dans [Horaires](/fr/configuration/schedules/) pour appliquer les mêmes vérifications et faire la mise à jour selon un horaire.
 
 ### Lorsque le panneau ne peut pas se mettre à jour
 
@@ -72,7 +72,7 @@ Les services propres à Catena sont le service de connexion, le mandataire inver
 - **Versions mineures et majeures plus récentes, avec une mise à jour du panneau de contrôle.** Elles n'arrivent qu'avec une mise à jour du panneau de contrôle (voir [Version du panneau de contrôle](#version-du-panneau-de-contrôle)), après avoir été testées ensemble avant la publication. La mise à jour du panneau de contrôle lui-même prend toute version plus récente.
 - **Le connecteur du tunnel.** C'est la seule exception : après le délai d'attente et la vérification des vulnérabilités, il prend de lui-même toute version plus récente. Le changement ne tient que lorsque le nouveau connecteur se reconnecte à Cloudflare; sinon, le serveur remet de lui-même le précédent.
 
-La carte **Surveillance** de la **Vue d'ensemble** nomme chacun d'eux qui cesse de répondre (voir [Surveillance et alertes](/fr/features/monitoring-alerts/)).
+Ouvrez **Surveillance** > **Disponibilité** pour voir quels services ne répondent pas (voir [Surveillance et alertes](/fr/features/monitoring-alerts/)).
 
 Un service qui conserve des données les voit copiées avant son changement de version, puis remises en place si le changement est annulé (voir [Retour arrière et quarantaine](#retour-arrière-et-quarantaine)).
 
@@ -133,7 +133,7 @@ Les images d'une application ajoutée depuis un dépôt n'avancent jamais d'elle
 
 ### Délai d'attente et barrière de vulnérabilités
 
-Une nouvelle version n'est adoptée qu'après avoir attendu un certain nombre de jours, 3 par défaut. Pour une image, l'attente se compte à partir de la date où la version a été publiée pour la première fois, telle que le serveur l'a vue : quand un registre publie de nouveau la même version, par exemple reconstruite sur une image de base plus récente, l'attente ne recommence pas. Pour une application ajoutée depuis un dépôt, elle se compte à partir de la date de publication de l'image la plus récente que la nouvelle version change (voir [Applications ajoutées depuis un dépôt](#applications-ajoutées-depuis-un-dépôt)). Pour le changer, réglez **Jours d'attente d'une nouvelle version avant qu'une mise à jour la prenne** (de 0 à 90, où 0 signifie aucune attente) à côté de **Mises à jour** dans **Maintenance** > **Horaire et étapes** (voir [Choisir les étapes](/fr/configuration/schedules/#choisir-les-étapes)). Une version qu'aucune source ne sait dater n'est adoptée que si son analyse est propre.
+Une nouvelle version attend 3 jours par défaut. Pour une image, l'attente se compte à partir de la première date de publication vue par le serveur et ne recommence pas si le registre republie la même version. Pour une [application ajoutée depuis un dépôt](#applications-ajoutées-depuis-un-dépôt), elle se compte à partir de la date de publication de l'image modifiée la plus récente. Dans [Maintenance > Horaires](/fr/configuration/schedules/#choisir-les-étapes), réglez **Jours d'attente d'une nouvelle version avant qu'une mise à jour la prenne** (de 0 à 90, où 0 signifie aucune attente). Une version sans date connue n'est adoptée que si son analyse est propre.
 
 Avant une mise à jour, les versions candidates sont analysées pour les vulnérabilités connues (Trivy, gravités élevée et critique, jusqu'à quatre candidates) :
 
@@ -177,13 +177,13 @@ Le service reste ensuite exclu des mises à jour automatiques, et sa version sui
 
 La tuile et la page indiquent où en est la mise à jour : "Mise à jour de `<service>` vers `<nouvelle>` en cours.", "`<service>` a été mis à jour vers `<nouvelle>`.", ou, si elle n'a pas tenu, "La mise à jour de `<service>` vers `<nouvelle>` n'a pas tenu et a été annulée" avec la raison. Un retour arrière qui n'a pas pu se terminer proprement demande votre intervention ; l'onglet **Journal** et le journal de mise à jour du serveur indiquent jusqu'où il est allé.
 
-### Onglet Mises à jour gérées
+### Suivre une exécution de la maintenance
 
-**Maintenance** > **Mises à jour gérées** (Catena Pro) affiche "État actuel" (IDLE lorsque rien ne s'exécute) et un tableau des 14 dernières exécutions avec **Heure**, **État terminal** et **Résultat**. Il indique "Aucune exécution de mise à jour gérée enregistrée pour l'instant." tant qu'aucune n'a eu lieu. **Lancer la maintenance maintenant**, dans l'en-tête de chaque onglet de **Maintenance**, exécute immédiatement toute la maintenance, sauvegarde d'abord.
+Sur Catena Pro ou Catena Business, appuyez sur **Lancer la maintenance maintenant** dans l'en-tête de l'un ou l'autre des onglets de **Maintenance** pour exécuter les étapes choisies dans [Horaires](/fr/configuration/schedules/#choisir-les-étapes). Suivez le déroulement dans la cloche de la barre du haut et consultez le résultat dans **Rapports et journaux** > **Historique**.
 
 ## Événements du Journal
 
-Le **Journal** (**Rapports et journaux** > **Journal**) consigne chaque décision de mise à jour, notamment :
+Ouvrez **Rapports et journaux** > **Historique** pour voir des événements de mise à jour comme ceux-ci :
 
 | Événement |
 |---|
@@ -195,7 +195,7 @@ Le **Journal** (**Rapports et journaux** > **Journal**) consigne chaque décisio
 | Avis de sécurité signalés dans les paquets de l'hôte ou les images d'application, puis corrigés. |
 | Aucune sauvegarde n'est configurée; les mises à jour s'appliquent sans sauvegarde. |
 | La maintenance s'est terminée, ou ne s'est pas terminée correctement, avec l'étape en échec. |
-| Une combinaison d'étapes choisie dans l'onglet Horaire et étapes est risquée (voir [Choisir les étapes](/fr/configuration/schedules/#choisir-les-étapes)). |
+| Une combinaison d'étapes choisie dans l'onglet Horaires est risquée (voir [Choisir les étapes](/fr/configuration/schedules/#choisir-les-étapes)). |
 | `<application>` a été mis à jour vers `<version>`, mais la mise à jour n'a pas pu être enregistrée; l'application des paramètres enregistrés remet donc la version précédente. |
 | La mise à jour de `<application>` vers `<version>` a été annulée, mais son enregistrement n'a pas pu être effacé; l'application des paramètres enregistrés pourrait donc réinstaller `<version>`. |
 | La mise à jour laisse `<application>` de côté : un de ses services ne fonctionne pas. Ses mises à jour reprennent dès que le service fonctionne. |

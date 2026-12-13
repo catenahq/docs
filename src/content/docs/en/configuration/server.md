@@ -3,6 +3,12 @@ title: "Server settings"
 description: "Time zone and locale, applying the saved settings to the server, and where the disaster-recovery keyset lives."
 ---
 
+## Domain, network and sign-in
+
+- In **Server settings** > **Domain**, enter the Cloudflare API token first. The panel checks it with Cloudflare and offers the domains it can reach. Until you apply a domain, reach the panel through the SSH forward. In **Infrastructure app subdomains**, enter only the name before the domain, such as `auth`. See [Domain and Cloudflare](/en/configuration/domain/).
+- In **Security** > **Settings**, choose which private network the server joins. The panel checks the settings with the provider before saving. If you choose no private network, keep key-only SSH on the public address to reach the server. See [Admin access and tailnet](/en/configuration/admin-access/).
+- In the same **Settings** tab, require an authenticator app at sign-in if you want a second factor. This applies to existing and new accounts, including sign-in service administrators. Each person sets up the app at their next sign-in. See [Sign-in and people](/en/configuration/sign-in-and-people/).
+
 ## Time zone and locale
 
 **Server settings** > **Time and language**, in **Time zone and locale**, sets the server's clock zone and the locale of its command-line sessions. They decide what logs and scheduled jobs are stamped with. They do not change the language of the panel, which each visitor picks.
@@ -21,7 +27,6 @@ The section ends with **Save and apply**. A name that is not a time zone is refu
 ### What it shows
 
 - **Last applied**: a timestamp, or "not yet".
-- **On a schedule**: "Yes, on the schedule set in Server settings, under Updates and configuration." or "No. It happens when started here."
 - While running: "Applying the saved settings to the server." Some services restart meanwhile, so parts of the server may be briefly unavailable. The work continues even if you close the page.
 - While Catena applies the saved settings, the bell in the top bar of every admin page lists the task "Applying settings" under **Work under way**. The settings sections whose own save waits for the run, and the actions that would wait behind it, such as **Restart this server**, are greyed out and read "Unavailable while Catena applies the saved settings". The other sections stay editable, and their save waits for the run to end before it applies.
 - While the server checks itself after applying: "The settings are applied. The server is checking itself; other changes wait until it ends."
@@ -48,7 +53,7 @@ The form is hidden while a run is in progress or when the server cannot be asked
 
 Files that Catena manages on the server are put back to their intended content on every run, so hand edits to them do not survive. Change settings meant to be changed in the panel instead, where the value is stored and survives the run. Lines you add by hand to the `ops` account's authorized SSH keys are the exception: they stay. See [Admin access and tailnet](/en/configuration/admin-access/).
 
-The same configuration can also run on a schedule, set in the **Server configuration** job of the same tab. See [Schedules](/en/configuration/schedules/).
+To apply the saved settings during the maintenance, select **Server configuration** in [Schedules](/en/configuration/schedules/#choosing-the-steps).
 
 ## Disaster-recovery keyset
 

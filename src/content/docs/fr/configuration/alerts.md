@@ -11,12 +11,14 @@ Les alertes sur les services et les ressources viennent de deux autres outils du
 
 **Surveillance** > **Réglages des alertes** contient ces champs, puis la carte **Adresses de webhook** dessous.
 
+Les alertes par courriel passent par le service choisi dans [Courriel sortant](/fr/configuration/email/). Ajoutez les destinataires ou laissez la liste vide pour utiliser l'adresse de l'administrateur. Enregistrez des adresses de webhook pour prévenir aussi un service de clavardage ou de notification. Pour détecter une panne de tout le serveur, enregistrez une [adresse de signal de vie hors site](#signal-de-vie-hors-site) et activez son horaire.
+
 | Champ | Rôle |
 |---|---|
 | **Adresses de courriel des alertes** | Dix adresses de courriel au plus, chacune seulement l'adresse, séparées par des virgules ou des espaces. Laissez vide pour envoyer à l'adresse de l'administrateur. |
-| La grille des alertes | Une ligne par événement, et une case dans chacune des colonnes **Alerte**, **Message à la fin** et **Rappel tous les sept jours**. Voir [Types d'alerte](#types-dalerte). |
+| La grille des alertes | Une ligne par événement, avec les colonnes **Événement**, **Alerte**, **À la résolution** et **Rappel hebdomadaire**. Voir [Types d'alerte](#types-dalerte). |
 | **Plus bas niveau de vulnérabilité signalé dans les alertes** | Le seuil des alertes de vulnérabilité. **Seulement les vulnérabilités exploitées** nomme celles que la CISA signale comme exploitées. **Vulnérabilités exploitées et critiques** ajoute les critiques corrigées par une mise à jour proposée. **Vulnérabilités exploitées, critiques et élevées** ajoute les élevées corrigées par une mise à jour proposée. Le champ indique le premier choix tant que vous n'en faites pas un autre. |
-| **Adresse du signal de vie hors site** | L'adresse de signal d'une vérification auprès d'un service de surveillance externe, par exemple une vérification gratuite healthchecks.io. Utilisée par le signal de vie hors site (Catena Pro), que vous activez dans la section **Signal de vie hors site** du même onglet (voir [Horaires](/fr/configuration/schedules/)). Voir [Signal de vie hors site](#signal-de-vie-hors-site). |
+| **Adresse du signal de vie hors site** | L'adresse de signal d'une vérification auprès d'un service de surveillance externe. Activez **Signal de vie hors site** dans **Maintenance** > **Horaires** (Catena Pro ou Catena Business). Voir [Signal de vie hors site](#signal-de-vie-hors-site). |
 
 Un champ **Adresses de courriel des alertes** vide laisse la liste telle quelle. Pour vider la liste, cochez **Envoyer seulement à l'adresse de l'administrateur** sous le champ et enregistrez. Rien n'est enregistré tant qu'une adresse est refusée : le champ indique "Dix adresses de courriel au plus, chacune seulement l'adresse, séparées par des virgules ou des espaces."
 
@@ -24,7 +26,7 @@ La section se termine par **Enregistrer**, **Envoyer un signal de vie de test** 
 
 ## Types d'alerte
 
-Chaque alerte a sa propre ligne dans la grille, nommée comme dans la première colonne. Cochez **Alerte** pour être averti quand cela arrive. Une alerte de panne a deux cases de plus dans sa ligne, **Message à la fin** et **Rappel tous les sept jours**. Une alerte qui vous demande d'agir a la première des deux, et **Un correctif d'urgence s'exécute, quel qu'en soit le résultat** n'a ni l'une ni l'autre : ses cellules sont vides. Chaque case est décochée tant que vous ne la cochez pas, sauf **Alerte** sur la ligne **Les fonctions payantes sont verrouillées**, qui est cochée; son **Message à la fin** est décoché. Appuyez sur **Enregistrer** pour appliquer les cases : une case laissée décochée est désactivée.
+Cochez **Alerte** pour recevoir un message lorsque cet événement survient. Pour une panne, cochez **À la résolution** pour recevoir un message au retour à la normale, ou **Rappel hebdomadaire** pour recevoir un autre message tous les sept jours tant que l'alerte est ouverte. Les alertes qui demandent une action offrent seulement **À la résolution**. **Un correctif d'urgence s'exécute, quel qu'en soit le résultat** n'offre ni l'une ni l'autre. Seule la case **Alerte** de la ligne **Les fonctions payantes sont verrouillées** est cochée par défaut. Appuyez sur **Enregistrer** pour appliquer vos choix.
 
 | Quand cela arrive | Déclenchée quand | Message à la fin | Rappel |
 |---|---|---|---|
@@ -109,7 +111,7 @@ Une destination qui ne répond pas est essayée de nouveau après une attente pl
 - **Envoi** donne le moment de la dernière vérification, indique si les courriels vont à l'adresse de l'administrateur ou combien d'adresses la liste contient, et avertit quand le courrier sortant n'est pas configuré.
 - **Destinations** liste chaque destination par son type et sa position, et un webhook par son hôte, jamais par son adresse, avec son état : "Fonctionne. Dernière remise `<moment>`.", "Rien ne lui a encore été envoyé.", "La dernière tentative a échoué (`<moment>`) : `<raison>`." ou "En échec depuis `<moment>` : `<raison>`."
 - **Alertes en cours** liste ce qui est ouvert maintenant, depuis quand, si l'alerte a été envoyée ou attend d'être envoyée, et le moment du prochain rappel.
-- **Historique récent** liste ce qui s'est passé durant les 30 derniers jours : alerte déclenchée, situation terminée, message envoyé, message de fin envoyé, rappel envoyé, envoi abandonné et abandonnée.
+- **Résolues** liste les alertes terminées au cours des 30 derniers jours. Une panne de service indique "De nouveau en ligne depuis `<heure>`"; les autres alertes indiquent "Revenu à la normale depuis `<heure>`". Ouvrez **Détails** pour voir les événements associés à l'alerte.
 
 Quand une destination est en échec depuis un jour, la cloche de la barre du haut liste une erreur qui indique "Les alertes n'atteignent pas l'une de leurs destinations. Corrigez-la dans l'onglet Réglages des alertes, sous Surveillance : Envoyer une alerte de test essaie chacune." L'onglet **Alertes** indique laquelle. Quand la ligne **Des alertes ne sont pas remises** est cochée, le serveur vous avertit par les autres destinations qu'une alerte n'est pas arrivée.
 
@@ -164,7 +166,7 @@ Les billets de soutien et les réponses viennent avec Catena Pro et Catena Busin
 
 - **Surveillance** > **Disponibilité** dans le panneau d'administration : l'état de chaque service et de chaque adresse vérifiés, avec sa part des dernières 24 heures, de 7, 30 ou 90 jours.
 - `https://beszel.yourdomain.com` : Beszel, avec les graphiques de ressources du serveur.
-- La **Vue d'ensemble** du panneau d'administration : le titre de **Ressources** ouvre Beszel, le titre de **Surveillance** ouvre l'onglet **Disponibilité**, et le titre d'**Alertes** ouvre l'onglet **Alertes**. La carte **Alertes** liste ce qui demande attention maintenant (chaque tâche planifiée en échec ou en retard, un redémarrage en attente et chaque alerte de ressources, nommée par sa clé), et "Aucune alerte" quand il n'y a rien; les services tombés sont sur la carte **Surveillance**; la carte **Tâches planifiées** nomme chaque tâche activée, avec un point gris et "aucun signalement encore" pour celle qui ne s'est pas signalée.
+- Dans la barre du haut, ouvrez la cloche pour voir les alertes en cours et leur heure de début. Les alertes résolues y restent en vert pendant 24 heures sans être comptées. Sélectionnez **Toutes les alertes** pour ouvrir [l'onglet Alertes](#longlet-alertes).
 
 Vous pouvez changer les noms de sous-domaines dans [Domaine et Cloudflare](/fr/configuration/domain/).
 
@@ -174,5 +176,5 @@ Vous pouvez changer les noms de sous-domaines dans [Domaine et Cloudflare](/fr/c
 - Une alerte n'arrive qu'une fois : une alerte est envoyée une seule fois tant que sa situation dure. Activez son rappel pour en être averti de nouveau tous les sept jours.
 - Rien n'arrive par courriel, mais les webhooks fonctionnent : **Envoyer le courriel par** est réglé à **Aucun courriel sortant** dans **Paramètres du serveur** > **Courriel**, ou le courriel est dans les pourriels.
 - Une adresse de webhook est refusée : elle doit être une adresse https publique, et non une adresse qui mène à ce serveur ou à un réseau privé. La carte liste chaque adresse refusée par sa position avec la raison.
-- Une tâche apparaît en échec ou en retard sur la **Vue d'ensemble** : la tâche a échoué ou ne s'est pas exécutée à son horaire. Consultez le **Journal** et [Horaires](/fr/configuration/schedules/).
+- La jauge des tâches planifiées indique un échec ou un retard : ouvrez **Rapports et journaux** > **Historique** pour voir l'événement, ou [Horaires](/fr/configuration/schedules/) pour voir le dernier résultat de la tâche.
 - Une tâche en échec ou en retard n'a envoyé aucun message : activez son alerte dans **Surveillance** > **Réglages des alertes** (les lignes **Une sauvegarde échoue**, **Un test de restauration échoue**, **Une copie hors site échoue**, **La vérification du dépôt de sauvegarde échoue** ou **Une tâche planifiée est en retard**). Chacune est désactivée tant que vous ne l'activez pas.

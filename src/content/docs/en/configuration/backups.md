@@ -11,7 +11,7 @@ Backups are encrypted on the server before they leave it and are written to an S
 - A provider, or at least a region, other than the one hosting the server. A single outage or incident then cannot take out both the server and its backups.
 - Access to the panel as an administrator (see [Admin access and tailnet](/en/configuration/admin-access/)).
 
-The bucket is an ordinary bucket: backups past the retention numbers of **Backups** > **Schedule and retention** are removed once a day, and before each offsite copy. Object Lock and versioning belong on the destination of an [offsite copy](#offsite-copies), not on this bucket.
+The bucket is an ordinary bucket: backups past the retention numbers of **Backups** > **Backups to keep** are removed once a day, and before each offsite copy. Object Lock and versioning belong on the destination of an [offsite copy](#offsite-copies), not on this bucket.
 
 ## Backup repository
 
@@ -21,7 +21,9 @@ Open **Backups** > **Destination**. Its **Backup repository** section holds the 
 s3:https://<endpoint>/<bucket>
 ```
 
-For example, `s3:https://s3.bhs.io.cloud.ovh.net/acme-restic`. There is no separate bucket, endpoint or region field: the region is part of the endpoint name, and both are inside the one address.
+For example, `s3:https://s3.example.com/my-bucket`. There is no separate bucket, endpoint or region field. Include the region in the endpoint name when your provider requires it.
+
+At the top of the tab, **Backup health** shows the status of the checks. An integrity result applies to the repository that was checked. If you change the destination, run the check against the new repository before relying on that result.
 
 | Field | Content |
 |---|---|
@@ -142,14 +144,14 @@ To replace a key: enter the new one in the row, wait for one scheduled run to su
 
 Enter both sets of keys in the row, even for the backup repository, whose keys are also stored under **Backup repository**: this list owns what gets copied where. Source and destination must be different buckets, and you can add at most 32 rows. Leave the secret blank on an existing row to keep the stored one. Until a row exists the section reads "No offsite copies are declared, so nothing is copied offsite."
 
-The copies run on the **Offsite copy** job, set lower on the same tab (see [Schedules](/en/configuration/schedules/)), which ships switched off: turn it on there once the row is saved. They also run as a step of the maintenance. An unreachable or unconfigured destination is recorded as skipped and does not stop backups.
+Each row shows **Source** and **Destination** side by side. After saving a row, enable **Offsite copy** in [Schedules](/en/configuration/schedules/), on its own schedule or during the maintenance.
 
 ### How the copy behaves
 
 - Before each copy, the backups past the retention numbers are removed from the backup repository and the repository is checked, so the write-once storage receives only the backups you keep. While an offsite copy exists, this clean-up only deletes data that no kept backup uses and never rewrites partly used storage, so the write-once storage holds each piece of data once.
 - A copy only ever adds. Nothing it has written is changed or deleted afterwards. A bucket removed from the list keeps every copy already made, and the storage cost grows with churn.
-- A locked copy is read where it is. **Restore** > **Another server's backups** restores the server from the offsite copy of its backup repository and **Restore** > **Repair a bucket** puts any declared bucket back from its copy (see [Restore another server's backup](/en/configuration/restore-and-migrate/#restore-another-servers-backup) and [Put a bucket back from its offsite copy](/en/configuration/restore-and-migrate/#put-a-bucket-back-from-its-offsite-copy)).
-- A copy of a bucket other than the backup repository is a plain scheduled copy of that bucket. No restore matches it to an application.
+- Read a locked copy of your backup repository directly through [Another server's backups](/en/configuration/restore-and-migrate/#restore-another-servers-backup), or use [Copy back from offsite](/en/configuration/restore-and-migrate/#put-a-bucket-back-from-its-offsite-copy) to copy the objects back into a bucket.
+- To restore an application's files from a separate bucket, also restore the matching database from the same point in time. The database is in the backup snapshots; the copied files alone do not restore the application.
 
 ## What a backup contains
 
@@ -234,7 +236,7 @@ An application keeps its files in a Docker volume on the server's own disk unles
 
 Each backup records which listed folders lie on a mounted disk, and Catena watches those disks while it works:
 
-- **Backup.** When a disk that was mounted at the last backup is not mounted now, the backup stops before it saves anything, so it never records an empty folder in place of the disk's files. The **Log** (**Reports and logs** > **Log**) reads "The backup did not run: `<folder>` was a mounted disk at the last backup and is not mounted now." Mount the disk at the same path and run the backup again. If you took the disk out on purpose, remove the folder from **Other folders to back up**, which ends the check. A different disk mounted at the same path does not stop the backup: the backup log says the disk changed. A listed folder that lies inside a disk mounted elsewhere is checked through that disk.
+- **Backup.** When a disk that was mounted at the last backup is not mounted now, the backup stops before saving anything and names the missing disk in **Reports and logs** > **History**. Mount the disk at the same path and run the backup again. If you removed the disk on purpose, remove its folder from **Other folders to back up**. A different disk mounted at the same path does not stop the backup: the backup log says the disk changed. A listed folder inside a mounted disk is checked through that disk.
 - **Deploy, start and update.** An application whose files are on a disk that is not mounted is not deployed, started or updated. The page names the folder to mount.
 - **Server start-up.** An application whose disk is missing cannot start, because its folder does not exist, and Catena stops it at start-up. The **Log** reads "`<app>` was stopped at start-up: it keeps its files in `<folder>`, a disk that is not mounted." Mount the disk. The application comes back by itself at the next start-up of the server, or at once when you deploy it from the **Apps** page. An application you stopped yourself stays stopped.
 - **Restore.** A restore refuses before it touches anything when a disk it writes to is not mounted or lacks room (see [Disks a restore writes to](/en/configuration/restore-and-migrate/#disks-a-restore-writes-to)).
@@ -263,11 +265,11 @@ Other checks sit on the tab of what they check:
 | Button | Where | Effect |
 |---|---|---|
 | **Check backup coverage** | **Backups** > **Destination** | Lists the server folders the applications use that the backup leaves out. |
-| **Show the last backup log** | **Backups** > **Schedule and retention** | Shows the last 100 lines the backup wrote on this server. |
+| **Show the last backup log** | **Backups** > **Backups to keep** | Shows the last 100 lines the backup wrote on this server. |
 | **Open**, **Close** and **Check again**, under **Browse files** | **Restore** > **This server's backups** | Opens the backups as read-only folders, for copying single files out; they close by themselves after an hour. |
 | **Make the file**, under **Downloads** | **Restore** > **This server's backups** | Writes a copy of the data of the latest backup to one file to download, without a restore. |
 
-The file is listed under **Downloads** on that tab. Backup size and snapshot count show on the **Overview** once a backup has run.
+The file is listed under **Downloads** on that tab.
 
 ## When no backup is configured
 

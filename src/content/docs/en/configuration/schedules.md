@@ -1,18 +1,11 @@
 ---
 title: "Schedules"
-description: "The nine scheduled jobs of a Catena server, the schedule syntax, the maintenance and its steps, and backup retention."
+description: "Set job schedules, choose the steps of the maintenance and control how many backups to keep."
 ---
 
-Each scheduled job is set in the tab of what it does:
+Open **Maintenance** > **Schedules**. The maintenance schedule comes first, followed by one row per job with its controls and last result. Press **Save schedules** to apply your changes. The vulnerability watch runs by default; turn on the other schedules you need.
 
-- **Backups** > **Schedule and retention**: the **Backup**, **Backup integrity check** and **Restore test** jobs, and how many backups to keep.
-- **Backups** > **Offsite copies**: the **Offsite copy** job.
-- **Maintenance** > **Schedule and steps**: the **Maintenance** job and its steps.
-- **Security** > **Vulnerabilities**: the **Vulnerability watch** job.
-- **Monitoring** > **Alert settings**: the **Off-site heartbeat** job.
-- **Server settings** > **Updates and configuration**: the **Control panel updates** and **Server configuration** jobs.
-
-Apart from the **Vulnerability watch** on a server that has never saved its schedules, nothing runs on a schedule until you turn it on in its tab. Each tab has its own **Save schedules** button, which saves the jobs of that tab only. You can also start most of the work by hand from the same tabs, in every edition: **Back up now** on each **Backups** tab, **Check now** on **Security** > **Vulnerabilities**, and **Update this panel** and **Apply the saved settings** on **Server settings** > **Updates and configuration**. **Run the maintenance now** on each **Maintenance** tab needs Catena Pro or Catena Business.
+You can also start jobs by hand: **Back up now** on any **Backups** tab, **Check now** in **Security** > **Vulnerabilities**, or **Update this panel** and **Apply the saved settings** in **Server settings** > **Updates and configuration**. **Run the maintenance now** on each **Maintenance** tab needs Catena Pro or Catena Business.
 
 ## Prerequisites
 
@@ -33,13 +26,16 @@ Every job ships switched off, except the **Vulnerability watch** on a server tha
 | **Backup integrity check** | Reads a sample of the backup repository end to end, which catches silent storage corruption between snapshots. |
 | **Restore test** | Restores the latest backup into a scratch area and checks what came back, which proves a backup can be restored. It downloads as much as the backup holds and needs as much free disk, so it ships off. Turn it on when the server has the room; it then runs on Sundays at 5 AM until you set another time. A test that fails raises **Restore test failed**, and one that does not run raises **A scheduled job is late** (see [Alerts](/en/configuration/alerts/)). Needs Catena Pro. It can instead run as a step of the maintenance (see [Choosing the steps](#choosing-the-steps)). |
 | **Control panel updates** | Moves the control panel to a newer version, and puts the previous one back if the new one makes the server less healthy. The panel is unavailable for about a minute. |
-| **Server configuration** | Applies the saved settings to the server on a schedule and puts back anything that changed on the server since. |
 | **Off-site heartbeat** | Checks that the uptime check, resource monitor, alert intake and alert sending work, then calls the off-site heartbeat address saved in **Monitoring** > **Alert settings** (see [Alerts](/en/configuration/alerts/)). Needs that address and Catena Pro. Its section shows the period and grace time to set on the outside check. |
 | **Vulnerability watch** | Checks the software of every application and service against a fresh vulnerability database and CISA's list of exploited vulnerabilities, and alerts on each one that is exploited, or critical or high and fixed by an update on offer (see [Security alerts](/en/configuration/vulnerabilities/#security-alerts-every-edition)). Available on every edition, every hour by default: without a paid subscription it runs at most once an hour. On Catena Pro or Catena Business it can instead run inside the maintenance, after its updates (see [Choosing the steps](#choosing-the-steps)). |
 
 A job that needs Catena Pro or Catena Business carries a **Pro** or **Business** badge beside its name. The badge is gray while the subscription does not include the job and green once it does; selecting a gray badge opens the page that explains the edition. A gray job stays visible with its controls greyed out.
 
 Each job starts at its set time. A run still going at the next set time is not doubled: the job starts again at the first set time after it ends. A job missed because the server was off or restarting runs when the server starts again.
+
+### Vulnerability watch
+
+The watch checks the software in your server's applications and services against a vulnerability database and CISA's list of vulnerabilities known to be exploited. It renews the database when it is six hours old. See [Security alerts](/en/configuration/vulnerabilities/#security-alerts-every-edition) for which findings trigger alerts and [Automatic patch](/en/configuration/vulnerabilities/#automatic-patch) for when a patch can run automatically.
 
 ### Maintenance
 
@@ -59,7 +55,7 @@ The maintenance runs its steps in a fixed order. It resumes by itself if a resta
 12. **Vulnerability watch.** Runs the watch after the maintenance's updates, when you chose it as a step (see [Choosing the steps](#choosing-the-steps)).
 13. **Docker engine upgrade.** Within the current major version; the previous version is put back if the server does not come back healthy.
 14. **Cleanup.** Removes unused image layers older than a week.
-15. **Restart.** Restarts the server only when a security update needs it, then checks that every service came back. The restart first waits for other work on the server, such as a backup or an update, to finish; work still running after an hour moves the restart to the next maintenance run, and the **Scheduled jobs** card of the **Overview** reads "restart waiting".
+15. **Restart.** Restarts the server only when a security update needs it, then checks that every service came back. The restart waits for other work on the server to finish. If the work is still running after an hour, the restart moves to the next maintenance run.
 
 These steps stop the maintenance, so that no update is applied on top of a failure: the preflight, the backup, the restore test (when it is a step), the backup repository check, the health check before the updates (any service of Catena or application address down in the uptime check), and the offsite copy check (which is required by default). The other steps log their result and let the maintenance continue. A step you leave out does not run, so it cannot stop the maintenance.
 
@@ -67,7 +63,9 @@ A configured backup that fails, or fails its repository check (or its restore te
 
 ### Choosing the steps
 
-Open **Maintenance** > **Schedule and steps**: the **Maintenance** section comes first. Under **Steps**, at the end of that section, each step is a box with a one-line summary, in the order it runs:
+Open **Maintenance** > **Schedules** and choose the steps in the **Maintenance** column. A job that can also run on its own has **During the maintenance** and **On its own schedule** checkboxes. You can turn on both. If both are due in the same hour, the maintenance runs the job and the separate run is skipped. If the maintenance is in progress but does not cover the job, the separate run waits for it to finish.
+
+The maintenance runs the selected steps in order:
 
 1. **Backup**
 2. **Restore test**
@@ -82,15 +80,15 @@ Open **Maintenance** > **Schedule and steps**: the **Maintenance** section comes
 11. **Docker engine upgrade**
 12. **Restart**
 
+Include **Server configuration** to apply the saved settings during the maintenance. See [Server settings](/en/configuration/server/#server-configuration).
+
 Every step is on except **Restore test** and **Vulnerability watch**. The disk space check at the start and the cleanup of old image layers at the end always run and have no box. To leave a step out, untick its box and press **Save schedules**: the maintenance skips it at every run. To put it back, tick the box and save again.
 
 Some choices are held or refused:
 
 - While the offsite copy is on and an offsite copy is declared (see [Offsite copies](/en/configuration/backups/#offsite-copies)), **Backup repository check** stays ticked and greyed, with the reason "This step stays on while the offsite copy is on: the copy goes to storage nothing can delete from, so it runs only after the backup repository has passed its check." Once saved, it stays ticked after the offsite copy is off, until you untick it and save again.
-- The restore test runs either as a step or on its own schedule, never both. Ticking **Restore test** while its own schedule is on, or turning that schedule on while the step is ticked, is refused with "The restore test runs either in the maintenance or on its own schedule, not both. Turn one of them off." Turn one of the two off and save again.
 - On Catena Pro, **Offsite copy** and **Offsite copy check** are greyed, because the offsite copy needs Catena Business.
 - With no offsite copy declared, **Offsite copy** shows the hint "No offsite copy is declared on the Offsite copies tab, so this step copies nothing."
-- The vulnerability watch runs either as a step or on its own schedule, never both. Ticking **Vulnerability watch** while its own schedule is on, or turning that schedule on while the step is ticked, is refused with "The vulnerability watch runs either in the maintenance or on its own schedule, not both. Turn one of them off." and the page reads "Nothing was saved. The steps of the maintenance below say why." Turn one of the two off and save again.
 
 Five combinations save, with a warning under the list:
 
@@ -102,20 +100,20 @@ Five combinations save, with a warning under the list:
 | **Updates** or **Docker engine upgrade** on, **Health check before the updates** off | "The health check before the updates is off. An update can land on a service that is already down, and the comparison that decides whether to put the previous version back then cannot tell that the update broke it." |
 | **Offsite copy** on, **Offsite copy check** off | "The offsite copy check is off. Nothing proves the offsite copy can be read back, so a copy that cannot be restored is found only when it is needed, and the updates do not wait for that proof." |
 
-While the maintenance is on and runs **Updates** or **Docker engine upgrade** with **Backup** left out, the bell in the top bar of every admin page lists an error: "The maintenance updates this server with its backup step left out. A failed update or database migration could cause permanent data loss. Turn the backup step back on in Maintenance, under Schedule and steps." The alert links to the list of steps.
+While the maintenance is on and runs **Updates** or **Docker engine upgrade** with **Backup** left out, the bell warns that a failed update or database migration could cause permanent data loss. Follow the alert to **Schedules** and turn the backup step back on.
 
 With **Restart** off, the maintenance never restarts the server. A pending restart then shows the warning "Server updates need a restart to apply." in the bell. It links to the **Restart** card of **Maintenance** > **System packages**, which offers **Restart now** and, on Catena Pro or Catena Business, **Restart during the maintenance**, which turns the step on. You can also restart from **Maintenance** > **System packages** > **Restart this server** (see [Updates](/en/configuration/updates/)).
 
 ### What the maintenance reports
 
-The **Log** (**Reports and logs** > **Log**) records the result of each run, and each warning once, when its combination starts to hold:
+**Reports and logs** > **History** records the result of each run, and each warning once, when its combination starts to hold:
 
 | Event |
 |---|
 | The maintenance completed. |
 | The maintenance did not complete cleanly. Step that failed: `<step>`. |
 | The maintenance runs its updates with its backup left out of its steps. A failed update or database migration could cause permanent data loss. |
-| The maintenance takes its backup with no restore test scheduled on the Schedule and retention tab, under Backups. A backup that cannot be restored is found only when it is needed. |
+| The maintenance takes its backup with no restore test scheduled. A backup that cannot be restored is found only when it is needed. |
 | The maintenance takes its backup with the backup repository check left out of its steps. Damage in the backup storage is found only when a backup is restored. |
 | The maintenance runs its updates with the health check before the updates left out of its steps. An update can land on a service that is already down, and the check after it then cannot tell whether the update broke it. |
 | The maintenance makes its offsite copy with the offsite copy check left out of its steps. Nothing proves the copy can be read back, and the updates do not wait for that proof. |
@@ -146,21 +144,21 @@ On Catena Pro and Catena Business, there is no limit on how often a job runs. Wi
 
 ### Check tool
 
-On **Maintenance** > **Schedule and steps**, under **Check a schedule**, type an expression and press **Check**. The panel replies "Read as: `<normalized form>`" and the next three run times, before anything is saved. Each job also has its own **Check** button and a read-only **Next runs** line. A value you check stays on the page, marked "Not saved", until you save it. An invalid expression is refused.
+On **Maintenance** > **Schedules**, under **Check a schedule**, type an expression and press **Check**. The panel replies "Read as: `<normalized form>`" and the next three run times, before anything is saved. Open the help beside **Schedule** for examples such as `Sun 3:00`.
 
 ## Turning a job on
 
-1. Open the tab of the job (see the list at the top of this page).
-2. In the job's section, edit **Schedule** if the default does not suit, and tick **Run on this schedule**.
+1. Open **Maintenance** > **Schedules** and find the job.
+2. Edit **Schedule** if needed and tick **Enable**, or **On its own schedule** for a job with both controls.
 3. Press **Save schedules**. The page confirms with "Schedules saved and applied to this server." A refusal reads "This server did not accept the schedule." followed by the reason.
 
 Saving also sets when the dashboard expects each job to report: a job is late when it reports no run by its new schedule plus a margin (see [Alerts](/en/configuration/alerts/)). A job that is turned off, or that your edition does not run, is never late.
 
-When no backup is scheduled, the page warns "Nothing is scheduled on this server, so no backup will run. Turn on the backup schedule on the Schedule and retention tab, under Backups."
+If the page warns that no backup will run, enable the **Backup** schedule or include **Backup** in the scheduled maintenance.
 
 ## How many backups to keep
 
-On **Backups** > **Schedule and retention**, under **How many backups to keep**, five numbers decide what survives pruning. Each row is kept independently.
+Open **Backups** > **Backups to keep** for retention settings and the last backup log. Under **How many backups to keep**, each row counts independently.
 
 | Field | Default |
 |---|---|
