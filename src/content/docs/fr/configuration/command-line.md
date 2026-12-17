@@ -85,7 +85,7 @@ L'action s'exécute dans le panneau, que quelqu'un regarde sa sortie ou non. Si 
 
 ## Le journal d'audit
 
-Une action qui modifie le serveur laisse un enregistrement dans le journal d'audit, comme un clic dans le panneau. L'enregistrement nomme l'action, la personne, l'adresse et le code de sortie, et porte le canal par lequel elle est passée : `cli` pour la ligne de commande, `panel` pour le navigateur. Les actions en lecture seule ne laissent aucun enregistrement. Le panneau **Journal d'audit** (Catena Business) montre les enregistrements; voir [Personnes et piste d'audit](/fr/features/single-sign-on/#personnes-et-piste-daudit).
+Une action qui modifie le serveur laisse un enregistrement dans le journal d'audit, comme un clic dans le panneau. L'enregistrement nomme l'action, la personne, l'adresse et le code de sortie, et porte le canal par lequel elle est passée : `cli` pour la ligne de commande, `panel` pour le navigateur. Les actions en lecture seule ne laissent aucun enregistrement. **Rapports et journaux** > **Journal d'audit** (Catena Business) montre les enregistrements; voir [Personnes et piste d'audit](/fr/features/single-sign-on/#personnes-et-piste-daudit).
 
 L'enregistrement porte le courriel d'administration de votre serveur. Pour consigner une autre personne, ajoutez `--as` :
 

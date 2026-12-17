@@ -1,0 +1,97 @@
+---
+// The app catalog as cards: logo, name and one line, in the page's language.
+// Each logo links to the app project's own website. The default slot is shown
+// when the catalog cannot be read or is empty.
+import { readCatalog, type CatalogApp } from "@catenahq/contracts/catalog/read.mjs";
+import { logoName } from "@catenahq/contracts/catalog/logos.mjs";
+
+interface Props {
+  locale: "en" | "fr";
+}
+const { locale } = Astro.props;
+const apps: CatalogApp[] | null = await readCatalog();
+---
+
+{!apps || apps.length === 0 ? (
+  <slot />
+) : (
+  <>
+    <ul class="grid not-content">
+      {apps.map((app) => (
+        <li id={app.id} class="app">
+          <a class="logo" href={app.upstream_url} title={app[locale].display_name} rel="noopener">
+            {app.logo ? (
+              <img src={`/catalog-logos/${logoName(app)}`} width="48" height="48" alt={app[locale].display_name} loading="lazy" />
+            ) : (
+              <span class="initial" role="img" aria-label={app[locale].display_name}>{app[locale].display_name.charAt(0)}</span>
+            )}
+          </a>
+          <div class="text">
+            <p class="name">{app[locale].display_name}</p>
+            <p class="summary">{app[locale].summary}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </>
+)}
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+  }
+  .app {
+    display: flex;
+    gap: 0.875rem;
+    padding: 1rem;
+    border: 1px solid var(--catena-surface-border);
+    border-radius: 0.5rem;
+    background-color: var(--catena-surface-bg);
+    scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+  }
+  .app:target {
+    outline: 2px solid var(--catena-focus);
+  }
+  .logo {
+    flex: none;
+    border-radius: 0.5rem;
+  }
+  .logo:focus-visible {
+    outline: 2px solid var(--catena-focus);
+  }
+  img,
+  .initial {
+    display: block;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.5rem;
+    object-fit: contain;
+  }
+  .initial {
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    background-color: var(--catena-accent-soft);
+    color: var(--catena-accent-ink);
+  }
+  .text {
+    min-width: 0;
+  }
+  p {
+    margin: 0;
+  }
+  .name {
+    font-weight: 600;
+    color: var(--catena-surface-fg);
+  }
+  .summary {
+    margin-top: 0.25rem;
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+    color: var(--catena-surface-fg-muted);
+  }
+</style>

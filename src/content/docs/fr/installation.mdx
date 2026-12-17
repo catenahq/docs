@@ -3,6 +3,8 @@ title: "Installation"
 description: "Installation de Catena sur un serveur neuf depuis Windows, macOS ou Linux, première connexion et messages de l'installateur qui demandent une intervention."
 ---
 
+import { Steps, TabItem, Tabs } from "@astrojs/starlight/components";
+
 Vous installez Catena depuis votre ordinateur d'administration, avec un petit outil, `catena-installer`, qui joint le serveur en SSH. L'installateur demande seulement comment joindre le serveur, ainsi que votre courriel et votre nom d'administrateur. Vous réglez ensuite le domaine, Cloudflare, les sauvegardes, le courriel sortant et le réseau privé dans le panneau (voir la [Vue d'ensemble de la configuration](/fr/configuration/)).
 
 ## Prérequis
@@ -38,41 +40,56 @@ Aucun n'est nécessaire au moment de l'installation.
 
 Installez uv une seule fois par ordinateur d'administration. D'autres options figurent dans la [documentation de uv](https://docs.astral.sh/uv/).
 
-Linux et macOS :
+<Tabs>
+  <TabItem label="Linux et macOS">
 
 ```sh
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-Windows (PowerShell) :
+  </TabItem>
+  <TabItem label="Windows (PowerShell)">
 
 ```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
+  </TabItem>
+</Tabs>
+
 Ouvrez ensuite une nouvelle fenêtre de terminal pour que `uv` et `uvx` soient trouvés.
 
 ## Lancer l'installateur
 
-```sh
-uvx catena-installer
-```
+<Steps>
 
-La commande sert une page sur votre ordinateur d'administration et l'ouvre dans votre navigateur, à l'adresse `http://127.0.0.1:8765/`. La page est en français ou en anglais selon la langue du navigateur; la sortie de la console est en anglais seulement. Si vous fermez l'onglet du navigateur, rien ne change; si vous fermez la fenêtre du terminal, l'installation et la connexion au panneau s'arrêtent.
+1. Lancez l'installateur :
 
-Chaque serveur a un inventaire, un dossier qui contient ses réglages non secrets. L'onglet **Inventaire** liste les inventaires et en crée un (lettres minuscules, chiffres, tirets et traits de soulignement, par exemple `prod`). L'onglet **Installation** demande ensuite :
+   ```sh
+   uvx catena-installer
+   ```
 
-| Champ | Signification |
-|---|---|
-| **Adresse IP publique du serveur** | L'adresse IPv4 publique du serveur, telle que fournie par l'hébergeur. |
-| **Adresse SSH privée du serveur** | Facultatif. **Installer par une adresse IP privée** remplace l'adresse IP publique pour SSH seulement, par exemple une adresse du tailnet quand le port 22 n'est pas joignable depuis l'adresse IP publique. |
-| **Port SSH du serveur** | Le port sur lequel SSH répond, habituellement 22. |
-| **Utilisateur initial du serveur** | L'identifiant fourni par l'hébergeur, par exemple `root`, `debian` ou `ubuntu`. |
-| **Mot de passe de l'utilisateur initial** | Facultatif. Nécessaire seulement si le serveur n'accepte pas encore la clé SSH : l'installation s'en sert une fois pour ajouter la clé. Il reste en mémoire et n'est jamais écrit sur le disque. |
-| **Courriel de l'administrateur** | L'identifiant de connexion du panneau. |
-| **Prénom de l'administrateur** | Affiché dans le service de connexion. Vous pourrez le modifier plus tard à cet endroit. |
-| **Nom de l'administrateur** | Affiché dans le service de connexion. Vous pourrez le modifier plus tard à cet endroit. |
-| **Fichier de clé SSH** | La clé privée (son fichier `.pub` doit se trouver à côté). La case **Créer cette paire de clés SSH maintenant** crée une paire absente. |
+   La commande sert une page sur votre ordinateur d'administration et l'ouvre dans votre navigateur, à l'adresse `http://127.0.0.1:8765/`. La page est en français ou en anglais selon la langue du navigateur; la sortie de la console est en anglais seulement. Si vous fermez l'onglet du navigateur, rien ne change; si vous fermez la fenêtre du terminal, l'installation et la connexion au panneau s'arrêtent.
+
+2. Ouvrez l'onglet **Inventaire** et créez l'inventaire de votre serveur. Chaque serveur a un inventaire, un dossier qui contient ses réglages non secrets. L'onglet liste les inventaires et en crée un (lettres minuscules, chiffres, tirets et traits de soulignement, par exemple `prod`).
+
+3. Ouvrez l'onglet **Installation** et remplissez :
+
+   | Champ | Signification |
+   |---|---|
+   | **Adresse IP publique du serveur** | L'adresse IPv4 publique du serveur, telle que fournie par l'hébergeur. |
+   | **Adresse SSH privée du serveur** | Facultatif. **Installer par une adresse IP privée** remplace l'adresse IP publique pour SSH seulement, par exemple une adresse du tailnet quand le port 22 n'est pas joignable depuis l'adresse IP publique. |
+   | **Port SSH du serveur** | Le port sur lequel SSH répond, habituellement 22. |
+   | **Utilisateur initial du serveur** | L'identifiant fourni par l'hébergeur, par exemple `root`, `debian` ou `ubuntu`. |
+   | **Mot de passe de l'utilisateur initial** | Facultatif. Nécessaire seulement si le serveur n'accepte pas encore la clé SSH : l'installation s'en sert une fois pour ajouter la clé. Il reste en mémoire et n'est jamais écrit sur le disque. |
+   | **Courriel de l'administrateur** | L'identifiant de connexion du panneau. |
+   | **Prénom de l'administrateur** | Affiché dans le service de connexion. Vous pourrez le modifier plus tard à cet endroit. |
+   | **Nom de l'administrateur** | Affiché dans le service de connexion. Vous pourrez le modifier plus tard à cet endroit. |
+   | **Fichier de clé SSH** | La clé privée (son fichier `.pub` doit se trouver à côté). La case **Créer cette paire de clés SSH maintenant** crée une paire absente. |
+
+4. Appuyez sur **Vérifier la configuration et lancer l'installation**. Le bouton exécute d'abord les vérifications énumérées sous [Vérifications préalables](#vérifications-préalables), puis l'installation (voir [L'installation](#linstallation)).
+
+</Steps>
 
 L'utilisateur initial ne peut plus ouvrir de session SSH une fois Catena installé. L'installateur crée un nouvel utilisateur, `ops`, pour administrer le serveur.
 
@@ -135,7 +152,7 @@ Le compte `panel` ne peut rien faire d'autre que rediriger ce port. L'adresse du
 
 Une fois que vous avez appliqué un domaine, le panneau est à `https://dash.yourdomain.com`.
 
-L'étape suivante est la [Vue d'ensemble de la configuration](/fr/configuration/), qui donne l'ordre de réglage du domaine, des sauvegardes, des horaires et du reste dans **Paramètres**.
+L'étape suivante est la [Vue d'ensemble de la configuration](/fr/configuration/), qui donne l'ordre de réglage du domaine, des sauvegardes, des horaires et du reste dans le panneau d'administration.
 
 ## Problèmes courants
 
@@ -183,7 +200,7 @@ uvx catena-installer install --inventory prod
 uvx catena-installer install --inventory prod --release vX.Y.Z
 ```
 
-**Après la fermeture du SSH public.** Une fois que vous avez coché **Fermer le SSH sur le port public 22** dans **Paramètres** > **Tunnel d'accès administrateur**, l'installateur joint le serveur par son adresse du tailnet pour cette exécution :
+**Après la fermeture du SSH public.** Une fois que vous avez coché **Fermer le SSH sur le port public 22** dans **Sécurité** > **Réseau privé et SSH**, l'installateur joint le serveur par son adresse du tailnet pour cette exécution :
 
 ```sh
 uvx catena-installer install --inventory prod --address <ip-du-tailnet>
@@ -199,7 +216,7 @@ uvx catena-installer uninstall --inventory prod
 
 Elle démasque les minuteries de mise à jour de Debian, retire les origines de mises à jour automatiques et la politique de redémarrage ajoutées par Catena, et lève le blocage des paquets du moteur de conteneurs. Elle laisse en place, à vous de les retirer délibérément :
 
-- les applications et leurs données (retirez-les depuis la page **Applications** ou avec Docker);
+- les applications et leurs données (retirez-les depuis **Applications** > **Applications** ou avec Docker);
 - les comptes créés sur le serveur;
 - le tunnel Cloudflare et les enregistrements DNS (supprimez-les dans le tableau de bord Cloudflare);
 - le nœud Tailscale (retirez-le dans la console d'administration de Tailscale);

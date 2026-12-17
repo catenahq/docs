@@ -3,16 +3,16 @@ title: "Subscription"
 description: "Saving your Polar subscription key, what each status means, how a key moves between servers, and what locks or keeps working when your subscription lapses."
 ---
 
-Catena Community is free and needs no key. Catena Pro and Catena Business unlock additional admin panel features with a subscription key sold through Polar. You save the key in **Settings** > **Subscription**. On Catena Community you take every action by hand, Catena Pro runs the same actions on their own, and Catena Business adds accountability: full lists, the software inventory, SBOMs, exports and reports. The editions are compared at [catena.run](https://catena.run/en/#pricing).
+Catena Community is free and needs no key. Catena Pro and Catena Business unlock additional admin panel features with a subscription key sold through Polar. You save the key in **Server settings** > **Subscription and support**. On Catena Community you take every action by hand, Catena Pro runs the same actions on their own, and Catena Business adds accountability: full lists, the software inventory, SBOMs, exports and reports. The editions are compared at [catena.run](https://catena.run/en/#pricing).
 
 ## Prerequisites
 
-- A subscription key from Polar. An order placed with **Subscribe to Catena Pro** or **Subscribe to Catena Business** in **Settings** > **Subscription**, or in the pricing section of [catena.run](https://catena.run/en/#pricing), gives you one.
+- A subscription key from Polar. An order placed with **Subscribe to Catena Pro** or **Subscribe to Catena Business** in **Server settings** > **Subscription and support**, or in the pricing section of [catena.run](https://catena.run/en/#pricing), gives you one.
 - The server must be able to reach Polar over HTTPS.
 
 ## Save the key
 
-1. Open **Settings** and go to **Subscription**.
+1. Open **Server settings** > **Subscription and support**.
 2. Paste the key in **Subscription key** and press **Save**.
 
 The key is stored on the server and never shown again. The section then shows:
@@ -43,7 +43,7 @@ A key is active on one server at a time. The activation is bound to the machine'
 To move a key to another server:
 
 1. Free the seat held by the old server in the customer portal.
-2. Save the key on the new server, in **Settings** > **Subscription**.
+2. Save the key on the new server, in **Server settings** > **Subscription and support**.
 
 The old server learns of it at its next hourly check, its status changes to the "Polar does not grant this key" sentence below and its paid features lock. A move done with [Restore and migrate](/en/configuration/restore-and-migrate/) frees the old seat and activates the key on the new server automatically.
 
@@ -77,9 +77,9 @@ The **Status** line shows one of these. Text in braces is filled in with a date.
 When Polar stops granting the key, or the grace period ends:
 
 - The paid panels the subscription no longer includes stay in their place in the left menu, greyed, with a lock after their name. Each opens an explanation of the feature, the edition that includes it and a **Subscribe** button.
-- Every schedule is turned off, since turning one on needs a paid edition, except two: the backup keeps running once a week and the vulnerability watch once a day, at their default times when the saved schedule was faster (see [When the subscription lapses](/en/configuration/schedules/#when-the-subscription-lapses)). The saved choices are kept and return with the subscription.
+- Every schedule is turned off, since turning one on needs a paid edition, except two: the backup keeps running once a week and the vulnerability watch every hour, at the backup's default time and the watch's hourly run when the saved schedule was faster (see [When the subscription lapses](/en/configuration/schedules/#when-the-subscription-lapses)). The saved choices are kept and return with the subscription.
 - Paid actions are refused, and extra domains beyond the primary one stop being served (they stay stored).
-- A banner on every admin page links to the **Subscription** section with the reason, one entry is added to the **Log**, and one email goes to your admin address through the mail service you configured (English then French). With no mail service set, the banner and the log entry are the only notices. See [Outgoing email](/en/configuration/email/).
+- A warning in the bell of the top bar of every admin page points to **Server settings**, under **Subscription and support**, for the reason, one entry is added to the **Log**, and one email goes to your admin address through the mail service you configured (English then French). With no mail service set, the warning and the log entry are the only notices. See [Outgoing email](/en/configuration/email/).
 
 What never locks: applications and their data, the weekly backup, the security alerts, a check on request and the emergency patch you start yourself (see [Vulnerabilities](/en/configuration/vulnerabilities/)), error reports (see [Alerts](/en/configuration/alerts/#send-error-reports-to-catena-support)), manual backups, whole-server restores, updates started by hand, single sign-on and monitoring. A missing, refused or unconfirmed key leaves the server on Catena Community and never blocks an installation or access to data.
 
