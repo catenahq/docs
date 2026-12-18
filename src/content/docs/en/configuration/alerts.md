@@ -11,12 +11,14 @@ Alerts about services and resources come from two other on-server tools: the ser
 
 **Monitoring** > **Alert settings** holds these fields, then the **Webhook addresses** card below it.
 
+Email alerts use the service you choose in [Outgoing email](/en/configuration/email/). Add the people who should receive them, or leave the list empty to use the admin email. Save webhook addresses to notify a chat or notification service as well. To detect a whole-server outage, save an [off-site heartbeat address](#off-site-heartbeat) and enable its schedule.
+
 | Field | Purpose |
 |---|---|
 | **Alert email addresses** | Up to ten email addresses, each just the address, separated by commas or spaces. Leave it empty to send to the admin email. |
-| The grid of alerts | One row for each event, and a checkbox in each of the columns **Alert**, **Message when it ends** and **Remind every seven days**. See [Alert types](#alert-types). |
+| The grid of alerts | One row per event, with columns **Event**, **Alert**, **When resolved** and **Weekly reminder**. See [Alert types](#alert-types). |
 | **Lowest vulnerability level named in alerts** | The threshold of the vulnerability alerts. **Exploited vulnerabilities only** names the ones CISA lists as exploited. **Exploited and critical vulnerabilities** adds the critical ones fixed by an update on offer. **Exploited, critical and high vulnerabilities** adds the high ones fixed by an update on offer. It reads as the first one until you choose another. |
-| **Off-site heartbeat address** | The ping address of a check at an outside monitoring service, such as a free healthchecks.io check. Used by the off-site heartbeat (Catena Pro), which you turn on in the **Off-site heartbeat** section of the same tab (see [Schedules](/en/configuration/schedules/)). See [Off-site heartbeat](#off-site-heartbeat). |
+| **Off-site heartbeat address** | The ping address of a check at an outside monitoring service. Turn on **Off-site heartbeat** in **Maintenance** > **Schedules** (Catena Pro or Catena Business). See [Off-site heartbeat](#off-site-heartbeat). |
 
 A blank **Alert email addresses** field leaves the list as it is. To empty the list, tick **Send to the admin email only** under the field and save. Nothing is saved while an address is refused: the field shows "Up to ten email addresses, each just the address, separated by commas or spaces."
 
@@ -24,7 +26,7 @@ The section ends with **Save**, **Send a test heartbeat** and **Send a test aler
 
 ## Alert types
 
-Each alert has its own row in the grid, named as in the first column. Tick **Alert** to be told when it happens. A failure alert has two more boxes in its row, **Message when it ends** and **Remind every seven days**. An alert that asks you to do something has the first of the two, and **An emergency patch runs, whatever its outcome** has neither, so its cells are empty. Every box is unticked until you tick it, except **Alert** on the row **The paid features are locked**, which is ticked; its **Message when it ends** is unticked. Press **Save** to apply the boxes: a box you leave unticked is off.
+Tick **Alert** to get a message when that event occurs. For a failure, tick **When resolved** to get a message when it is back to normal, or **Weekly reminder** to get another message every seven days while it stays open. Alerts that ask you to do something offer only **When resolved**. **An emergency patch runs, whatever its outcome** offers neither. Only **Alert** on the row **The paid features are locked** is ticked by default. Press **Save** to apply your choices.
 
 | When this happens | Raised when | Message when it ends | Reminder |
 |---|---|---|---|
@@ -109,7 +111,7 @@ A destination that does not answer is tried again after a longer wait each time,
 - **Sending** gives the time of the last check, says whether the emails go to the admin email or how many addresses the list holds, and warns when outgoing mail is not set up.
 - **Destinations** lists each destination by its kind and position, and a webhook by its host, never by its address, with its state: "Working. Last delivery `<time>`.", "Nothing has been sent to it yet.", "The last attempt failed (`<time>`): `<reason>`." or "Failing since `<time>`: `<reason>`."
 - **Open alerts** lists what is open now, since when, whether it was sent or is waiting to be sent, and when the next reminder is due.
-- **Recent history** lists what happened in the last 30 days: alert raised, condition ended, message sent, ending message sent, reminder sent, sending given up and dropped.
+- **Resolved** lists alerts that ended in the last 30 days. A service outage reads "Back online since `<time>`"; other alerts read "Back to normal since `<time>`". Open **Details** to see the events recorded for the alert.
 
 When a destination has failed for a day, the bell in the top bar lists an error that reads "Alerts are not reaching one of their destinations. Fix it on the Alert settings tab, under Monitoring: Send a test alert tries each one." The **Alerts** tab shows which destination. When the row **Alerts are not delivered** is ticked, the server tells you through the other destinations that an alert did not arrive.
 
@@ -164,7 +166,7 @@ Support tickets and replies come with Catena Pro and Catena Business, and suppor
 
 - **Monitoring** > **Uptime** in the admin panel: the state of every checked service and address, with its share of the last 24 hours, 7, 30 or 90 days.
 - `https://beszel.yourdomain.com`: Beszel, with the server's resource graphs.
-- The **Overview** of the admin panel: the title of **Resources** opens Beszel, the title of **Monitoring** opens the **Uptime** tab, and the title of **Alerts** opens the **Alerts** tab. The **Alerts** card lists what needs attention now (each scheduled job that failed or is late, a pending restart, and each resource alert, named by its key), and "No alert" when there is nothing; the services that are down are on the **Monitoring** card; the **Scheduled jobs** card names each job that is turned on, with a grey dot and "not reporting yet" for one that has not reported.
+- In the top bar, open the bell for open alerts and their start times. Resolved alerts stay there for 24 hours in green and do not add to the count. Select **All alerts** to open the [Alerts tab](#the-alerts-tab).
 
 You can change the subdomain names in [Domain and Cloudflare](/en/configuration/domain/).
 
@@ -174,5 +176,5 @@ You can change the subdomain names in [Domain and Cloudflare](/en/configuration/
 - An alert arrives only once: an alert is sent once while its condition lasts. Turn on its reminder to hear about it again every seven days.
 - Nothing arrives by email, but webhooks work: **Send mail through** is set to **No outgoing mail** in **Server settings** > **Mail**, or the mail went to the spam folder.
 - A webhook address is refused: it must be a public https address, and not one that leads to this server or a private network. The card lists each refused address by its position with the reason.
-- A job shows failed or late on the **Overview**: the job failed, or did not run at its schedule. Check the **Log** and [Schedules](/en/configuration/schedules/).
+- The scheduled-jobs meter shows a failure or delay: open **Reports and logs** > **History** for the event, or [Schedules](/en/configuration/schedules/) for the job's last result.
 - A failed or late job sent no message: turn on its alert in **Monitoring** > **Alert settings** (the rows **A backup fails**, **A restore test fails**, **An offsite copy fails**, **A backup repository check fails** or **A scheduled job is late**). Every one is off until you do.

@@ -11,7 +11,7 @@ Les sauvegardes sont chiffrées sur le serveur avant d'en sortir et sont écrite
 - Un fournisseur, ou au minimum une région, différent de celui qui héberge le serveur. Une panne ou un incident unique ne peut alors pas emporter à la fois le serveur et ses sauvegardes.
 - Un accès administrateur au panneau (voir [Accès administrateur et réseau privé](/fr/configuration/admin-access/)).
 
-Le seau est un seau ordinaire : les sauvegardes au-delà des nombres de conservation de **Sauvegardes** > **Horaire et conservation** sont supprimées une fois par jour, et avant chaque copie hors site. Le verrouillage d'objets (Object Lock) et le versionnage appartiennent à la destination d'une [copie hors site](#copies-hors-site), pas à ce seau.
+Le seau est un seau ordinaire : les sauvegardes au-delà des nombres de conservation de **Sauvegardes** > **Sauvegardes à garder** sont supprimées une fois par jour, et avant chaque copie hors site. Le verrouillage d'objets (Object Lock) et le versionnage appartiennent à la destination d'une [copie hors site](#copies-hors-site), pas à ce seau.
 
 ## Dépôt de sauvegarde
 
@@ -21,7 +21,9 @@ Ouvrez **Sauvegardes** > **Destination**. Sa section **Dépôt de sauvegarde** c
 s3:https://<point-d-acces>/<seau>
 ```
 
-Par exemple, `s3:https://s3.bhs.io.cloud.ovh.net/acme-restic`. Il n'y a aucun champ distinct pour le seau, le point d'accès ou la région : la région fait partie du nom du point d'accès, et les deux sont dans cette adresse unique.
+Par exemple, `s3:https://s3.example.com/my-bucket`. Il n'y a aucun champ distinct pour le seau, le point d'accès ou la région. Incluez la région dans le nom du point d'accès si votre fournisseur l'exige.
+
+En haut de l'onglet, **État des sauvegardes** affiche le résultat des vérifications. Un résultat d'intégrité vaut pour le dépôt vérifié. Si vous changez de destination, lancez le contrôle sur le nouveau dépôt avant de vous fier au résultat.
 
 | Champ | Contenu |
 |---|---|
@@ -142,14 +144,14 @@ Pour remplacer une clé : saisissez la nouvelle dans la ligne, attendez qu'une e
 
 Saisissez les deux jeux de clés dans la ligne, même pour le dépôt de sauvegarde, dont les clés sont aussi conservées sous **Dépôt de sauvegarde** : cette liste décide de ce qui est copié où. La source et la destination doivent être des seaux différents, et vous pouvez ajouter 32 lignes au plus. Laissez le secret vide sur une ligne existante pour conserver celui qui est stocké. Tant qu'aucune ligne n'existe, la section indique "Aucune copie hors site n'est déclarée, donc rien n'est copié hors site."
 
-Les copies s'exécutent selon la tâche **Copie hors site**, réglée plus bas sur le même onglet (voir [Horaires](/fr/configuration/schedules/)), livrée désactivée : activez-la là une fois la ligne enregistrée. Elles s'exécutent aussi comme étape de la maintenance. Une destination injoignable ou non configurée est consignée comme sautée et n'arrête pas les sauvegardes.
+Chaque ligne affiche **Source** et **Destination** côte à côte. Après avoir enregistré une ligne, activez **Copie hors site** dans [Horaires](/fr/configuration/schedules/), selon son propre horaire ou pendant la maintenance.
 
 ### Comportement d'une copie
 
 - Avant chaque copie, les sauvegardes au-delà des nombres de conservation sont supprimées du dépôt de sauvegarde et le dépôt est vérifié, de sorte que le stockage non réinscriptible ne reçoit que les sauvegardes que vous conservez. Tant qu'une copie hors site existe, ce nettoyage ne supprime que les données qu'aucune sauvegarde conservée n'utilise et ne réécrit jamais un stockage en partie utilisé : le stockage non réinscriptible contient donc chaque donnée une seule fois.
 - Une copie ne fait qu'ajouter. Rien de ce qu'elle a écrit n'est ensuite modifié ni supprimé. Un seau retiré de la liste conserve toutes les copies déjà faites, et le coût de stockage croît avec le volume de changements.
-- Une copie verrouillée est lue sur place. **Restauration** > **Sauvegardes d'un autre serveur** restaure le serveur depuis la copie hors site de son dépôt de sauvegarde et **Restauration** > **Réparer un seau** remet en place tout seau déclaré depuis sa copie (voir [Restaurer la sauvegarde d'un autre serveur](/fr/configuration/restore-and-migrate/#restaurer-la-sauvegarde-dun-autre-serveur) et [Remettre un seau en place depuis sa copie hors site](/fr/configuration/restore-and-migrate/#remettre-un-seau-en-place-depuis-sa-copie-hors-site)).
-- La copie d'un seau autre que le dépôt de sauvegarde est une copie planifiée ordinaire de ce seau. Aucune restauration ne la rattache à une application.
+- Lisez une copie verrouillée de votre dépôt de sauvegarde directement dans [Sauvegardes d'un autre serveur](/fr/configuration/restore-and-migrate/#restaurer-la-sauvegarde-dun-autre-serveur), ou utilisez [Recopier depuis le hors site](/fr/configuration/restore-and-migrate/#remettre-un-seau-en-place-depuis-sa-copie-hors-site) pour recopier les objets dans un seau.
+- Pour restaurer les fichiers d'une application depuis un seau distinct, restaurez aussi la base de données correspondante au même moment. La base se trouve dans les instantanés de sauvegarde; les fichiers copiés seuls ne restaurent pas l'application.
 
 ## Ce que contient une sauvegarde
 
@@ -234,9 +236,9 @@ Une application garde ses fichiers dans un volume Docker, sur le disque du serve
 
 Chaque sauvegarde note quels dossiers inscrits se trouvent sur un disque monté, et Catena surveille ces disques pendant son travail :
 
-- **Sauvegarde.** Quand un disque qui était monté lors de la dernière sauvegarde ne l'est plus, la sauvegarde s'arrête avant de rien enregistrer : elle n'enregistre donc jamais un dossier vide à la place des fichiers du disque. Le **Journal** (**Rapports et journaux** > **Journal**) indique "La sauvegarde n'a pas eu lieu : `<dossier>` était un disque monté lors de la dernière sauvegarde et ne l'est plus." Montez le disque au même chemin et relancez la sauvegarde. Si vous avez retiré le disque volontairement, retirez le dossier des **Autres dossiers à sauvegarder**, ce qui met fin à la vérification. Un autre disque monté au même chemin n'arrête pas la sauvegarde : le journal de sauvegarde dit que le disque a changé. Un dossier inscrit qui se trouve dans un disque monté ailleurs est vérifié par l'intermédiaire de ce disque.
+- **Sauvegarde.** Quand un disque qui était monté lors de la dernière sauvegarde ne l'est plus, la sauvegarde s'arrête avant tout enregistrement et nomme le disque manquant dans **Rapports et journaux** > **Historique**. Montez le disque au même chemin et relancez la sauvegarde. Si vous avez retiré le disque volontairement, retirez son dossier des **Autres dossiers à sauvegarder**. Un autre disque monté au même chemin n'arrête pas la sauvegarde : le journal de sauvegarde indique que le disque a changé. Un dossier inscrit qui se trouve sur un disque monté est vérifié par l'intermédiaire de ce disque.
 - **Déploiement, démarrage et mise à jour.** Une application dont les fichiers sont sur un disque qui n'est pas monté n'est ni déployée, ni démarrée, ni mise à jour. La page nomme le dossier à monter.
-- **Démarrage du serveur.** Une application dont le disque est absent ne peut pas démarrer, car son dossier n'existe pas, et Catena l'arrête au démarrage. Le **Journal** indique "`<application>` a été arrêtée au démarrage du serveur : elle garde ses fichiers dans `<dossier>`, un disque qui n'est pas monté." Montez le disque. L'application revient d'elle-même au prochain démarrage du serveur, ou tout de suite quand vous la déployez depuis **Applications** > **Applications**. Une application que vous avez arrêtée vous-même reste arrêtée.
+- **Démarrage du serveur.** Une application dont le disque est absent ne peut pas démarrer. **Rapports et journaux** > **Historique** indique "`<application>` a été arrêtée au démarrage du serveur : elle garde ses fichiers dans `<dossier>`, un disque qui n'est pas monté." Montez le disque. L'application revient au prochain démarrage du serveur, ou tout de suite quand vous la déployez depuis **Applications** > **Applications**. Une application que vous avez arrêtée vous-même reste arrêtée.
 - **Restauration.** Une restauration refuse de commencer, sans rien toucher, quand un disque où elle écrit n'est pas monté ou manque de place (voir [Disques sur lesquels une restauration écrit](/fr/configuration/restore-and-migrate/#disques-sur-lesquels-une-restauration-écrit)).
 
 ### Sauvegarde et restauration
@@ -263,11 +265,11 @@ D'autres vérifications se trouvent dans l'onglet de ce qu'elles vérifient :
 | Bouton | Où | Effet |
 |---|---|---|
 | **Vérifier la couverture des sauvegardes** | **Sauvegardes** > **Destination** | Liste les dossiers du serveur que les applications utilisent et que la sauvegarde laisse de côté. |
-| **Afficher le journal de la dernière sauvegarde** | **Sauvegardes** > **Horaire et conservation** | Affiche les 100 dernières lignes que la sauvegarde a écrites sur ce serveur. |
+| **Afficher le journal de la dernière sauvegarde** | **Sauvegardes** > **Sauvegardes à garder** | Affiche les 100 dernières lignes que la sauvegarde a écrites sur ce serveur. |
 | **Ouvrir**, **Fermer** et **Vérifier de nouveau**, sous **Parcourir les fichiers** | **Restauration** > **Sauvegardes de ce serveur** | Ouvre les sauvegardes comme des dossiers en lecture seule, pour en extraire des fichiers; ils se ferment d'eux-mêmes après une heure. |
 | **Créer le fichier**, sous **Téléchargements** | **Restauration** > **Sauvegardes de ce serveur** | Écrit une copie des données de la dernière sauvegarde dans un fichier à télécharger, sans restauration. |
 
-Le fichier est listé sous **Téléchargements** dans cet onglet. La taille de la sauvegarde et le nombre d'instantanés s'affichent dans la **Vue d'ensemble** une fois une sauvegarde effectuée.
+Le fichier est listé sous **Téléchargements** dans cet onglet.
 
 ## Lorsqu'aucune sauvegarde n'est configurée
 
@@ -283,8 +285,8 @@ La cloche de la barre du haut de chaque page d'administration liste l'avertissem
 | Une sauvegarde échoue sur la couverture | Un conteneur monte un dossier hors de l'ensemble sauvegardé. Listez-le sous **Autres dossiers à sauvegarder (séparés par des virgules)**. |
 | Une sauvegarde échoue sur un export de base de données ou sa vérification | Un conteneur MariaDB ou MySQL sans `MARIADB_ROOT_PASSWORD` ni `MYSQL_ROOT_PASSWORD`, une base qui n'a pu être exportée, un export ou un fichier de base de données copié qui a échoué à sa vérification, ou une application dont la base était encore arrêtée après dix minutes. L'exécution nomme l'application, et le journal de sauvegarde donne la raison. |
 | Une sauvegarde échoue sur une application retenue | Quelque chose hors d'une application retenue a écrit ses fichiers pendant la sauvegarde, une application n'a pu être retenue ou a démarré pendant celle-ci, ou une copie qu'une sauvegarde antérieure n'a pas trouvée propre n'a pu être supprimée. L'exécution nomme l'application ou la copie : relancez la sauvegarde. |
-| Une sauvegarde n'a pas lieu, et le **Journal** indique "La sauvegarde n'a pas eu lieu : ... ne l'est plus." | Un dossier inscrit était sur un disque monté lors de la dernière sauvegarde, et le disque n'est pas monté. Montez-le au même chemin, ou retirez le dossier des **Autres dossiers à sauvegarder** si vous avez retiré le disque (voir [Garder les fichiers d'une application sur un disque que vous attachez](#garder-les-fichiers-dune-application-sur-un-disque-que-vous-attachez)). |
-| Une application est arrêtée, et le **Journal** indique "... a été arrêtée au démarrage du serveur : ..." | Son disque n'est pas monté. Montez-le, puis déployez l'application depuis **Applications** > **Applications**, ou redémarrez le serveur. |
+| Une sauvegarde n'a pas lieu, et l'**Historique** indique "La sauvegarde n'a pas eu lieu : ... ne l'est plus." | Un dossier inscrit était sur un disque monté lors de la dernière sauvegarde, et le disque n'est pas monté. Montez-le au même chemin, ou retirez le dossier des **Autres dossiers à sauvegarder** si vous avez retiré le disque (voir [Garder les fichiers d'une application sur un disque que vous attachez](#garder-les-fichiers-dune-application-sur-un-disque-que-vous-attachez)). |
+| Une application est arrêtée, et l'**Historique** indique "... a été arrêtée au démarrage du serveur : ..." | Son disque n'est pas monté. Montez-le, puis déployez l'application depuis **Applications** > **Applications**, ou redémarrez le serveur. |
 | Vous avez perdu la copie enregistrée du mot de passe | Tant que le serveur fonctionne, **Afficher les valeurs** dans **Sauvegardes** > **Trousse de reprise** l'affiche de nouveau. Si le serveur a aussi disparu, rien ne permet de lire les sauvegardes. |
 
-Le **Journal** consigne chaque sauvegarde terminée avec sa taille; la page [Mises à jour](/fr/configuration/updates/) décrit les autres événements qui y figurent.
+L'**Historique** consigne chaque sauvegarde terminée avec sa taille; [Mises à jour](/fr/configuration/updates/) décrit les autres événements qui y figurent.

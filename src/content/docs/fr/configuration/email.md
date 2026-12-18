@@ -3,15 +3,17 @@ title: "Courriel sortant"
 description: "Choisir le service de courriel par lequel le serveur expédie, les champs de chaque service, ce qui en dépend et les étapes côté compte pour Resend et Brevo."
 ---
 
-Tout ce qui, sur le serveur, envoie du courriel automatisé passe par un seul service externe : un choix, une adresse d'expédition, un identifiant. Un serveur qui expédie lui-même son courriel transactionnel finit dans les pourriels; vous utilisez donc un service d'envoi.
+## Choisir un service de courriel sortant
+
+Ouvrez **Paramètres du serveur** > **Courriel** pour choisir le service externe qui envoie les courriels automatisés du serveur. Indiquez une adresse d'expédition et le justificatif d'accès demandé par votre fournisseur. Le panneau affiche seulement les champs dont le service a besoin. Choisissez **Aucun courriel sortant** pour désactiver ce service.
 
 ## Ce qui en dépend
 
-- Les courriels de réinitialisation de mot de passe et les invitations du service de connexion (Keycloak). Voir [Connexion et personnes](/fr/configuration/sign-in-and-people/).
+- Les réinitialisations de mot de passe, les confirmations d'adresse et les invitations du service de connexion (Keycloak). Voir [Connexion et personnes](/fr/configuration/sign-in-and-people/).
 - Les alertes que vous activez dans **Surveillance** > **Réglages des alertes** (une mise à jour disponible ou en échec, une vulnérabilité, un redémarrage nécessaire, un certificat non renouvelé, le verrouillage des fonctions payantes), envoyées aux adresses de courriel des alertes, ou à l'adresse de l'administrateur quand la liste est vide. Voir [Alertes](/fr/configuration/alerts/).
 - Les alertes de surveillance envoyées au courriel de l'administrateur : une tâche planifiée comme la sauvegarde en retard ou en échec, un service qui ne répond plus, un serveur qui manque d'espace disque, de mémoire ou de processeur. Voir [Alertes](/fr/configuration/alerts/#parcours-dune-alerte-de-service-ou-de-tâche).
 - Les alertes du moniteur de ressources envoyées aux autres adresses qui y sont ajoutées.
-- Les courriels des sites WordPress déployés depuis le catalogue, comme les formulaires de contact.
+- Les courriels des applications web, comme les messages de formulaires de contact.
 - Le courriel qui vous est envoyé quand votre abonnement payant se verrouille, soit l'alerte de la ligne **Les fonctions payantes sont verrouillées**, cochée tant que vous ne la décochez pas. Voir [Abonnement](/fr/configuration/subscription/).
 
 Une application de messagerie déployée sur le serveur (un serveur de courriel) garde ses propres réglages, distincts. Son mot de passe de relais et sa clé Spamhaus se saisissent dans l'onglet **Réglages** de la page du serveur de courriel, sous **Applications**; la valeur stockée n'est jamais réaffichée.
@@ -65,7 +67,7 @@ Les réglages de courriel modifiés dans l'onglet Courriel propre au service de 
 
 ### Serveur SMTP personnalisé
 
-Saisissez l'hôte et le port du relais, son nom d'utilisateur et son mot de passe, ainsi qu'une adresse d'expédition que le relais accepte.
+Saisissez l'hôte et le port du relais, son nom d'utilisateur et son mot de passe, ainsi qu'une adresse d'expédition que le relais accepte. Le port 465 utilise TLS dès le premier octet. Tout autre port utilise STARTTLS.
 
 ## Vérifier le fonctionnement
 

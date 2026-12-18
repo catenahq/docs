@@ -3,15 +3,17 @@ title: "Outgoing email"
 description: "Choosing the mail service the server sends through, the fields each service needs, what depends on it and the account-side steps for Resend and Brevo."
 ---
 
-Everything on the server that sends automated email goes through one outside mail service: one choice, one sender address, one credential. A server sending its own transactional mail directly lands in spam, so you use a sending service.
+## Choose an outgoing mail service
+
+Open **Server settings** > **Mail** to choose an outside service for the server's automated email. Set one sender address and the credential your provider requires. The panel shows only the fields the chosen service needs. Choose **No outgoing mail** to turn off this sending service.
 
 ## What uses it
 
-- Password-reset emails and invitations from the sign-in service (Keycloak). See [Sign-in and people](/en/configuration/sign-in-and-people/).
+- Password resets, address confirmations and invitations from the sign-in service (Keycloak). See [Sign-in and people](/en/configuration/sign-in-and-people/).
 - The alerts you turn on in **Monitoring** > **Alert settings** (an update available or failed, a vulnerability, a restart needed, a certificate not renewed, the paid features locking), sent to the alert email addresses, or to the admin email when the list is empty. See [Alerts](/en/configuration/alerts/).
 - Monitoring alerts to the admin email: a scheduled job such as the backup late or failed, a service that stops answering, the server short of disk, memory or processor. See [Alerts](/en/configuration/alerts/#how-service-and-job-alerts-flow).
 - Alerts from the resource monitor to other addresses added in it.
-- Email from WordPress sites deployed from the catalog, such as contact forms.
+- Email from website applications, such as contact form messages.
 - The email sent to you when your paid subscription locks, which is the alert of the row **The paid features are locked**, ticked until you untick it. See [Subscription](/en/configuration/subscription/).
 
 A mailbox application deployed on the server (a mail server app) keeps its own separate settings. Its relay password and its Spamhaus key are set in the **Settings** tab of the mail server's page under **Apps**; the stored value is never shown again.
@@ -65,7 +67,7 @@ Mail settings changed in the sign-in service's own Email tab (in the Keycloak ad
 
 ### Custom SMTP server
 
-Enter the relay's host and port, its username and password, and a sender address the relay accepts.
+Enter the relay's host and port, its username and password, and a sender address the relay accepts. Port 465 uses TLS from the first byte. Any other port uses STARTTLS.
 
 ## Check that it works
 
