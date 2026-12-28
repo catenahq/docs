@@ -11,7 +11,7 @@ A Catena server has five layers that each update their own way: the operating sy
 | Control panel | **Update this panel**, or the **Control panel updates** job. | Button: all. Job: Catena Pro or Catena Business |
 | Docker engine | The control panel update moves it to the version the release carries; the maintenance also moves it within the current major version (see [Docker engine](#docker-engine)). | Control panel update: all. Maintenance step: Catena Pro or Catena Business |
 | Catena's own services | Patch releases by the maintenance; newer versions arrive with a control panel update (see [Catena's own services](#catenas-own-services)). | Catena Pro or Catena Business |
-| Applications | The maintenance, behind a waiting period, a vulnerability check and a rollback; an app added from a repository also updates by hand from its page (see [Update an app by hand](#update-an-app-by-hand)). | Maintenance: Catena Pro or Catena Business. By hand: all |
+| Applications | The maintenance, behind a vulnerability check and a rollback, and a waiting period for an app added without a repository; an app added from a repository also updates by hand from its page (see [Update an app by hand](#update-an-app-by-hand)). | Maintenance: Catena Pro or Catena Business. By hand: all |
 
 On Community, the maintenance updates no application; you update an app added from a repository by hand (see [Community: applications](#community-applications)). The [edition comparison](https://catena.run/en/#pricing) lists the editions.
 
@@ -88,9 +88,9 @@ You add an application from a repository on the server's list (see [Add an app f
 
 Every hour, on every edition, the server reads the repository of each application added from one. It applies a new version only in the maintenance, and it never moves the images of such an application by itself: the application moves only to a newer version of its repository.
 
-1. **Waiting period.** A tag is taken only after it has waited for the waiting period (3 days by default, the same setting as for images: see [Waiting period and vulnerability gate](#waiting-period-and-vulnerability-gate)). The count starts at the release date of the newest image the version changes. A version that changes no image waits from when Catena first saw it, and a version published again does not restart the wait. When the newest tag has not waited long enough, the newest one that has is taken.
+1. **No waiting period.** The repository decides when a version is ready: the next maintenance takes the newest tag, however recent it is. A version that a rollback set aside is not taken again (see [Rollback and quarantine](#rollback-and-quarantine)).
 2. **Trusted repository.** The update applies by itself. Catena's catalog is trusted. A repository you add is trusted only if you tick **Trusted: apply its updates by themselves**.
-3. **Repository that is not trusted.** The update is offered and waits for you. The tile shows "Update `<tag>` offered", and the **Update** tab of the application's page, opened with the gear on its card, reads "Update to: `<version>`". Tick "Move to version `<version>` now" and press **Update to `<version>`**. The update then runs as one by the maintenance would, without the waiting period (see [Update an app by hand](#update-an-app-by-hand)).
+3. **Repository that is not trusted.** The update is offered and waits for you. The tile shows "Update `<tag>` offered", and the **Update** tab of the application's page, opened with the gear on its card, reads "Update to: `<version>`". Tick "Move to version `<version>` now" and press **Update to `<version>`**. The update then runs as one by the maintenance would (see [Update an app by hand](#update-an-app-by-hand)).
 4. **Version older than 12 months.** When the version an application runs dates from more than 12 months ago, an update to a newer one is only offered, even from a trusted repository.
 5. **Beyond the update level.** A catalog app has the setting **Automatic updates: major, minor, patch or off** in its settings file, `major` by default (see [The vps.auto-update label](#the-vpsauto-update-label)). The maintenance applies a newer tag only within that level: `minor` stays within the running major version, `patch` within the running minor version, and `off` moves nothing. A newer tag beyond the level is offered as in step 3, and the Log gives the reason. You confirm it as in step 3, whatever the level.
 
@@ -133,7 +133,7 @@ An app added from a repository never has its images moved by themselves, whateve
 
 ### Waiting period and vulnerability gate
 
-A new release waits 3 days by default. For an image, the wait counts from the first publication date seen by the server and does not restart if the registry publishes the same version again. For an [application added from a repository](#apps-added-from-a-repository), it counts from the release date of the newest changed image. In [Maintenance > Schedules](/en/configuration/schedules/#choosing-the-steps), set **Days a new version waits before an update takes it** (0 to 90, where 0 means no wait). A release with no known date is adopted only when its scan is clean.
+A new release of an image waits 3 days before an update takes it. This covers Catena's own services and the apps you added without a repository; an [app added from a repository](#apps-added-from-a-repository) does not wait. The wait counts from the first publication date seen by the server and does not restart if the registry publishes the same version again. A release with no known date is adopted only when its scan is clean.
 
 Before an update, the candidate releases are scanned for known vulnerabilities (Trivy, high and critical severities, up to four candidates):
 
