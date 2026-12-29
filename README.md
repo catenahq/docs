@@ -29,6 +29,20 @@ npm run check     # astro check + starlight-links-validator
 4. `npm run build` validates frontmatter, internal links
    (starlight-links-validator), and missing locales.
 
+## Showing a panel page
+
+A page that shows a panel screenshot is `.mdx` and imports
+`src/components/Screenshot.astro` by its relative path:
+
+```mdx
+<Screenshot name="apps" locale="en" alt="What the panel shows, in the page's language." />
+```
+
+`name` is an image of catenahq/contracts `screenshots/`, and `locale` is the
+page's language. Put it after the sentence that introduces the screen, outside
+any `Steps` item, on the EN page and its FR mirror. The component shows the
+light or dark image with the theme, and a name with no image fails the build.
+
 ## Site layout
 
 The sidebar follows the panel: a home page, one page per capability
@@ -57,7 +71,8 @@ Per-application documentation does not live here. A catalog app's
 description and setup steps are in its `app.json` in
 catenahq/catena-templates (`blueprints/<id>/app.json`); the catalog page
 shows only each app's card and logo. Panel screenshots are images read from
-catenahq/contracts, not page text generated from the bench.
+catenahq/contracts (see [Showing a panel page](#showing-a-panel-page)), not
+page text generated from the bench.
 
 ## The client's domain
 

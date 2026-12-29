@@ -53,6 +53,9 @@ sibling-checkout steps need no token.
   or "managed operation".
 - Bilingual parity is required: every page exists in EN and FR.
   Canadian English + Quebec French.
+- A panel screenshot is shown with `src/components/Screenshot.astro`
+  (README.md "Showing a panel page"), never inside a `Steps` item. Never crop
+  or make an image.
 - Cross-page references must be real hyperlinks (Starlight handles
   link validation via `starlight-links-validator`); verify targets
   exist before linking.

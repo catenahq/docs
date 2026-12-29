@@ -3,6 +3,8 @@ title: "Alertes"
 description: "Choisir les alertes que le serveur envoie et où elles vont : adresses de courriel et adresses de webhook, l'alerte de test, l'onglet Alertes, l'adresse du signal de vie hors site, et la façon dont les alertes de services, de ressources et de tâches vous parviennent."
 ---
 
+import Screenshot from "../../../../components/Screenshot.astro";
+
 Le serveur vous informe de ses propres événements : une mise à jour disponible ou en échec, une vulnérabilité, un redémarrage nécessaire, un certificat non renouvelé, le verrouillage des fonctions payantes, et les alertes qui n'atteignent plus une destination. Chaque alerte est désactivée tant que vous ne l'activez pas, sauf l'alerte sur le verrouillage des fonctions payantes (la ligne **Les fonctions payantes sont verrouillées**). Chaque alerte va aux adresses de courriel de votre liste et aux adresses de webhook que vous enregistrez, dans toutes les éditions.
 
 Les alertes sur les services et les ressources viennent de deux autres outils du serveur : la vérification de disponibilité du serveur (chaque service et chaque adresse répondent-ils) et Beszel (le processeur, la mémoire et le disque sont-ils sains). Ils remettent leurs alertes au panneau de contrôle, qui les envoie comme toute autre alerte, et vous les choisissez dans la même section. Les tâches planifiées signalent chaque exécution au panneau de contrôle lui-même, qui déclenche une alerte pour une tâche en échec ou qui ne s'est pas exécutée. La vue d'ensemble se trouve dans [Supervision et alertes](/fr/features/monitoring-alerts/). Cette page couvre les réglages et le premier raccordement.
@@ -108,6 +110,8 @@ Une destination qui ne répond pas est essayée de nouveau après une attente pl
 
 **Surveillance** > **Alertes**, pour un administrateur, montre ce que le serveur a signalé et où cela va. Son lien **Réglages des alertes** ouvre **Surveillance** > **Réglages des alertes**.
 
+<Screenshot name="alerts" locale="fr" alt="L'onglet Alertes : la dernière vérification des alertes, la destination courriel avec son état et la liste des alertes avec ses filtres." />
+
 - **Envoi** donne le moment de la dernière vérification, indique si les courriels vont à l'adresse de l'administrateur ou combien d'adresses la liste contient, et avertit quand le courrier sortant n'est pas configuré.
 - **Destinations** liste chaque destination par son type et sa position, et un webhook par son hôte, jamais par son adresse, avec son état : "Fonctionne. Dernière remise `<moment>`.", "Rien ne lui a encore été envoyé.", "La dernière tentative a échoué (`<moment>`) : `<raison>`." ou "En échec depuis `<moment>` : `<raison>`."
 - **Alertes en cours** liste ce qui est ouvert maintenant, depuis quand, si l'alerte a été envoyée ou attend d'être envoyée, et le moment du prochain rappel.
@@ -143,6 +147,8 @@ Les alertes de services, de ressources et de tâches planifiées sont toutes env
 ## Envoyer des rapports d'erreurs au soutien de Catena
 
 **Paramètres du serveur** > **Abonnement et soutien**, dans **Rapports d'erreurs au soutien de Catena**, permet à un serveur d'aviser Catena quand l'un des contrôles propres à Catena échoue ou se rétablit. Elle existe dans toutes les éditions et reste désactivée tant que vous ne l'activez pas. Avec Catena Pro ou Catena Business, le soutien peut alors vous aider avant qu'un petit problème ne grossisse. Sans abonnement payant, les rapports aident Catena à trouver et à corriger les problèmes du produit : le serveur s'inscrit sous une identité d'installation aléatoire qu'il garde pour lui, liée à aucune licence, et un rapport n'ouvre aucun billet de soutien.
+
+<Screenshot name="subscription" locale="fr" alt="L'onglet Abonnement et soutien : les rapports d'erreurs désactivés, le rapport que le serveur enverrait maintenant et la case d'accord à cocher avant de les activer." />
 
 Pour l'activer :
 

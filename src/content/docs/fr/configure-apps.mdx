@@ -12,6 +12,7 @@ import appDeclaration from "../../../examples/app-declaration.yml?raw";
 import verifyCheck from "../../../examples/verify-check.yml?raw";
 import nextcloudCompose from "../../../examples/nextcloud-compose.yml?raw";
 import nextcloudOidcProvider from "../../../examples/nextcloud-oidc-provider.sh?raw";
+import Screenshot from "../../../components/Screenshot.astro";
 
 Catena gère une application à partir d'étiquettes (labels) écrites dans son fichier compose : il publie l'adresse, place la barrière de connexion devant, sauvegarde les données, met l'application à jour et la surveille sur la page d'état.
 
@@ -22,6 +23,8 @@ Quand le logiciel figure au catalogue de Catena, l'entrée du catalogue est le c
 ## Ajouter une application depuis un dépôt
 
 Les administrateurs ajoutent les applications dans **Applications** > **Ajouter une application**, et les configurent depuis la page de chaque application, qu'ouvre l'engrenage de sa carte dans **Applications** > **Applications**. Chaque application vit dans son propre dossier, qui figure dans chaque sauvegarde et fait tourner l'application sans Catena (voir [Restaurer une application sur n'importe quelle machine](/fr/features/backup-restore-migrate/#restaurer-une-application-sur-nimporte-quelle-machine)).
+
+<Screenshot name="apps-add" locale="fr" alt="L'onglet Ajouter une application : les cartes des applications d'un dépôt, chacune avec sa description et un bouton Ajouter." />
 
 Une application vient d'un dépôt git de la liste du serveur; le catalogue de Catena y figure d'emblée. Pour ajouter une application :
 
@@ -52,6 +55,8 @@ Chaque application a une page propre, qu'ouvre l'engrenage de sa carte dans **Ap
 - **Disponibilité.** Chaque adresse de l'application, son état et sa part de chaque période (voir [Supervision et alertes](/fr/features/monitoring-alerts/)).
 - **Vulnérabilités.** Ce que la veille des vulnérabilités a trouvé (voir [Onglet Vulnérabilités](/fr/configuration/vulnerabilities/#onglet-vulnérabilités)).
 - **Mise à jour.** **Version** choisit la version avant le premier démarrage; ensuite, la mise à jour proposée s'affiche ici (voir [mises à jour](/fr/configuration/updates/#applications-ajoutées-depuis-un-dépôt) et [Applications modifiées hors de Catena](/fr/configuration/updates/#applications-modifiées-hors-de-catena)).
+
+<Screenshot name="app-overview" locale="fr" alt="L'onglet Aperçu de la page d'une application : son nom, les boutons pour la redéployer, l'arrêter et la supprimer, et ses étapes de mise en route." />
 
 ### Changements qui s'exécutent ensemble
 

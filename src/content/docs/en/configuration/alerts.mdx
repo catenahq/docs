@@ -3,6 +3,8 @@ title: "Alerts"
 description: "Choosing which alerts the server sends and where they go: email addresses and webhook addresses, the test alert, the Alerts tab, the off-site heartbeat address, and how service, resource and job alerts reach you."
 ---
 
+import Screenshot from "../../../../components/Screenshot.astro";
+
 The server tells you about its own events: an update available or failed, a vulnerability, a restart needed, a certificate not renewed, the paid features locking, and alerts that stop reaching a destination. Every alert is off until you turn it on, except the alert about the paid features locking (the row **The paid features are locked**). Each alert goes to the email addresses you list and to the webhook addresses you save, on every edition.
 
 Alerts about services and resources come from two other on-server tools: the server's own uptime check (is each service and address answering) and Beszel (are CPU, memory and disk healthy). They hand their alerts to the control panel, which sends them like every other alert, and you choose them in the same section. The scheduled jobs report each run to the control panel itself, which raises a job that failed or did not run. The overview is in [Monitoring and alerts](/en/features/monitoring-alerts/). This page covers the settings and the first-time wiring.
@@ -108,6 +110,8 @@ A destination that does not answer is tried again after a longer wait each time,
 
 **Monitoring** > **Alerts**, for an administrator, shows what the server has raised and where it goes. Its **Alert settings** link opens **Monitoring** > **Alert settings**.
 
+<Screenshot name="alerts" locale="en" alt="The Alerts tab: when alerts were last checked, the email destination with its state, and the list of alerts with its filters." />
+
 - **Sending** gives the time of the last check, says whether the emails go to the admin email or how many addresses the list holds, and warns when outgoing mail is not set up.
 - **Destinations** lists each destination by its kind and position, and a webhook by its host, never by its address, with its state: "Working. Last delivery `<time>`.", "Nothing has been sent to it yet.", "The last attempt failed (`<time>`): `<reason>`." or "Failing since `<time>`: `<reason>`."
 - **Open alerts** lists what is open now, since when, whether it was sent or is waiting to be sent, and when the next reminder is due.
@@ -143,6 +147,8 @@ Service, resource and scheduled job alerts are all sent by the control panel, to
 ## Send error reports to Catena support
 
 **Server settings** > **Subscription and support**, in **Error reports to Catena support**, lets a server tell Catena when one of Catena's own checks fails or recovers. It is on every edition and off until you turn it on. On Catena Pro or Catena Business, support can then help you before a small fault becomes a large one. Without a paid subscription, the reports help Catena find and fix problems in the product: the server signs up with a random install identity it keeps for itself, tied to no licence, and a report opens no support ticket.
+
+<Screenshot name="subscription" locale="en" alt="The Subscription and support tab: the error reports switched off, the report the server would send now, and the box to agree before turning them on." />
 
 To turn it on:
 

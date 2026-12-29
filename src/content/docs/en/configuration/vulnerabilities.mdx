@@ -3,6 +3,8 @@ title: "Vulnerabilities"
 description: "Where known vulnerabilities show on a Catena server, how they are found, alerted on and patched, the software inventory, and how the control panel image is verified."
 ---
 
+import Screenshot from "../../../../components/Screenshot.astro";
+
 A server reports known vulnerabilities (published CVEs) in two places: the software in the running application images, and the packages of the host operating system. Findings are informational: they never stop the maintenance by themselves. The update engine uses the same scans to avoid adopting a release that makes things worse.
 
 ## Prerequisites
@@ -85,6 +87,8 @@ On every edition, you also start a check on request and the one-step patch yours
 The vulnerability watch (see [Security alerts](#security-alerts-every-edition)) refreshes its vulnerability database when the one in use is six hours old.
 
 Open **Security** > **Vulnerabilities**. The tab opens with the **Summary**: when the findings were made, the age of the vulnerability database and the version of CISA's list in use, the warnings below, **Check now** and **Last patch**. Without Catena Business, it opens with the card **The full list is part of Catena Business**, which says what the full list holds and has a **Subscribe** button. The **Automatic patch** setting and the schedule of the vulnerability watch follow (see [Turn the watch on](#turn-the-watch-on) and [Automatic patch](#automatic-patch)). Each application has a section of its own, named after it: the applications with something to act on come first, those with an exploited vulnerability at the top, each badged **Exploited** or **To fix**; the others follow, then **Not checked**.
+
+<Screenshot name="vulnerabilities" locale="en" alt="The Vulnerabilities tab: the Catena Business card, the summary with the Check now button, the automatic patch setting and one application's findings." />
 
 The watch records every critical, high and medium vulnerability it finds, and a lower one only when attackers exploit it.
 

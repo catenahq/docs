@@ -3,6 +3,8 @@ title: "Monitoring and alerts"
 description: "Uptime checks, failed and late job alerts and resource alerts hosted on your own server, plus an optional off-site heartbeat."
 ---
 
+import Screenshot from "../../../../components/Screenshot.astro";
+
 The server hosts its own monitoring: an uptime check, resource graphs and push alerts when a service goes down, a scheduled job goes quiet, or disk, CPU or memory run hot. Service, resource and scheduled job alerts reach you by email, through the server's outgoing mail, and by webhook, as you choose in [Alerts](/en/configuration/alerts/).
 
 ## How it works
@@ -18,6 +20,8 @@ Beszel is installed by default as an application and sets itself up. You set its
 - The history is kept for 400 days and is part of the backup.
 
 Select the monitoring meter in the top bar to open **Monitoring** > **Uptime**. The cards in **Apps** take their status from this check. Each application's **Uptime** tab shows its own addresses.
+
+<Screenshot name="monitoring" locale="en" alt="The Uptime tab: the period selector and, for each Catena service, its state, its share of the last 7 days and its last check." />
 
 **Gatus.** A new server does not install it. It stays in the catalog as an ordinary application: add it from **Apps** if you want a public or private status page of your own. It checks only the addresses you add to it.
 

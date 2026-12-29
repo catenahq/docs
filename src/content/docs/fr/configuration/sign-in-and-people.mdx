@@ -3,6 +3,8 @@ title: "Connexion et personnes"
 description: "Le réglage d'exigence de connexion, le modèle de groupes qui décide qui accède à quelle application, la gestion des comptes dans Keycloak et le panneau Personnes."
 ---
 
+import Screenshot from "../../../../components/Screenshot.astro";
+
 Un seul compte ouvre toutes les applications du serveur. Les comptes vivent dans Keycloak, le service de connexion à `auth.yourdomain.com`, dans un unique domaine de sécurité (realm) nommé `vps`. Les groupes auxquels un compte appartient décident des applications qu'il peut ouvrir.
 
 ## Exigences de connexion
@@ -75,6 +77,8 @@ Le nom de la page de connexion suit le domaine du serveur : après un [changemen
 ## Personnes
 
 **Personnes**, dans le menu, liste les comptes et les groupes du serveur dans toutes les éditions : **Groupes**, avec les applications que chacun ouvre, et **Personnes**, avec le nom d'utilisateur, le courriel et la mention "désactivé" pour les comptes désactivés. Sans Catena Pro, la page se contente de lister, et son lien **Modifier les utilisateurs et les groupes dans Keycloak** ouvre la console du service de connexion (voir [Gérer les personnes dans Keycloak](#gérer-les-personnes-dans-keycloak-toutes-les-éditions)).
+
+<Screenshot name="people" locale="fr" alt="La page Personnes : le formulaire pour inviter une personne, la liste des comptes avec leurs actions et la liste des groupes." />
 
 Avec Catena Pro ou Business, vous gérez les comptes et les groupes depuis le panneau d'administration : inviter des personnes, créer, renommer et supprimer des groupes, y ajouter des personnes et désactiver des comptes. Le lien **Configuration avancée des accès** ouvre la même console. Les éditions sont comparées sur [catena.run](https://catena.run/fr/#pricing).
 

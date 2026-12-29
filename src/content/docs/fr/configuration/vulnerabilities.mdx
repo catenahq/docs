@@ -3,6 +3,8 @@ title: "Vulnérabilités"
 description: "Où s'affichent les vulnérabilités connues sur un serveur Catena, comment elles sont repérées, signalées et corrigées, l'inventaire logiciel, et comment l'image du panneau se vérifie."
 ---
 
+import Screenshot from "../../../../components/Screenshot.astro";
+
 Un serveur signale les vulnérabilités connues (CVE publiées) à deux endroits : les logiciels des images d'applications en cours d'exécution, et les paquets du système d'exploitation de l'hôte. Les constats sont informatifs : ils n'arrêtent jamais la maintenance à eux seuls. Le moteur de mise à jour se sert des mêmes analyses pour éviter d'adopter une version qui aggrave les choses.
 
 ## Prérequis
@@ -85,6 +87,8 @@ Dans toutes les éditions, vous lancez aussi vous-même une vérification sur de
 La veille des vulnérabilités (voir [Alertes de sécurité](#alertes-de-sécurité-toutes-les-éditions)) rafraîchit sa base de vulnérabilités lorsque celle en usage date de six heures.
 
 Ouvrez **Sécurité** > **Vulnérabilités**. L'onglet s'ouvre sur le **Sommaire** : le moment où les résultats ont été établis, l'âge de la base de vulnérabilités et la version de la liste de la CISA en usage, les avertissements ci-dessous, **Vérifier maintenant** et **Dernier correctif**. Sans Catena Business, il s'ouvre sur la carte **La liste complète fait partie de Catena Business**, qui dit ce que contient la liste complète et porte un bouton **S'abonner**. Le réglage **Correctif automatique** et l'horaire de la veille des vulnérabilités suivent (voir [Activer la veille](#activer-la-veille) et [Correctif automatique](#correctif-automatique)). Chaque application a sa propre section, nommée d'après elle : les applications qui ont quelque chose à traiter viennent d'abord, celles qui portent une vulnérabilité exploitée en tête, chacune avec le badge **Exploitée** ou **À corriger**; les autres suivent, puis **Non vérifiés**.
+
+<Screenshot name="vulnerabilities" locale="fr" alt="L'onglet Vulnérabilités : la carte Catena Business, le sommaire avec le bouton Vérifier maintenant, le réglage du correctif automatique et les constats d'une application." />
 
 La veille consigne chaque vulnérabilité critique, élevée et moyenne qu'elle trouve, et une vulnérabilité de gravité moindre seulement quand des attaquants l'exploitent.
 

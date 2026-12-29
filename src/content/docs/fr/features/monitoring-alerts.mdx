@@ -3,6 +3,8 @@ title: "Supervision et alertes"
 description: "Vérification de disponibilité, alertes de tâches en échec ou en retard et alertes de ressources hébergées sur votre propre serveur, avec un signal de vie hors site facultatif."
 ---
 
+import Screenshot from "../../../../components/Screenshot.astro";
+
 Le serveur héberge sa propre supervision : une vérification de disponibilité, des graphiques de ressources et des alertes lorsqu'un service tombe, qu'une tâche planifiée se tait ou que le disque, le CPU ou la mémoire s'emballent. Les alertes de services, de ressources et de tâches planifiées vous parviennent par courriel, grâce au courriel sortant du serveur, et par webhook, selon votre choix dans [Alertes](/fr/configuration/alerts/).
 
 ## Fonctionnement
@@ -18,6 +20,8 @@ Beszel est installé par défaut comme application et se configure lui-même. Vo
 - L'historique est conservé 400 jours et fait partie de la sauvegarde.
 
 Sélectionnez la jauge de surveillance dans la barre du haut pour ouvrir **Surveillance** > **Disponibilité**. Les cartes dans **Applications** tirent leur état de cette vérification. L'onglet **Disponibilité** de chaque application montre ses propres adresses.
+
+<Screenshot name="monitoring" locale="fr" alt="L'onglet Disponibilité : le choix de la période et, pour chaque service de Catena, son état, sa part des 7 derniers jours et sa dernière vérification." />
 
 **Gatus.** Un nouveau serveur ne l'installe pas. Il reste au catalogue comme application ordinaire : ajoutez-le depuis **Applications** si vous voulez une page d'état publique ou privée bien à vous. Il ne vérifie que les adresses que vous lui ajoutez.
 
