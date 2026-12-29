@@ -3,7 +3,11 @@ title: "Horaires"
 description: "Régler les horaires, choisir les étapes de la maintenance et décider combien de sauvegardes conserver."
 ---
 
+import Screenshot from "../../../../components/Screenshot.astro";
+
 Ouvrez **Maintenance** > **Horaires**. L'horaire de la maintenance vient en premier, suivi d'une ligne par tâche avec ses réglages et son dernier résultat. Appuyez sur **Enregistrer les horaires** pour appliquer vos changements. La veille des vulnérabilités s'exécute par défaut; activez les autres horaires dont vous avez besoin.
+
+<Screenshot name="maintenance" locale="fr" alt="La page Horaires : un tableau des tâches avec leurs cases d'étape de la maintenance, leurs horaires propres et leurs derniers résultats." />
 
 Vous pouvez aussi lancer des tâches à la main : **Sauvegarder maintenant** dans tout onglet de **Sauvegardes**, **Vérifier maintenant** dans **Sécurité** > **Vulnérabilités**, ou **Mettre à jour ce panneau** et **Appliquer les paramètres enregistrés** dans **Paramètres du serveur** > **Mises à jour et configuration**. **Lancer la maintenance maintenant**, dans chaque onglet de **Maintenance**, demande Catena Pro ou Catena Business.
 
@@ -152,6 +156,8 @@ Si la page indique qu'aucune sauvegarde ne sera faite, activez l'horaire de **Sa
 ## Combien de sauvegardes conserver
 
 Ouvrez **Sauvegardes** > **Sauvegardes à garder** pour régler la conservation et voir le journal de la dernière sauvegarde. Sous **Combien de sauvegardes conserver**, chaque ligne compte à part.
+
+<Screenshot name="backup-schedule" locale="fr" alt="L'onglet Sauvegardes à garder : le nombre de sauvegardes plus récentes, horaires, quotidiennes, hebdomadaires et mensuelles à conserver, et le journal de la dernière sauvegarde." />
 
 | Champ | Défaut |
 |---|---|

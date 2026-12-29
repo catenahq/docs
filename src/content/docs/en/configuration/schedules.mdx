@@ -3,7 +3,11 @@ title: "Schedules"
 description: "Set job schedules, choose the steps of the maintenance and control how many backups to keep."
 ---
 
+import Screenshot from "../../../../components/Screenshot.astro";
+
 Open **Maintenance** > **Schedules**. The maintenance schedule comes first, followed by one row per job with its controls and last result. Press **Save schedules** to apply your changes. The vulnerability watch runs by default; turn on the other schedules you need.
+
+<Screenshot name="maintenance" locale="en" alt="The Schedules page: a table of jobs with their maintenance step checkboxes, their own schedules and their last results." />
 
 You can also start jobs by hand: **Back up now** on any **Backups** tab, **Check now** in **Security** > **Vulnerabilities**, or **Update this panel** and **Apply the saved settings** in **Server settings** > **Updates and configuration**. **Run the maintenance now** on each **Maintenance** tab needs Catena Pro or Catena Business.
 
@@ -152,6 +156,8 @@ If the page warns that no backup will run, enable the **Backup** schedule or inc
 ## How many backups to keep
 
 Open **Backups** > **Backups to keep** for retention settings and the last backup log. Under **How many backups to keep**, each row counts independently.
+
+<Screenshot name="backup-schedule" locale="en" alt="The Backups to keep tab: the number of most recent, hourly, daily, weekly and monthly backups to keep, and the last backup log." />
 
 | Field | Default |
 |---|---|

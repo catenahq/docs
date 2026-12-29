@@ -12,6 +12,7 @@ import appDeclaration from "../../../examples/app-declaration.yml?raw";
 import verifyCheck from "../../../examples/verify-check.yml?raw";
 import nextcloudCompose from "../../../examples/nextcloud-compose.yml?raw";
 import nextcloudOidcProvider from "../../../examples/nextcloud-oidc-provider.sh?raw";
+import Screenshot from "../../../components/Screenshot.astro";
 
 Catena manages an app from labels written in its compose file: it publishes the address, puts the sign-in gate in front, backs up the data, updates the app and watches it on the status page.
 
@@ -22,6 +23,8 @@ When the software is in Catena's catalog, the catalog entry is the shorter route
 ## Add an app from a repository
 
 Administrators add apps in **Apps** > **Add an application**, and configure them from each app's page, opened with the gear on its card in **Apps** > **Applications**. Each app lives in its own folder, which is in every backup and runs the app without Catena (see [Restore one app on any machine](/en/features/backup-restore-migrate/#restore-one-app-on-any-machine)).
+
+<Screenshot name="apps-add" locale="en" alt="The Add an application tab: the cards of the applications of a repository, each with its description and an Add button." />
 
 An app comes from a git repository on the server's list; Catena's catalog is on it from the start. To add an app:
 
@@ -52,6 +55,8 @@ Each app has a page of its own, opened with the gear on its card in **Apps** > *
 - **Uptime.** Each address of the app, its state and its share of each span (see [Monitoring and alerts](/en/features/monitoring-alerts/)).
 - **Vulnerabilities.** What the vulnerability watch found (see [Vulnerabilities tab](/en/configuration/vulnerabilities/#vulnerabilities-tab)).
 - **Update.** **Version** chooses the version before the first start; after it, the update on offer shows here (see [updates](/en/configuration/updates/#apps-added-from-a-repository) and [Apps changed outside Catena](/en/configuration/updates/#apps-changed-outside-catena)).
+
+<Screenshot name="app-overview" locale="en" alt="The Overview tab of an application's page: its name, the buttons to redeploy, stop and delete it, and its setup steps." />
 
 ### Changes that run together
 

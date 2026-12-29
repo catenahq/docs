@@ -3,6 +3,8 @@ title: "Tableau de bord d'administration"
 description: "Le panneau catena-admin : surveillance, sécurité, applications, sauvegardes, restauration, maintenance, rapports, personnes et paramètres du serveur."
 ---
 
+import Screenshot from "../../../../components/Screenshot.astro";
+
 Le tableau de bord d'administration est un panneau unique pour l'état, les applications, les sauvegardes, les restaurations, les horaires et les paramètres. Le personnel ne voit que les applications qu'il peut ouvrir; en tant qu'administrateur, vous avez accès à tout. Il est servi à `dash.yourdomain.com` une fois votre domaine appliqué, et par le transfert de port SSH avant cela (voir [Installation](/fr/installation/)). Le panneau existe en français et en anglais, avec des thèmes clair et sombre.
 
 ## Fonctionnement
@@ -56,6 +58,8 @@ Communauté offre Surveillance, Sécurité, Applications (avec le Vérificateur 
 
 **Rapports et journaux** > **Rapport mensuel** présente un mois civil de ce que le serveur a consigné de sa propre maintenance. Il s'ouvre sur le dernier mois complet. Pour afficher un autre mois, utilisez les flèches au-dessus du rapport, qui passent au mois précédent ou au mois suivant, ou choisissez une année et un mois et appuyez sur **Afficher**. Vous pouvez remonter jusqu'au plus ancien mois dont le serveur garde des registres, ou jusqu'au dernier mois complet sur un serveur plus récent, et avancer jusqu'au mois en cours, présenté jusqu'à maintenant. Le mois comporte ces sections :
 
+<Screenshot name="reports-monthly" locale="fr" alt="L'onglet Rapport mensuel : le choix du mois et les chiffres du mois pour les sauvegardes, les tests de restauration et les mises à jour." />
+
 - **Sauvegardes**, **Tests de restauration** et **Mises à jour** (appliquées, annulées, redémarrages, et composants dont une version plus récente est disponible).
 - **Vulnérabilités** : celles qui sont critiques et élevées, avec un correctif publié, dans les images qui s'exécutent sur le serveur, au début et à la fin du mois, avec le nombre de celles qui ont été corrigées et découvertes.
 - **Disponibilité** : pour chaque service surveillé, la part du temps où il a répondu, le nombre de fois où il a cessé de répondre et pendant combien de temps.
@@ -68,6 +72,8 @@ Un chiffre que le serveur ne consigne pas n'est jamais estimé. Il apparaît sou
 ## Rapport de conformité (Catena Business)
 
 **Rapports et journaux** > **Rapport de conformité** met en correspondance les mesures de sécurité et de confidentialité de votre serveur avec ISO/IEC 27001:2022, la Loi 25 du Québec, la LPRPDE, le RGPD et SOC 2. SOC 2 est présenté comme une autoévaluation : seul un auditeur indépendant émet un rapport SOC 2. Cochez un ou plusieurs référentiels et appuyez sur **Afficher** pour n'en voir que les mesures et les pièces justificatives, avec un **Sommaire** des clauses qu'elles couvrent et du nombre de mesures que vous avez attestées; **Tous les référentiels** les affiche de nouveau tous. Appuyez sur **Télécharger en PDF** pour enregistrer la page telle que vous la voyez, avec les référentiels cochés, sans ses formulaires ni ses boutons.
+
+<Screenshot name="reports-compliance" locale="fr" alt="L'onglet Rapport de conformité : les cases des référentiels, un tableau sommaire des mesures et des clauses de chaque référentiel et la première mesure." />
 
 Chaque mesure montre ce que le serveur mesure pour elle à l'ouverture de la page : le dernier test de restauration, les sauvegardes conservées, le nombre de vulnérabilités, qui peut accéder à chaque application, et si un second facteur est exigé à la connexion. Une mesure plus ancienne que sa limite est marquée comme périmée. Pour une mesure qui vous revient ou que vous partagez, appuyez sur **Consigner l'état de cette mesure** et choisissez son état (**Respectée**, **En cours**, **Non respectée** ou **Sans objet**), avec une note, des pièces justificatives et une date de révision facultative. Une mesure qu'assure Catena porte la déclaration de Catena.
 

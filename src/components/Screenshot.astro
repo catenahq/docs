@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import { screenshot } from "@catenahq/contracts/screenshots/index.mjs";
+
+// One panel page from catenahq/contracts screenshots/, in the page's language,
+// as a light and a dark image of which the theme shows one. A missing image
+// makes screenshot() throw, which fails the build.
+interface Props {
+  name: string;
+  locale: "en" | "fr";
+  alt: string;
+}
+
+const { name, locale, alt } = Astro.props;
+// The content column is wider on a splash page than beside the sidebar.
+const column = Astro.locals.starlightRoute.entry.data.template === "splash" ? 67.5 : 45;
+const sizes = `(min-width: ${column}rem) ${column}rem, 100vw`;
+---
+
+{
+  (["light", "dark"] as const).map((theme) => (
+    <Image
+      src={screenshot(name, locale, theme) as ImageMetadata}
+      alt={alt}
+      widths={[640, 960, 1280, 1920]}
+      sizes={sizes}
+      loading="lazy"
+      class={`panel-screenshot panel-screenshot-${theme}`}
+    />
+  ))
+}
+
+<style is:global>
+  .panel-screenshot {
+    border: 1px solid var(--catena-surface-border);
+  }
+  :root[data-theme="dark"] .panel-screenshot-light,
+  :root:not([data-theme="dark"]) .panel-screenshot-dark {
+    display: none;
+  }
+</style>
