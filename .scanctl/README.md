@@ -13,7 +13,7 @@ this file only records what's baselined here and why.
   `@img/sharp-*`. `sharp` is Astro's build-time image optimizer; it bundles
   libvips (LGPL). It runs only at build time and is not shipped in the deployed
   static site, so the copyleft obligation does not attach. Benign.
-- **3 x semgrep `renovate-missing-minimum-release-age`** on `renovate.json`.
+- **4 x semgrep `renovate-missing-minimum-release-age`** on `renovate.json`.
   False positive: the rule reads the file statically and cannot follow the
   remote `extends` chain (docs -> `catenahq/renovate-config` ->
   `catenahq/scanctl:secure-base`), which sets `minimumReleaseAge: 7 days`. The
